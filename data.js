@@ -1,6 +1,7 @@
 // Kafr El Zayat medical directory data (expanded Dec 2, 2026, corrected Dec 2, 2026)
 // Sources: infoeg.com, dakatramisr.com, medical-swift.com, dalilimedical.com, koshofat.com, aldoctorz.com, healtheg.com, gharbeia.gov.eg
 // Every entry comes from a public directory page; phones only where a source published one.
+// Optional per entry: img:"photos/<file>.jpg" for a doctor photo the owner supplied. No photos are scraped.
 const SPECIALTIES = {
   cardiology: { ar: "قلب وأوعية دموية", en: "Cardiology", fr: "Cardiologie" },
   internal: { ar: "باطنة", en: "Internal medicine", fr: "Médecine interne" },
@@ -35,7 +36,7 @@ const PLACES = [
   { t:"doctor", s:"cardiology", ar:"د. سعيد ياسين مرجان", en:"Dr. Said Yassin Morgan", a:"شارع سعد زغلول - كفر الزيات - بجوار صيدلية الامان" },
   { t:"doctor", s:"cardiology", ar:"د. علاء سليمان الجزار", en:"Dr. Alaa Soliman El-Gazzar", a:"شارع هدى شعراوى - كفر الزيات", h:{ar:"17:00 - 22:00 (4 أيام أسبوعيًا)",en:"17:00-22:00 (4 days/week)",fr:"17:00-22:00 (4 jours/sem.)"} },
   { t:"doctor", s:"cardiology", ar:"د. عماد الدين إبراهيم عامر", en:"Dr. Emad El-Din Ibrahim Amer", a:"شارع عمر بن الخطاب - كفر الزيات" },
-  { t:"doctor", s:"cardiology", ar:"د. محمود فهيم عامر", en:"Dr. Mahmoud Fahim Amer", a:"شارع الجلاء - كفر الزيات - اعلى صيدلية الجلاء" },
+  { t:"doctor", s:"cardiology", ar:"د. محمود فهيم عامر", en:"Dr. Mahmoud Fahim Amer", a:"شارع الجلاء - كفر الزيات - اعلى صيدلية الجلاء" , nv:"1" },
   { t:"doctor", s:"cardiology", ar:"د. هاني زكي", en:"Dr. Hany Zaki", a:"كفر الزيات" },
   { t:"doctor", s:"cardiology", ar:"د. ياسر البديوى", en:"Dr. Yasser El-Badawy", a:"شارع الإمام على - كفر الزيات" },
   { t:"doctor", s:"internal", ar:"د. عبد الرحيم الشتيوى", en:"Dr. Abdel Rahim El-Shetiwy", a:"شارع أحمد شوقى - كفر الزيات" },
@@ -45,7 +46,7 @@ const PLACES = [
   { t:"doctor", s:"internal", ar:"د. محمود فهيم", a:"سعد زغلول", h:{ar:"14:00 - 23:00 (6 أيام أسبوعيًا)",en:"14:00-23:00 (6 days/week)",fr:"14:00-23:00 (6 jours/sem.)"}, n:1 },
   { t:"doctor", s:"internal", ar:"د. منير شلبى", a:"كفر الزيات", h:{ar:"12:00 - 22:00 (6 أيام أسبوعيًا)",en:"12:00-22:00 (6 days/week)",fr:"12:00-22:00 (6 jours/sem.)"}, n:1 },
   { t:"doctor", s:"gastro", ar:"د. ايهاب سليمان حاتم", a:"شارع الترعه", h:{ar:"12:00 - 16:00 (4 أيام أسبوعيًا)",en:"12:00-16:00 (4 days/week)",fr:"12:00-16:00 (4 jours/sem.)"}, n:1 },
-  { t:"doctor", s:"neuro", ar:"د. أحمد كشك", a:"كفر الزيات", h:{ar:"يوميًا 08:00 - 15:00",en:"Daily 08:00-15:00",fr:"Tous les jours 08:00-15:00"}, n:1 },
+  { t:"doctor", s:"neuro", ar:"د. أحمد كشك", a:"كفر الزيات", h:{ar:"يوميًا 08:00 - 15:00",en:"Daily 08:00-15:00",fr:"Tous les jours 08:00-15:00"}, n:1 , nv:"1" },
   { t:"doctor", s:"neuro", ar:"د. عبد الحليم قدرى البصيلى", a:"برج النور, شارع صلاح الدين, سمير نجيب", h:{ar:"13:00 - 19:00 (5 أيام أسبوعيًا)",en:"13:00-19:00 (5 days/week)",fr:"13:00-19:00 (5 jours/sem.)"}, n:1 },
   { t:"doctor", s:"neuro", ar:"د. محمد الصاوي", a:"كفر الزيات", n:1 },
   { t:"doctor", s:"obgyn", ar:"د. أحمد زيدان", en:"Dr. Ahmed Zidan", a:"شارع مشروع ناصر - كفر الزيات" },
@@ -57,9 +58,9 @@ const PLACES = [
   { t:"doctor", s:"obgyn", ar:"د. زينب قطب", en:"Dr. Zeinab Qotb", a:"شارع مشروع ناصر - كفر الزيات" },
   { t:"doctor", s:"obgyn", ar:"د. على محمد هارون", en:"Dr. Ali Mohamed Haroun", a:"شارع البربرى - كفر الزيات" },
   { t:"doctor", s:"obgyn", ar:"د. محمد نصار", en:"Dr. Mohamed Nassar", a:"شارع البحر - كفر الزيات" },
-  { t:"doctor", s:"obgyn", ar:"د. محمود يحيى", a:"صيدلية, RRC9+V9V الجلاء ٩٦ شارع الجلاء أمام, الجلاء", h:{ar:"15:00 - 21:00 (3 أيام أسبوعيًا)",en:"15:00-21:00 (3 days/week)",fr:"15:00-21:00 (3 jours/sem.)"}, n:1 },
+  { t:"doctor", s:"obgyn", ar:"د. محمود يحيى", a:"صيدلية, RRC9+V9V الجلاء ٩٦ شارع الجلاء أمام, الجلاء", h:{ar:"15:00 - 21:00 (3 أيام أسبوعيًا)",en:"15:00-21:00 (3 days/week)",fr:"15:00-21:00 (3 jours/sem.)"}, n:1 , nv:"1" },
   { t:"doctor", s:"dental", ar:"د. احمد أبو سالم", a:"الشهيد عبد النبي زكريا", h:{ar:"11:00 - 22:00 (6 أيام أسبوعيًا)",en:"11:00-22:00 (6 days/week)",fr:"11:00-22:00 (6 jours/sem.)"}, n:1 },
-  { t:"doctor", s:"dental", ar:"د. أحمد فوزى مطاريد", a:"بنوفر", h:{ar:"18:00 - 23:00 (6 أيام أسبوعيًا)",en:"18:00-23:00 (6 days/week)",fr:"18:00-23:00 (6 jours/sem.)"}, n:1 },
+  { t:"doctor", s:"dental", ar:"د. أحمد فوزى مطاريد", a:"بنوفر", h:{ar:"18:00 - 23:00 (6 أيام أسبوعيًا)",en:"18:00-23:00 (6 days/week)",fr:"18:00-23:00 (6 jours/sem.)"}, n:1 , nv:"1" },
   { t:"doctor", s:"dental", ar:"د. إسلام البحيري", a:"إبيار - كفر الزيات, أبيار", h:{ar:"14:00 - 23:59 (6 أيام أسبوعيًا)",en:"14:00-23:59 (6 days/week)",fr:"14:00-23:59 (6 jours/sem.)"}, c:"إبيار", n:1 },
   { t:"doctor", s:"dental", ar:"د. أمل عبد الوهاب إبراهيم", en:"Dr. Amal Abdel Wahab Ibrahim", a:"شارع طلعت حرب - كفر الزيات" },
   { t:"doctor", s:"dental", ar:"د. أيمن كشك", a:"أمام جزاره عموه لللحوم, أبيار", h:{ar:"14:00 - 23:00 (6 أيام أسبوعيًا)",en:"14:00-23:00 (6 days/week)",fr:"14:00-23:00 (6 jours/sem.)"}, n:1 },
