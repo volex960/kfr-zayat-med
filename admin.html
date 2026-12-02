@@ -163,7 +163,8 @@ function renderPlaces() {
   $("placeCount").textContent = places.length + " منشأة معروضة";
   var tb = $("placeTbl").querySelector("tbody");
   tb.innerHTML = places.slice(0, 200).map(function (p) {
-    return "<tr><td>" + p.ar + (p.n ? ' <span class="badge new">جديد</span>' : "") + "</td><td>" + typeLabel(p.t) +
+    return "<tr><td>" + p.ar + (p.n ? ' <span class="badge new">جديد</span>' : "") +
+      (p.nv ? ' <span class="badge nv">للتأكيد</span>' : "") + "</td><td>" + typeLabel(p.t) +
       "</td><td>" + (SPECIALTIES[p.s] ? SPECIALTIES[p.s].ar : "") + "</td><td>" + p.a + "</td><td>" + (p.p || "—") +
       '</td><td><button class="btn btn-outline btn-sm" data-edit="' + p.id + '">تعديل</button> ' +
       '<button class="btn btn-outline btn-sm" data-rm="' + p.id + '">حذف</button></td></tr>';
