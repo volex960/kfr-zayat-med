@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة تحكم الإدارة | دليل كفر الزيات الطبي</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="loginView" class="auth">
+  <h1>لوحة تحكم الإدارة</h1>
+  <p class="hint">الدخول التجريبي: <b>admin@demo.com</b> / <b>demo1234</b></p>
+  <div class="demo-note">نسخة تجريبية: الإضافات والتعديلات بتتحفظ في المتصفح ده بس، مش على السيرفر.</div>
+  <div class="field"><label>البريد</label><input id="lEmail" type="email" value="admin@demo.com"></div>
+  <div class="field"><label>الباسورد</label><input id="lPass" type="password" value="demo1234"></div>
+  <div class="row" style="display:flex;gap:8px;justify-content:flex-end">
+    <a class="btn btn-outline" href="index.html">رجوع للدليل</a>
+    <button class="btn btn-green" id="loginBtn">دخول</button>
+  </div>
+  <p id="loginErr" class="hint" style="color:#8d2b2b;margin-top:10px;display:none"></p>
+</div>
+
+<div id="dashView" style="display:none">
+  <div class="dash-head">
+    <div class="wrap">
+      <h1>لوحة تحكم الإدارة</h1>
+      <span style="opacity:.9;font-size:13px">admin@demo.com</span>
+      <span class="spacer"></span>
+      <a href="index.html">الدليل</a>
+      <button id="logout">خروج</button>
+    </div>
+  </div>
+  <main>
+    <div class="demo-note">نسخة تجريبية بدون سيرفر: كل التعديلات محفوظة محليًا في المتصفح. لما تنشر الموقع على استضافة حقيقية، لوحة التحكم دي محتاجة باك إند وقاعدة بيانات.</div>
+
+    <div class="kpis">
+      <div class="kpi"><b id="kTotal">0</b><span>إجمالي المنشآت</span></div>
+      <div class="kpi"><b id="kDocs">0</b><span>أطباء</span></div>
+      <div class="kpi"><b id="kBook">0</b><span>حجوزات</span></div>
+      <div class="kpi"><b id="kPend">0</b><span>بانتظار التأكيد</span></div>
+    </div>
+
+    <div class="panel">
+      <h2>الحجوزات</h2>
+      <table id="bookTbl">
+        <thead><tr><th>الكود</th><th>المريض</th><th>التليفون</th><th>الطبيب</th><th>التاريخ</th><th>الميعاد</th><th>الحالة</th><th>إجراء</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p id="bookEmpty" class="hint" style="display:none;margin-top:10px;color:#5b6b64">مفيش حجوزات.</p>
+      <div class="row" style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px">
+        <button class="btn btn-outline btn-sm" id="seed">إضافة حجوزات تجريبية</button>
+        <button class="btn btn-outline btn-sm" id="clearBook">مسح كل الحجوزات</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>المنشآت والأطباء</h2>
+      <div class="searchrow" style="margin-bottom:10px">
+        <input id="lq" type="search" placeholder="بحث بالاسم أو الشارع…">
+        <select id="ltype">
+          <option value="all">كل الأنواع</option>
+          <option value="doctor">أطباء</option>
+          <option value="center">عيادات ومراكز</option>
+          <option value="lab">معامل</option>
+          <option value="radiology">أشعة</option>
+          <option value="hospital">مستشفيات</option>
+          <option value="pharmacy">صيدليات</option>
+        </select>
+      </div>
+      <table id="placeTbl">
+        <thead><tr><th>الاسم</th><th>النوع</th><th>التخصص</th><th>العنوان</th><th>التليفون</th><th>إجراء</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p id="placeCount" class="hint" style="color:#5b6b64;margin-top:8px"></p>
+    </div>
+
+    <div class="panel">
+      <h2>إضافة منشأة</h2>
+      <div class="two">
+        <div class="field"><label>الاسم</label><input id="nName" type="text" placeholder="د. …"></div>
+        <div class="field"><label>النوع</label><select id="nType">
+          <option value="doctor">طبيب</option><option value="center">عيادة / مركز</option>
+          <option value="lab">معمل</option><option value="radiology">أشعة</option>
+          <option value="hospital">مستشفى</option><option value="pharmacy">صيدلية</option>
+        </select></div>
+        <div class="field"><label>التخصص</label><select id="nSpec"></select></div>
+        <div class="field"><label>العنوان</label><input id="nAddr" type="text" placeholder="شارع … - كفر الزيات"></div>
+        <div class="field"><label>التليفون (اختياري)</label><input id="nPhone" type="tel" placeholder="+20…"></div>
+      </div>
+      <div class="row" style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px">
+        <button class="btn btn-outline btn-sm" id="resetList">إرجاع البيانات الأصلية</button>
+        <button class="btn btn-outline btn-sm" id="exportBtn">تصدير JSON</button>
+        <button class="btn btn-green" id="addBtn">إضافة</button>
+      </div>
+      <p id="addMsg" class="ok" style="display:none;margin-top:10px"></p>
+    </div>
+  </main>
+</div>
+
+<script src="data.js"></script>
+<script src="store.js"></script>
+<script>
+var $ = function (id) { return document.getElementById(id); };
+var me = KZ.session();
+
+function statusLabel(s) {
+  return { pending: "بانتظار التأكيد", confirmed: "مؤكد", done: "تمت الزيارة", cancelled: "ملغي" }[s] || s;
+}
+function statusClass(s) { return "pill " + (s === "pending" ? "pending" : s === "confirmed" ? "confirmed" : s === "done" ? "done" : "cancelled"); }
+function typeLabel(t) {
+  return { doctor: "طبيب", center: "عيادة/مركز", lab: "معمل", radiology: "أشعة", hospital: "مستشفى", pharmacy: "صيدلية" }[t] || t;
+}
+
+$("nSpec").innerHTML = Object.keys(SPECIALTIES).map(function (k) {
+  return '<option value="' + k + '">' + SPECIALTIES[k].ar + "</option>";
+}).join("");
+
+function renderKpis() {
+  var places = KZ.mergedPlaces();
+  var books = KZ.bookings();
+  $("kTotal").textContent = places.length;
+  $("kDocs").textContent = places.filter(function (p) { return p.t === "doctor"; }).length;
+  $("kBook").textContent = books.length;
+  $("kPend").textContent = books.filter(function (b) { return b.status === "pending"; }).length;
+}
+
+function renderBookings() {
+  var books = KZ.bookings().sort(function (a, b) { return (a.date + a.time).localeCompare(b.date + b.time); });
+  var tb = $("bookTbl").querySelector("tbody");
+  tb.innerHTML = books.map(function (b) {
+    return "<tr><td>" + b.code + "</td><td>" + b.patient + "</td><td>" + b.phone + "</td><td>" + b.doctorName +
+      "</td><td>" + KZ.fmtDate(b.date) + "</td><td>" + b.time +
+      '</td><td><span class="' + statusClass(b.status) + '">' + statusLabel(b.status) + "</span></td>" +
+      '<td><select data-bs="' + b.id + '" style="font-size:12px;padding:5px;border-radius:8px;border:1px solid #e2e9e5">' +
+      ["pending", "confirmed", "done", "cancelled"].map(function (s) {
+        return '<option value="' + s + '"' + (b.status === s ? " selected" : "") + ">" + statusLabel(s) + "</option>";
+      }).join("") + '</select> <button class="btn btn-outline btn-sm" data-del="' + b.id + '">حذف</button></td></tr>';
+  }).join("");
+  $("bookEmpty").style.display = books.length ? "none" : "block";
+  tb.querySelectorAll("[data-bs]").forEach(function (sel) {
+    sel.onchange = function () {
+      KZ.updateBooking(sel.getAttribute("data-bs"), { status: sel.value });
+      renderKpis(); renderBookings();
+    };
+  });
+  tb.querySelectorAll("[data-del]").forEach(function (btn) {
+    btn.onclick = function () {
+      KZ.removeBooking(btn.getAttribute("data-del"));
+      renderKpis(); renderBookings();
+    };
+  });
+}
+
+function renderPlaces() {
+  var q = ($("lq").value || "").trim();
+  var type = $("ltype").value;
+  var places = KZ.mergedPlaces().filter(function (p) {
+    if (type !== "all" && p.t !== type) return false;
+    if (!q) return true;
+    return (p.ar + " " + (p.en || "") + " " + p.a).indexOf(q) > -1;
+  });
+  $("placeCount").textContent = places.length + " منشأة معروضة";
+  var tb = $("placeTbl").querySelector("tbody");
+  tb.innerHTML = places.slice(0, 200).map(function (p) {
+    return "<tr><td>" + p.ar + (p.n ? ' <span class="badge new">جديد</span>' : "") + "</td><td>" + typeLabel(p.t) +
+      "</td><td>" + (SPECIALTIES[p.s] ? SPECIALTIES[p.s].ar : "") + "</td><td>" + p.a + "</td><td>" + (p.p || "—") +
+      '</td><td><button class="btn btn-outline btn-sm" data-edit="' + p.id + '">تعديل</button> ' +
+      '<button class="btn btn-outline btn-sm" data-rm="' + p.id + '">حذف</button></td></tr>';
+  }).join("");
+  tb.querySelectorAll("[data-rm]").forEach(function (b) {
+    b.onclick = function () { KZ.deleteListing(b.getAttribute("data-rm")); renderAll(); };
+  });
+  tb.querySelectorAll("[data-edit]").forEach(function (b) {
+    b.onclick = function () {
+      var id = b.getAttribute("data-edit");
+      var cur = KZ.mergedPlaces().filter(function (p) { return p.id === id; })[0];
+      var addr = prompt("العنوان:", cur.a);
+      if (addr === null) return;
+      var phone = prompt("التليفون (سيبه فاضي لو مفيش):", cur.p || "");
+      KZ.editListing(id, { a: addr, p: (phone || "").trim() });
+      renderAll();
+    };
+  });
+}
+
+function renderAll() { renderKpis(); renderBookings(); renderPlaces(); }
+
+$("lq").oninput = renderPlaces;
+$("ltype").onchange = renderPlaces;
+
+$("addBtn").onclick = function () {
+  var name = $("nName").value.trim(), addr = $("nAddr").value.trim();
+  if (!name || !addr) {
+    $("addMsg").style.display = "block";
+    $("addMsg").textContent = "الاسم والعنوان مطلوبين.";
+    return;
+  }
+  KZ.addListing({
+    t: $("nType").value, s: $("nSpec").value, ar: name, en: "", a: addr,
+    p: $("nPhone").value.trim() || undefined, n: 1
+  });
+  $("addMsg").style.display = "block";
+  $("addMsg").textContent = "تمت إضافة " + name + " (محفوظة في المتصفح).";
+  $("nName").value = ""; $("nAddr").value = ""; $("nPhone").value = "";
+  renderAll();
+};
+$("resetList").onclick = function () {
+  if (!confirm("إرجاع البيانات الأصلية ومسح كل الإضافات؟")) return;
+  KZ.resetListings(); renderAll();
+};
+$("seed").onclick = function () { KZ.seedDemoBookings(KZ.mergedPlaces()); renderAll(); };
+$("clearBook").onclick = function () {
+  if (!confirm("مسح كل الحجوزات من المتصفح؟")) return;
+  localStorage.removeItem("kz.bookings.v1"); renderAll();
+};
+$("exportBtn").onclick = function () {
+  var data = { places: KZ.mergedPlaces(), bookings: KZ.bookings() };
+  var blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "kz-directory-export.json";
+  a.click();
+};
+
+$("loginBtn").onclick = function () {
+  if ($("lEmail").value.trim() !== "admin@demo.com" || $("lPass").value !== "demo1234") {
+    $("loginErr").style.display = "block";
+    $("loginErr").textContent = "البيانات التجريبية: admin@demo.com / demo1234";
+    return;
+  }
+  me = { role: "admin", email: "admin@demo.com" };
+  KZ.signIn(me);
+  $("loginView").style.display = "none";
+  $("dashView").style.display = "block";
+  renderAll();
+};
+$("logout").onclick = function () {
+  KZ.signOut(); me = null;
+  $("dashView").style.display = "none";
+  $("loginView").style.display = "block";
+};
+
+if (me && me.role === "admin") {
+  $("loginView").style.display = "none";
+  $("dashView").style.display = "block";
+  renderAll();
+}
+</script>
+</body>
+</html>
