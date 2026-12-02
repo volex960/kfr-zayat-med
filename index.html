@@ -113,6 +113,7 @@
 
 <script src="data.js"></script>
 <script src="store.js"></script>
+<script src="hero-data.js"></script>
 <script>
 var I18N = {
   ar: {
@@ -395,8 +396,10 @@ $("bSend").onclick = function () {
 
 /* ---------- hero ---------- */
 (function heroBg() {
+  var el = $("heroBg");
+  if (window.HERO_DATA) el.style.backgroundImage = "url('" + window.HERO_DATA + "')";
   var img = new Image();
-  img.onload = function () { $("heroBg").style.backgroundImage = "url('hero.jpg')"; };
+  img.onload = function () { el.style.backgroundImage = "url('hero.jpg')"; };
   img.src = "hero.jpg";
 })();
 function counts() {
