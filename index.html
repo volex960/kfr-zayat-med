@@ -4,137 +4,446 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>دليل كفر الزيات الطبي | Kafr El Zayat Medical Directory</title>
-<style>
-  :root{--green:#0e8a5f;--green-d:#0a6b49;--bg:#f4f6f5;--card:#fff;--ink:#1c2b26;--mut:#5b6b64;--line:#e3e9e6}
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink)}
-  header{background:linear-gradient(135deg,var(--green),var(--green-d));color:#fff;padding:22px 16px 18px;text-align:center}
-  header h1{font-size:22px}
-  header p{opacity:.9;font-size:13px;margin-top:4px}
-  .langs{position:absolute;top:10px;inset-inline-end:12px;display:flex;gap:6px}
-  .langs button{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:14px;padding:3px 10px;font-size:12px;cursor:pointer}
-  .langs button.on{background:#fff;color:var(--green-d);font-weight:700}
-  .wrap{max-width:760px;margin:0 auto;padding:14px}
-  .search{display:flex;gap:8px;margin-bottom:10px}
-  .search input{flex:1;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font-size:15px;background:#fff}
-  .tabs{display:flex;gap:8px;margin-bottom:10px}
-  .tabs button{flex:1;padding:10px;border:1px solid var(--line);background:#fff;border-radius:12px;font-size:14px;cursor:pointer;color:var(--mut)}
-  .tabs button.on{background:var(--green);border-color:var(--green);color:#fff;font-weight:700}
-  .chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:6px;-webkit-overflow-scrolling:touch}
-  .chips button{white-space:nowrap;padding:7px 13px;border:1px solid var(--line);background:#fff;border-radius:20px;font-size:13px;cursor:pointer;color:var(--mut)}
-  .chips button.on{background:var(--green-d);border-color:var(--green-d);color:#fff}
-  .count{font-size:12px;color:var(--mut);margin:6px 2px 10px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 14px;margin-bottom:10px;display:flex;gap:12px;align-items:flex-start}
-  .icn{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
-  .icn.doc{background:#e7f3ee}.icn.ph{background:#fdf2e3}.icn.ho{background:#e8eefc}
-  .card h3{font-size:15px}
-  .card .spec{font-size:12px;color:var(--green-d);font-weight:600;margin:2px 0}
-  .card .addr{font-size:13px;color:var(--mut)}
-  .card .hours{font-size:12px;color:var(--mut);margin-top:2px}
-  .acts{margin-inline-start:auto;display:flex;flex-direction:column;gap:6px}
-  .acts a{display:inline-flex;align-items:center;gap:5px;text-decoration:none;font-size:12px;font-weight:700;padding:7px 12px;border-radius:10px}
-  .acts a.call{background:var(--green);color:#fff}
-  .acts a.map{background:#eef4f1;color:var(--green-d)}
-  footer{text-align:center;font-size:11px;color:var(--mut);padding:16px;line-height:1.7}
-  .empty{text-align:center;color:var(--mut);padding:30px;font-size:14px}
-</style>
+<meta name="description" content="دليل أطباء وصيدليات ومعامل ومراكز أشعة كفر الزيات - محافظة الغربية، مع بحث بالتخصص والشارع وحجز موعد.">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
+
+<header class="hero">
+  <div class="bg" id="heroBg"></div>
+  <div class="veil"></div>
+  <span class="float f1"></span><span class="float f2"></span><span class="float f3"></span>
   <div class="langs">
     <button data-l="ar" class="on">عربي</button>
     <button data-l="en">EN</button>
     <button data-l="fr">FR</button>
   </div>
-  <h1 id="t-title"></h1>
-  <p id="t-sub"></p>
+  <div class="inner">
+    <h1 id="t-title"></h1>
+    <p class="sub" id="t-sub"></p>
+    <div class="cta">
+      <a class="btn btn-primary" href="#directory" id="t-cta1"></a>
+      <button class="btn btn-ghost" id="t-cta2"></button>
+      <a class="btn btn-ghost" href="patient.html" id="t-cta3"></a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b data-count="doctors">0</b><span id="t-s1"></span></div>
+      <div class="stat"><b data-count="pharmacies">0</b><span id="t-s2"></span></div>
+      <div class="stat"><b data-count="labs">0</b><span id="t-s3"></span></div>
+      <div class="stat"><b data-count="centers">0</b><span id="t-s4"></span></div>
+      <div class="stat"><b data-count="specialties">0</b><span id="t-s5"></span></div>
+    </div>
+  </div>
 </header>
-<div class="wrap">
-  <div class="search"><input id="q" type="search"></div>
-  <div class="tabs" id="tabs"></div>
-  <div class="chips" id="chips"></div>
-  <div class="count" id="count"></div>
-  <div id="list"></div>
+
+<div class="toolbar">
+  <div class="wrap">
+    <div class="searchrow">
+      <input id="q" type="search" autocomplete="off">
+      <select id="area"></select>
+    </div>
+    <div class="tabs" id="tabs"></div>
+    <div class="chips" id="chips"></div>
+  </div>
 </div>
-<footer id="foot"></footer>
+
+<main>
+  <section id="latest" class="reveal">
+    <div class="sec-head"><h2 id="t-latest"></h2><span class="count" id="latestCount"></span></div>
+    <div class="rail" id="latestRail"></div>
+  </section>
+
+  <section id="clinics" class="reveal">
+    <div class="sec-head"><h2 id="t-clinics"></h2><a href="#directory" id="t-clinics-all"></a></div>
+    <div class="grid" id="clinicsGrid"></div>
+  </section>
+
+  <section id="directory">
+    <div class="sec-head"><h2 id="t-dir"></h2><span class="count" id="count"></span></div>
+    <div class="grid" id="list"></div>
+  </section>
+
+  <section id="news" class="reveal">
+    <div class="sec-head"><h2 id="t-news"></h2></div>
+    <div class="news" id="newsGrid"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h4 id="t-f1"></h4>
+      <p id="t-foot"></p>
+    </div>
+    <div>
+      <h4 id="t-f2"></h4>
+      <p><a href="admin.html">لوحة تحكم الإدارة</a> · <a href="doctor.html">لوحة الطبيب</a> · <a href="patient.html">لوحة المريض</a></p>
+    </div>
+    <div>
+      <h4 id="t-f3"></h4>
+      <p>infoeg.com · dakatramisr.com · medical-swift.com · dalilimedical.com · koshofat.com · aldoctorz.com · healtheg.com</p>
+    </div>
+  </div>
+</footer>
+
+<div class="modal" id="modal">
+  <div class="sheet">
+    <h3 id="t-book"></h3>
+    <p class="sub" id="bookWho"></p>
+    <div id="bookForm">
+      <div class="field"><label id="t-name"></label><input id="bName" type="text" autocomplete="name"></div>
+      <div class="field"><label id="t-phone"></label><input id="bPhone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx"></div>
+      <div class="field"><label id="t-date"></label><input id="bDate" type="date"></div>
+      <div class="field"><label id="t-time"></label><div class="slots" id="bSlots"></div></div>
+      <div class="field"><label id="t-note"></label><textarea id="bNote" rows="2"></textarea></div>
+      <div class="row">
+        <button class="btn btn-outline" id="bCancel"></button>
+        <button class="btn btn-green" id="bSend"></button>
+      </div>
+    </div>
+    <div id="bookDone" style="display:none">
+      <div class="ok" id="doneText"></div>
+      <div class="row">
+        <a class="btn btn-outline" href="patient.html" id="t-gotoPatient"></a>
+        <button class="btn btn-green" id="bClose"></button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <script src="data.js"></script>
+<script src="store.js"></script>
 <script>
-const I18N = {
-  ar:{title:"دليل كفر الزيات الطبي",sub:"أطباء وصيدليات مدينة كفر الزيات - محافظة الغربية",
-      ph:"ابحث بالاسم أو التخصص أو الشارع…",all:"الكل",doctors:"أطباء",pharmacies:"صيدليات",hospitalTab:"مستشفيات",
-      call:"اتصل",map:"الخريطة",results:"نتيجة",none:"لا توجد نتائج مطابقة للبحث",
-      foot:"البيانات مجموعة من أدلة عامة على الإنترنت (دليل مصر، الدكتورز، كشوفات، med.tn) بتاريخ ديسمبر 2026، وقد تتغير المواعيد أو الأرقام. اتصل قبل الزيارة للتأكد."},
-  en:{title:"Kafr El Zayat Medical Directory",sub:"Doctors and pharmacies in Kafr El Zayat, Gharbia",
-      ph:"Search by name, specialty or street…",all:"All",doctors:"Doctors",pharmacies:"Pharmacies",hospitalTab:"Hospitals",
-      call:"Call",map:"Map",results:"results",none:"No matching results",
-      foot:"Data collected from public online directories (InfoEg, AlDoctorz, Koshofat, med.tn) as of December 2026; hours and numbers may change. Call before visiting."},
-  fr:{title:"Annuaire médical de Kafr El Zayat",sub:"Médecins et pharmacies à Kafr El Zayat, Gharbia",
-      ph:"Rechercher par nom, spécialité ou rue…",all:"Tout",doctors:"Médecins",pharmacies:"Pharmacies",hospitalTab:"Hôpitaux",
-      call:"Appeler",map:"Carte",results:"résultats",none:"Aucun résultat",
-      foot:"Données issues d'annuaires publics (InfoEg, AlDoctorz, Koshofat, med.tn), décembre 2026; horaires et numéros susceptibles de changer. Appelez avant de vous déplacer."}
+var I18N = {
+  ar: {
+    title: "دليل كفر الزيات الطبي",
+    sub: "أطباء ومراكز ومعامل وصيدليات مركز كفر الزيات - محافظة الغربية. بحث بالاسم أو التخصص أو الشارع، وحجز موعد.",
+    cta1: "ابحث الآن", cta2: "احجز موعد", cta3: "لوحة المريض",
+    s1: "طبيب", s2: "صيدلية", s3: "معمل تحاليل", s4: "مركز وأشعة", s5: "تخصص",
+    ph: "ابحث بالاسم أو التخصص أو الشارع…",
+    all: "الكل", doctor: "أطباء", center: "عيادات ومراكز", lab: "معامل", radiology: "أشعة",
+    hospital: "مستشفيات", pharmacy: "صيدليات",
+    areaAll: "كل النطاق", areaCity: "مدينة كفر الزيات", areaVillages: "قرى المركز",
+    latest: "أحدث الإضافات", clinics: "العيادات والمراكز والمعامل", clinicsAll: "عرض الكل ←",
+    dir: "دليل الأطباء والمنشآت", news: "آخر الأخبار والتحديثات",
+    results: "نتيجة", none: "لا توجد نتائج مطابقة، جرّب كلمة أخرى أو غيّر النطاق",
+    call: "اتصل", map: "الخريطة", book: "احجز",
+    bookTitle: "حجز موعد", name: "الاسم", phone: "رقم الموبايل", date: "التاريخ", time: "الميعاد",
+    note: "ملاحظات (اختياري)", cancel: "إلغاء", send: "تأكيد الحجز", close: "تم",
+    done: "تم تسجيل الحجز بنجاح. كود الحجز: ",
+    gotoPatient: "لوحة المريض",
+    newBadge: "جديد",
+    f1: "عن الدليل", f2: "لوحات التحكم", f3: "المصادر",
+    foot: "البيانات مجموعة من أدلة عامة على الإنترنت بتاريخ ديسمبر 2026، وقد تتغير المواعيد أو الأرقام. اتصل قبل الزيارة للتأكد. الحجز ولوحات التحكم نسخة تجريبية تعمل داخل المتصفح فقط بدون سيرفر."
+  },
+  en: {
+    title: "Kafr El Zayat Medical Directory",
+    sub: "Doctors, clinics, laboratories and pharmacies in Kafr El Zayat, Gharbia. Search by name, specialty or street, and book an appointment.",
+    cta1: "Search now", cta2: "Book appointment", cta3: "Patient dashboard",
+    s1: "doctors", s2: "pharmacies", s3: "laboratories", s4: "clinics & radiology", s5: "specialties",
+    ph: "Search by name, specialty or street…",
+    all: "All", doctor: "Doctors", center: "Clinics", lab: "Labs", radiology: "Radiology",
+    hospital: "Hospitals", pharmacy: "Pharmacies",
+    areaAll: "All areas", areaCity: "Kafr El Zayat city", areaVillages: "Villages",
+    latest: "Latest additions", clinics: "Clinics, centres and laboratories", clinicsAll: "View all →",
+    dir: "Doctors and facilities", news: "News and updates",
+    results: "results", none: "No matching results. Try another word or change the area.",
+    call: "Call", map: "Map", book: "Book",
+    bookTitle: "Book an appointment", name: "Name", phone: "Mobile number", date: "Date", time: "Time",
+    note: "Notes (optional)", cancel: "Cancel", send: "Confirm booking", close: "Done",
+    done: "Booking saved. Reference: ",
+    gotoPatient: "Patient dashboard",
+    newBadge: "New",
+    f1: "About", f2: "Dashboards", f3: "Sources",
+    foot: "Data collected from public online directories in December 2026; hours and numbers may change. Call before visiting. Booking and dashboards are a browser-only demo with no server."
+  },
+  fr: {
+    title: "Annuaire médical de Kafr El Zayat",
+    sub: "Médecins, cliniques, laboratoires et pharmacies à Kafr El Zayat, Gharbia. Recherche par nom, spécialité ou rue, et prise de rendez-vous.",
+    cta1: "Rechercher", cta2: "Prendre rendez-vous", cta3: "Espace patient",
+    s1: "médecins", s2: "pharmacies", s3: "laboratoires", s4: "cliniques & radiologie", s5: "spécialités",
+    ph: "Rechercher par nom, spécialité ou rue…",
+    all: "Tout", doctor: "Médecins", center: "Cliniques", lab: "Laboratoires", radiology: "Radiologie",
+    hospital: "Hôpitaux", pharmacy: "Pharmacies",
+    areaAll: "Toutes zones", areaCity: "Ville de Kafr El Zayat", areaVillages: "Villages",
+    latest: "Derniers ajouts", clinics: "Cliniques, centres et laboratoires", clinicsAll: "Voir tout →",
+    dir: "Médecins et établissements", news: "Actualités et mises à jour",
+    results: "résultats", none: "Aucun résultat. Essayez un autre mot ou changez la zone.",
+    call: "Appeler", map: "Carte", book: "Réserver",
+    bookTitle: "Prendre rendez-vous", name: "Nom", phone: "Téléphone", date: "Date", time: "Heure",
+    note: "Remarques (facultatif)", cancel: "Annuler", send: "Confirmer", close: "OK",
+    done: "Rendez-vous enregistré. Référence : ",
+    gotoPatient: "Espace patient",
+    newBadge: "Nouveau",
+    f1: "À propos", f2: "Tableaux de bord", f3: "Sources",
+    foot: "Données issues d'annuaires publics en décembre 2026 ; horaires et numéros susceptibles de changer. Appelez avant de vous déplacer. Réservation et tableaux de bord : démo locale sans serveur."
+  }
 };
-let lang = "ar", tab = "all", chip = "all", query = "";
 
-const $ = id => document.getElementById(id);
-const specKeys = Object.keys(SPECIALTIES);
+var lang = "ar", tab = "all", chip = "all", query = "", area = "all";
+var $ = function (id) { return document.getElementById(id); };
+var PLACES_ALL = KZ.mergedPlaces();
+var TYPES = ["all", "doctor", "center", "lab", "radiology", "hospital", "pharmacy"];
+var SLOTS = ["10:00", "11:00", "12:00", "13:00", "16:00", "17:00", "18:00", "19:00", "20:00", "21:00"];
 
-function specOrder(){
-  // chips only for specialties present in current tab
-  const set = new Set(PLACES.filter(p => tabMatch(p)).map(p => p.s));
-  return specKeys.filter(k => set.has(k));
+function norm(s) {
+  return (s || "").toLowerCase()
+    .replace(/[\u064B-\u0652]/g, "")
+    .replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه")
+    .replace(/\s+/g, " ");
 }
-function tabMatch(p){
-  if(tab==="all") return true;
-  if(tab==="doctors") return p.t==="doctor";
-  if(tab==="pharmacies") return p.t==="pharmacy";
-  if(tab==="hospitals") return p.t==="hospital";
-  return true;
+function t(key) { return I18N[lang][key] || I18N.ar[key]; }
+function specName(key) { var s = SPECIALTIES[key]; return s ? s[lang] || s.ar : key; }
+function icon(p) {
+  if (p.t === "pharmacy") return ["💊", "ph"];
+  if (p.t === "hospital") return ["🏥", "ho"];
+  if (p.t === "lab") return ["🧪", "lab"];
+  if (p.t === "radiology") return ["🩻", "rad"];
+  if (p.t === "center") return ["🏬", "ctr"];
+  return ["🩺", "doc"];
 }
-function norm(s){return (s||"").toLowerCase().replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه");}
-function render(){
-  const T = I18N[lang];
-  $("t-title").textContent = T.title;
-  $("t-sub").textContent = T.sub;
-  $("q").placeholder = T.ph;
-  $("foot").textContent = T.foot;
+function areaOf(p) { return p.c || "كفر الزيات"; }
+
+function areaMatch(p) {
+  if (area === "all") return true;
+  if (area === "city") return areaOf(p) === "كفر الزيات";
+  return areaOf(p) !== "كفر الزيات";
+}
+function tabMatch(p) { return tab === "all" ? true : p.t === tab; }
+
+function renderCard(p) {
+  var ic = icon(p);
+  var name = (lang === "ar" ? p.ar : (p.en || p.ar));
+  var hours = p.h ? '<div class="hours">🕐 ' + (p.h[lang] || p.h.ar) + "</div>" : "";
+  var call = p.p ? '<a class="call" href="tel:' + p.p + '">📞 ' + t("call") + "</a>" : "";
+  var map = '<a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/' +
+    encodeURIComponent(name + " " + p.a + " كفر الزيات") + '">📍 ' + t("map") + "</a>";
+  var book = (p.t !== "pharmacy")
+    ? '<button class="book" data-book="' + p.id + '">🗓 ' + t("book") + "</button>" : "";
+  var badges = '<div class="badges">';
+  if (p.n) badges += '<span class="badge new">' + t("newBadge") + "</span>";
+  if (areaOf(p) !== "كفر الزيات") badges += '<span class="badge area">' + areaOf(p) + "</span>";
+  badges += "</div>";
+  return '<article class="card">' +
+    '<div class="icn ' + ic[1] + '">' + ic[0] + "</div>" +
+    '<div class="body"><h3>' + name + "</h3>" +
+    '<div class="spec">' + specName(p.s) + "</div>" +
+    '<div class="addr">' + p.a + "</div>" + hours + badges + "</div>" +
+    '<div class="acts">' + call + map + book + "</div></article>";
+}
+
+function render() {
   document.documentElement.lang = lang;
-  document.documentElement.dir = lang==="ar" ? "rtl" : "ltr";
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  $("t-title").textContent = t("title");
+  $("t-sub").textContent = t("sub");
+  $("t-cta1").textContent = t("cta1");
+  $("t-cta2").textContent = t("cta2");
+  $("t-cta3").textContent = t("cta3");
+  $("t-s1").textContent = t("s1"); $("t-s2").textContent = t("s2");
+  $("t-s3").textContent = t("s3"); $("t-s4").textContent = t("s4");
+  $("t-s5").textContent = t("s5");
+  $("q").placeholder = t("ph");
+  $("t-latest").textContent = t("latest");
+  $("t-clinics").textContent = t("clinics");
+  $("t-clinics-all").textContent = t("clinicsAll");
+  $("t-dir").textContent = t("dir");
+  $("t-news").textContent = t("news");
+  $("t-f1").textContent = t("f1"); $("t-f2").textContent = t("f2"); $("t-f3").textContent = t("f3");
+  $("t-foot").textContent = t("foot");
 
-  $("tabs").innerHTML = ["all","doctors","pharmacies","hospitals"].map(k =>
-    `<button data-t="${k}" class="${tab===k?'on':''}">${T[k==="hospitals"?"hospitalTab":k]}</button>`).join("");
+  // tabs
+  $("tabs").innerHTML = TYPES.map(function (k) {
+    return '<button data-t="' + k + '" class="' + (tab === k ? "on" : "") + '">' + t(k) + "</button>";
+  }).join("");
 
-  const chips = ["all", ...specOrder()];
-  $("chips").innerHTML = chips.map(k =>
-    `<button data-c="${k}" class="${chip===k?'on':''}">${k==="all"?T.all:SPECIALTIES[k][lang]}</button>`).join("");
+  // area select
+  var opts = [["all", t("areaAll")], ["city", t("areaCity")], ["village", t("areaVillages")]];
+  $("area").innerHTML = opts.map(function (o) {
+    return '<option value="' + o[0] + '"' + (area === o[0] ? " selected" : "") + ">" + o[1] + "</option>";
+  }).join("");
 
-  const nq = norm(query);
-  const rows = PLACES.filter(p => tabMatch(p) && (chip==="all"||p.s===chip) &&
-    (!nq || norm(p.ar).includes(nq) || norm(p.en).includes(nq) || norm(p.a).includes(nq) || norm(SPECIALTIES[p.s][lang]).includes(nq)));
+  // chips: specialties present in the current tab
+  var present = {};
+  PLACES_ALL.filter(tabMatch).forEach(function (p) { present[p.s] = (present[p.s] || 0) + 1; });
+  var chips = ["all"].concat(Object.keys(SPECIALTIES).filter(function (k) { return present[k]; }));
+  $("chips").innerHTML = chips.map(function (k) {
+    return '<button data-c="' + k + '" class="' + (chip === k ? "on" : "") + '">' +
+      (k === "all" ? t("all") : specName(k)) + "</button>";
+  }).join("");
 
-  $("count").textContent = rows.length + " " + T.results;
-  $("list").innerHTML = rows.length ? rows.map(p => {
-    const icn = p.t==="pharmacy" ? ["💊","ph"] : p.t==="hospital" ? ["🏥","ho"] : ["🩺","doc"];
-    const name = (lang==="ar" ? p.ar : (p.en || p.ar));
-    const hours = p.h ? `<div class="hours">🕐 ${p.h[lang]||p.h.ar}</div>` : "";
-    const call = p.p ? `<a class="call" href="tel:${p.p}">📞 ${T.call}</a>` : "";
-    const map = `<a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/${encodeURIComponent((lang==="ar"?p.ar:p.en)+" "+p.a)}">📍 ${T.map}</a>`;
-    return `<div class="card">
-      <div class="icn ${icn[1]}">${icn[0]}</div>
-      <div><h3>${name}</h3><div class="spec">${SPECIALTIES[p.s][lang]}</div><div class="addr">${p.a}</div>${hours}</div>
-      <div class="acts">${call}${map}</div>
-    </div>`;
-  }).join("") : `<div class="empty">${T.none}</div>`;
+  var nq = norm(query);
+  var rows = PLACES_ALL.filter(function (p) {
+    if (!tabMatch(p) || !areaMatch(p)) return false;
+    if (chip !== "all" && p.s !== chip) return false;
+    if (!nq) return true;
+    return norm(p.ar).indexOf(nq) > -1 || norm(p.en).indexOf(nq) > -1 ||
+      norm(p.a).indexOf(nq) > -1 || norm(specName(p.s)).indexOf(nq) > -1 ||
+      norm(areaOf(p)).indexOf(nq) > -1;
+  });
+  $("count").textContent = rows.length + " " + t("results");
+  $("list").innerHTML = rows.length ? rows.map(renderCard).join("") :
+    '<div class="empty">' + t("none") + "</div>";
 
-  document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => { tab=b.dataset.t; chip="all"; render(); });
-  document.querySelectorAll("#chips button").forEach(b => b.onclick = () => { chip=b.dataset.c; render(); });
+  // latest additions rail
+  var latest = PLACES_ALL.filter(function (p) { return p.n; }).slice(0, 12);
+  $("latestCount").textContent = latest.length + " " + t("results");
+  $("latestRail").innerHTML = latest.map(renderCard).join("");
+
+  // clinics / labs / radiology
+  var clin = PLACES_ALL.filter(function (p) {
+    return p.t === "center" || p.t === "lab" || p.t === "radiology";
+  }).slice(0, 6);
+  $("clinicsGrid").innerHTML = clin.map(renderCard).join("");
+
+  bindButtons();
+  renderNews();
 }
-$("q").addEventListener("input", e => { query = e.target.value; render(); });
-document.querySelectorAll(".langs button").forEach(b => b.onclick = () => {
-  lang = b.dataset.l;
-  document.querySelectorAll(".langs button").forEach(x => x.classList.toggle("on", x===b));
-  render();
+
+function renderNews() {
+  var doctors = PLACES_ALL.filter(function (p) { return p.t === "doctor"; }).length;
+  var labs = PLACES_ALL.filter(function (p) { return p.t === "lab" || p.t === "radiology"; }).length;
+  var items = [
+    { d: "2026-12-02", h: "توسيع الدليل: " + PLACES_ALL.length + " منشأة طبية", p: "أضفنا أطباء في كل التخصصات (أعصاب، أسنان، نساء، باطنة وأكثر)، ومعامل تحاليل ومراكز أشعة وعيادات، ووسّعنا البحث ليشمل قرى المركز." },
+    { d: "2026-12-02", h: "حجز موعد أونلاين", p: "تقدر تحجز مع أي طبيب من الكارت نفسه، والحجز يظهر في لوحة المريض ولوحة الطبيب." },
+    { d: "2026-12-02", h: doctors + " طبيب و" + labs + " معمل ومركز أشعة", p: "أرقام التليفونات مضافة فقط للمنشآت التي نشرت رقمها في مصدر عام، والباقي عبر خرائط جوجل." },
+    { d: "2026-12-01", h: "بداية الدليل", p: "الدليل بدأ بصيدليات وأطباء مدينة كفر الزيات، والبيانات محدّثة من أدلة عامة في ديسمبر 2026." }
+  ];
+  if (lang !== "ar") {
+    items = [
+      { d: "2026-12-02", h: "Directory expanded: " + PLACES_ALL.length + " facilities", p: "Doctors across all specialties (neurology, dentistry, OB/GYN, internal medicine and more), laboratories, radiology centres and clinics, with search widened to the villages of the markaz." },
+      { d: "2026-12-02", h: "Online appointment booking", p: "Book with any doctor from the card itself; the booking shows up in the patient and doctor dashboards." },
+      { d: "2026-12-02", h: doctors + " doctors and " + labs + " labs/imaging centres", p: "Phone numbers are added only where a public source published one; the rest link to Google Maps." },
+      { d: "2026-12-01", h: "The directory launched", p: "It started with pharmacies and doctors in Kafr El Zayat city, built from public directories in December 2026." }
+    ];
+  }
+  $("newsGrid").innerHTML = items.map(function (n) {
+    return '<article class="card"><div class="body"><time>' + n.d + "</time><h3>" + n.h + "</h3><p>" + n.p + "</p></div></article>";
+  }).join("");
+}
+
+function bindButtons() {
+  document.querySelectorAll("[data-t]").forEach(function (b) {
+    b.onclick = function () { tab = b.getAttribute("data-t"); chip = "all"; render(); };
+  });
+  document.querySelectorAll("[data-c]").forEach(function (b) {
+    b.onclick = function () { chip = b.getAttribute("data-c"); render(); };
+  });
+  document.querySelectorAll("[data-book]").forEach(function (b) {
+    b.onclick = function () { openBooking(b.getAttribute("data-book")); };
+  });
+}
+
+/* ---------- booking ---------- */
+var currentPlace = null;
+function openBooking(id) {
+  currentPlace = PLACES_ALL.filter(function (p) { return p.id === id; })[0];
+  if (!currentPlace) return;
+  var name = lang === "ar" ? currentPlace.ar : (currentPlace.en || currentPlace.ar);
+  $("bookWho").textContent = name + " · " + specName(currentPlace.s) + " · " + currentPlace.a;
+  $("t-book").textContent = t("bookTitle");
+  $("t-name").textContent = t("name");
+  $("t-phone").textContent = t("phone");
+  $("t-date").textContent = t("date");
+  $("t-time").textContent = t("time");
+  $("t-note").textContent = t("note");
+  $("bCancel").textContent = t("cancel");
+  $("bSend").textContent = t("send");
+  $("bClose").textContent = t("close");
+  $("t-gotoPatient").textContent = t("gotoPatient");
+  $("bDate").min = KZ.today();
+  $("bDate").value = KZ.today();
+  $("bSlots").innerHTML = SLOTS.map(function (s, i) {
+    return '<button data-slot="' + s + '" class="' + (i === 0 ? "on" : "") + '">' + s + "</button>";
+  }).join("");
+  document.querySelectorAll("[data-slot]").forEach(function (b) {
+    b.onclick = function () {
+      document.querySelectorAll("[data-slot]").forEach(function (x) { x.classList.remove("on"); });
+      b.classList.add("on");
+    };
+  });
+  $("bookForm").style.display = "block";
+  $("bookDone").style.display = "none";
+  $("modal").classList.add("open");
+}
+function closeModal() { $("modal").classList.remove("open"); }
+$("bCancel").onclick = closeModal;
+$("bClose").onclick = closeModal;
+$("modal").addEventListener("click", function (e) { if (e.target === $("modal")) closeModal(); });
+$("bSend").onclick = function () {
+  var name = $("bName").value.trim();
+  var phone = $("bPhone").value.trim();
+  var date = $("bDate").value;
+  var slotEl = document.querySelector("[data-slot].on");
+  if (!name || phone.replace(/\D/g, "").length < 9 || !date || !slotEl) {
+    $("doneText").textContent = lang === "ar"
+      ? "اكتب الاسم ورقم موبايل صحيح والتاريخ والميعاد."
+      : "Please enter a name, a valid mobile number, a date and a time.";
+    $("bookForm").style.display = "none";
+    $("bookDone").style.display = "block";
+    return;
+  }
+  var rec = KZ.addBooking({
+    doctorId: currentPlace.id, doctorName: currentPlace.ar,
+    patient: name, phone: phone, date: date, time: slotEl.getAttribute("data-slot"),
+    note: $("bNote").value.trim()
+  });
+  $("doneText").textContent = t("done") + rec.code + " · " + KZ.fmtDate(date) + " " + rec.time;
+  $("bookForm").style.display = "none";
+  $("bookDone").style.display = "block";
+};
+
+/* ---------- hero ---------- */
+(function heroBg() {
+  var img = new Image();
+  img.onload = function () { $("heroBg").style.backgroundImage = "url('hero.jpg')"; };
+  img.src = "hero.jpg";
+})();
+function counts() {
+  var c = {
+    doctors: PLACES_ALL.filter(function (p) { return p.t === "doctor"; }).length,
+    pharmacies: PLACES_ALL.filter(function (p) { return p.t === "pharmacy"; }).length,
+    labs: PLACES_ALL.filter(function (p) { return p.t === "lab"; }).length,
+    centers: PLACES_ALL.filter(function (p) { return p.t === "center" || p.t === "radiology" || p.t === "hospital"; }).length,
+    specialties: new Set(PLACES_ALL.filter(function (p) { return p.t === "doctor"; }).map(function (p) { return p.s; })).size
+  };
+  document.querySelectorAll("[data-count]").forEach(function (el) {
+    var target = c[el.getAttribute("data-count")] || 0, cur = 0;
+    var step = Math.max(1, Math.round(target / 24));
+    var timer = setInterval(function () {
+      cur += step;
+      if (cur >= target) { cur = target; clearInterval(timer); }
+      el.textContent = cur;
+    }, 34);
+  });
+}
+
+/* ---------- wiring ---------- */
+$("q").addEventListener("input", function (e) { query = e.target.value; render(); });
+$("area").addEventListener("change", function (e) { area = e.target.value; render(); });
+document.querySelectorAll(".langs button").forEach(function (b) {
+  b.onclick = function () {
+    lang = b.getAttribute("data-l");
+    document.querySelectorAll(".langs button").forEach(function (x) { x.classList.toggle("on", x === b); });
+    render();
+  };
 });
+$("t-cta2").onclick = function () {
+  var first = PLACES_ALL.filter(function (p) { return p.t === "doctor"; })[0];
+  if (first) openBooking(first.id);
+};
+$("t-clinics-all").onclick = function (e) {
+  e.preventDefault(); tab = "center"; chip = "all"; render();
+  document.getElementById("directory").scrollIntoView({ behavior: "smooth" });
+};
+(function reveal() {
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
+})();
 render();
+counts();
 </script>
 </body>
 </html>
