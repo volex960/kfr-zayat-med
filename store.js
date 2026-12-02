@@ -7,7 +7,8 @@
     BOOKINGS: "kz.bookings.v1",
     SESSION: "kz.session.v1",
     LISTINGS: "kz.listings.v1",
-    AVAIL: "kz.avail.v1"
+    AVAIL: "kz.avail.v1",
+    PHOTOS: "kz.photos.v1"
   };
 
   function read(key, fallback) {
@@ -133,6 +134,14 @@
     return s;
   }
 
+  /* ---------- doctor photos (demo: browser only) ---------- */
+  function photos() { return read(K.PHOTOS, {}); }
+  function setPhoto(doctorId, dataUrl) {
+    var all = photos();
+    if (dataUrl) { all[doctorId] = dataUrl; } else { delete all[doctorId]; }
+    return write(K.PHOTOS, all);
+  }
+
   /* ---------- availability ---------- */
   function avail() { return read(K.AVAIL, {}); }
   function setAvail(doctorId, conf) {
@@ -156,6 +165,7 @@
     bookings: bookings, addBooking: addBooking, updateBooking: updateBooking,
     removeBooking: removeBooking, seedDemoBookings: seedDemoBookings,
     session: session, signIn: signIn, signOut: signOut, requireRole: requireRole,
-    doctorAvail: doctorAvail, setAvail: setAvail
+    doctorAvail: doctorAvail, setAvail: setAvail,
+    photos: photos, setPhoto: setPhoto
   };
 })(window);
