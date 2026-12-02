@@ -13,11 +13,17 @@
   <div class="bg" id="heroBg"></div>
   <div class="veil"></div>
   <span class="float f1"></span><span class="float f2"></span><span class="float f3"></span>
+  <div class="topbar">
   <div class="langs">
     <span class="globe" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 2.6 15.4 0 18M12 3c-2.6 2.6-2.6 15.4 0 18"/></svg></span>
     <button data-l="ar" class="on">عربي</button>
     <button data-l="en">EN</button>
     <button data-l="fr">FR</button>
+  </div>
+  <div class="acct">
+    <button class="acct-btn" id="acctLogin" type="button"><span id="t-login">دخول</span><i class="dTag">demo</i></button>
+    <button class="acct-btn" id="acctNew" type="button"><span id="t-signup">حساب جديد</span><i class="dTag">demo</i></button>
+  </div>
   </div>
   <div class="inner">
     <h1 id="t-title"></h1>
@@ -46,7 +52,6 @@
       <select id="spec"></select>
     </div>
     <div class="tabs" id="tabs"></div>
-    <div class="chips" id="chips"></div>
   </div>
 </div>
 
@@ -116,6 +121,28 @@
   </div>
 </div>
 
+<div class="modal" id="acctModal">
+  <div class="sheet">
+    <h3 id="t-acctTitle"></h3>
+    <p class="sub" id="t-acctSub"></p>
+    <div class="demo-note" id="t-acctDemo"></div>
+    <div class="roles" id="acctRoles"></div>
+    <div id="acctForm">
+      <div class="field"><label id="t-name2"></label><input id="acctName" type="text" autocomplete="name"></div>
+      <div class="field"><label id="t-phone2"></label><input id="acctPhone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx"></div>
+    </div>
+    <div id="acctDocForm">
+      <div class="field"><label id="t-docPick"></label><select id="acctDoc"></select></div>
+      <div class="field"><label id="t-docPass"></label><input id="acctPass" type="password" placeholder="demo1234"></div>
+    </div>
+    <p class="hint" id="acctErr" style="display:none;color:#8d2b2b;margin-top:8px"></p>
+    <div class="row">
+      <button class="btn btn-outline" id="acctCancel" type="button"></button>
+      <button class="btn btn-green" id="acctGo" type="button"></button>
+    </div>
+  </div>
+</div>
+
 <script src="data.js"></script>
 <script src="store.js"></script>
 <script src="hero-data.js"></script>
@@ -139,6 +166,15 @@ var I18N = {
     done: "تم تسجيل الحجز بنجاح. كود الحجز: ",
     gotoPatient: "لوحة المريض",
     newBadge: "جديد", allSpecs: "كل التخصصات", unconfirmed: "للتأكيد",
+    login: "دخول", signup: "حساب جديد", acctMine: "حسابي",
+    acctLoginTitle: "الدخول للوحات التحكم", acctLoginSub: "اختار نوع الحساب. كل الحسابات تجريبية وبتشتغل في المتصفح ده بس.",
+    acctNewTitle: "إنشاء حساب تجريبي", acctNewSub: "حساب مريض أو حساب طبيب. الحساب بيتحفظ في المتصفح ده بس، مفيش سيرفر ولا بيانات بتتبعت لأي جهة.",
+    acctDemo: "نسخة تجريبية (Demo): مفيش تسجيل حقيقي، والبيانات محفوظة محليًا على جهازك.",
+    role_patient: "مريض", role_patient_d: "تشوف حجوزاتك ومواعيدك",
+    role_doctor: "طبيب", role_doctor_d: "الباسورد التجريبي demo1234",
+    role_admin: "إدارة", role_admin_d: "إدارة البيانات والحجوزات",
+    acctGoLogin: "دخول", acctGoNew: "إنشاء الحساب", acctErr: "اكتب الاسم ورقم موبايل صحيح.",
+    docPick: "الطبيب (من الدليل)", docPass: "الباسورد التجريبي (demo1234)", acctWrongPass: "الباسورد التجريبي هو demo1234.",
     f1: "عن الدليل", f2: "لوحات التحكم", f3: "المصادر",
     foot: "البيانات مجموعة من أدلة عامة على الإنترنت بتاريخ ديسمبر 2026، وقد تتغير المواعيد أو الأرقام. اتصل قبل الزيارة للتأكد. الحجز ولوحات التحكم نسخة تجريبية تعمل داخل المتصفح فقط بدون سيرفر."
   },
@@ -160,6 +196,15 @@ var I18N = {
     done: "Booking saved. Reference: ",
     gotoPatient: "Patient dashboard",
     newBadge: "New", allSpecs: "All specialties", unconfirmed: "Unconfirmed",
+    login: "Log in", signup: "Create account", acctMine: "My account",
+    acctLoginTitle: "Log in to the dashboards", acctLoginSub: "Pick an account type. Every account is a demo and lives in this browser only.",
+    acctNewTitle: "Create a demo account", acctNewSub: "A patient account or a doctor account. Saved in this browser only: no server, nothing is sent anywhere.",
+    acctDemo: "Demo: there is no real registration; data stays on this device.",
+    role_patient: "Patient", role_patient_d: "See your bookings",
+    role_doctor: "Doctor", role_doctor_d: "Demo password demo1234",
+    role_admin: "Admin", role_admin_d: "Manage listings and bookings",
+    acctGoLogin: "Log in", acctGoNew: "Create account", acctErr: "Enter a name and a valid mobile number.",
+    docPick: "Doctor (from the directory)", docPass: "Demo password (demo1234)", acctWrongPass: "The demo password is demo1234.",
     f1: "About", f2: "Dashboards", f3: "Sources",
     foot: "Data collected from public online directories in December 2026; hours and numbers may change. Call before visiting. Booking and dashboards are a browser-only demo with no server."
   },
@@ -181,6 +226,15 @@ var I18N = {
     done: "Rendez-vous enregistré. Référence : ",
     gotoPatient: "Espace patient",
     newBadge: "Nouveau", allSpecs: "Toutes spécialités", unconfirmed: "À confirmer",
+    login: "Connexion", signup: "Créer un compte", acctMine: "Mon compte",
+    acctLoginTitle: "Connexion aux tableaux de bord", acctLoginSub: "Choisissez un type de compte. Tous les comptes sont des démos, dans ce navigateur seulement.",
+    acctNewTitle: "Créer un compte démo", acctNewSub: "Compte patient ou compte médecin. Enregistré dans ce navigateur : pas de serveur, rien n'est envoyé.",
+    acctDemo: "Démo : pas d'inscription réelle, les données restent sur cet appareil.",
+    role_patient: "Patient", role_patient_d: "Voir vos rendez-vous",
+    role_doctor: "Médecin", role_doctor_d: "Mot de passe démo demo1234",
+    role_admin: "Admin", role_admin_d: "Gérer les fiches et les rendez-vous",
+    acctGoLogin: "Connexion", acctGoNew: "Créer le compte", acctErr: "Entrez un nom et un numéro valide.",
+    docPick: "Médecin (annuaire)", docPass: "Mot de passe démo (demo1234)", acctWrongPass: "Le mot de passe démo est demo1234.",
     f1: "À propos", f2: "Tableaux de bord", f3: "Sources",
     foot: "Données issues d'annuaires publics en décembre 2026 ; horaires et numéros susceptibles de changer. Appelez avant de vous déplacer. Réservation et tableaux de bord : démo locale sans serveur."
   }
@@ -285,16 +339,12 @@ function render() {
     return '<option value="' + o[0] + '"' + (area === o[0] ? " selected" : "") + ">" + o[1] + "</option>";
   }).join("");
 
-  // chips: specialties present in the current tab
+  // specialties present in the current tab, listed in the dropdown only
   var present = {};
   PLACES_ALL.filter(tabMatch).forEach(function (p) { present[p.s] = (present[p.s] || 0) + 1; });
   var chips = ["all"].concat(Object.keys(SPECIALTIES).filter(function (k) { return present[k]; }));
-  $("chips").innerHTML = chips.map(function (k) {
-    return '<button data-c="' + k + '" class="' + (chip === k ? "on" : "") + '">' +
-      (k === "all" ? t("all") : specName(k)) + "</button>";
-  }).join("");
 
-  // specialty dropdown (mirrors the chips)
+  // specialty dropdown
   var sp = document.getElementById("spec");
   if (sp) {
     sp.innerHTML = chips.map(function (k) {
@@ -360,9 +410,6 @@ function renderNews() {
 function bindButtons() {
   document.querySelectorAll("[data-t]").forEach(function (b) {
     b.onclick = function () { tab = b.getAttribute("data-t"); chip = "all"; render(); };
-  });
-  document.querySelectorAll("[data-c]").forEach(function (b) {
-    b.onclick = function () { chip = b.getAttribute("data-c"); render(); };
   });
   document.querySelectorAll("[data-book]").forEach(function (b) {
     b.onclick = function () { openBooking(b.getAttribute("data-book")); };
@@ -471,6 +518,7 @@ document.querySelectorAll(".langs button").forEach(function (b) {
     lang = b.getAttribute("data-l");
     document.querySelectorAll(".langs button").forEach(function (x) { x.classList.toggle("on", x === b); });
     render();
+    acctLabel();
   };
 });
 $("t-cta2").onclick = function () {
@@ -511,6 +559,84 @@ function tickClock() {
 }
 tickClock();
 setInterval(tickClock, 30000);
+
+/* ---------- demo accounts: login / create account (browser only) ---------- */
+var acctMode = "login", acctRole = "patient";
+function acctRoute(r) {
+  location.href = r === "doctor" ? "doctor.html" : (r === "admin" ? "admin.html" : "patient.html");
+}
+function acctLabel() {
+  var s = KZ.session();
+  var el = document.getElementById("t-login");
+  if (!el) return;
+  if (!s) { el.textContent = t("login"); return; }
+  el.textContent = (s.role === "patient" && s.name) ? s.name : t("acctMine");
+}
+function paintAcct() {
+  $("t-acctTitle").textContent = t(acctMode === "login" ? "acctLoginTitle" : "acctNewTitle");
+  $("t-acctSub").textContent = t(acctMode === "login" ? "acctLoginSub" : "acctNewSub");
+  $("t-acctDemo").textContent = t("acctDemo");
+  var roles = acctMode === "signup" ? ["patient", "doctor"] : ["patient", "doctor", "admin"];
+  if (roles.indexOf(acctRole) < 0) acctRole = "patient";
+  $("acctRoles").innerHTML = roles.map(function (r) {
+    return '<button class="role' + (acctRole === r ? " on" : "") + '" data-r="' + r + '" type="button">' +
+      "<b>" + t("role_" + r) + "</b><span>" + t("role_" + r + "_d") + "</span><i class=\"dTag\">demo</i></button>";
+  }).join("");
+  $("acctForm").style.display = (acctMode === "signup" && acctRole === "patient") ? "block" : "none";
+  $("acctDocForm").style.display = (acctMode === "signup" && acctRole === "doctor") ? "block" : "none";
+  $("t-name2").textContent = t("name");
+  $("t-phone2").textContent = t("phone");
+  $("t-docPick").textContent = t("docPick");
+  $("t-docPass").textContent = t("docPass");
+  $("acctDoc").innerHTML = PLACES_ALL.filter(function (p) { return p.t === "doctor"; }).map(function (p) {
+    return '<option value="' + p.id + '">' + p.ar + " — " + specName(p.s) + "</option>";
+  }).join("");
+  $("acctErr").style.display = "none";
+  $("acctCancel").textContent = t("cancel");
+  $("acctGo").textContent = t(acctMode === "login" ? "acctGoLogin" : "acctGoNew");
+  $("acctRoles").querySelectorAll("[data-r]").forEach(function (b) {
+    b.onclick = function () { acctRole = b.getAttribute("data-r"); paintAcct(); };
+  });
+}
+function openAcct(mode) {
+  acctMode = mode; acctRole = "patient";
+  $("acctModal").classList.add("open");
+  paintAcct();
+}
+function closeAcct() { $("acctModal").classList.remove("open"); }
+$("acctLogin").onclick = function () {
+  var s = KZ.session();
+  if (s) { acctRoute(s.role); return; }
+  openAcct("login");
+};
+$("acctNew").onclick = function () { openAcct("signup"); };
+$("acctCancel").onclick = closeAcct;
+$("acctModal").addEventListener("click", function (e) { if (e.target === $("acctModal")) closeAcct(); });
+$("acctGo").onclick = function () {
+  if (acctMode === "login") { acctRoute(acctRole); return; }
+  if (acctRole === "doctor") {
+    if ($("acctPass").value !== "demo1234") {
+      $("acctErr").style.display = "block";
+      $("acctErr").textContent = t("acctWrongPass");
+      return;
+    }
+    var did = $("acctDoc").value;
+    var doc = PLACES_ALL.filter(function (p) { return p.id === did; })[0];
+    KZ.signIn({ role: "doctor", doctorId: did, name: doc ? doc.ar : "" });
+    location.href = "doctor.html";
+    return;
+  }
+  if (acctRole !== "patient") { acctRoute(acctRole); return; }
+  var n = $("acctName").value.trim(), ph = $("acctPhone").value.trim();
+  if (!n || ph.replace(/\D/g, "").length < 9) {
+    $("acctErr").style.display = "block";
+    $("acctErr").textContent = t("acctErr");
+    return;
+  }
+  KZ.signIn({ role: "patient", name: n, phone: ph });
+  location.href = "patient.html";
+};
+acctLabel();
 
 
 </script>
