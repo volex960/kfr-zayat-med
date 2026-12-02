@@ -195,13 +195,22 @@ function norm(s) {
 }
 function t(key) { return I18N[lang][key] || I18N.ar[key]; }
 function specName(key) { var s = SPECIALTIES[key]; return s ? s[lang] || s.ar : key; }
+var SVG = {
+  doc: '<circle cx="12" cy="7" r="3.2"/><path d="M4.5 21c0-4.1 3.4-7.5 7.5-7.5s7.5 3.4 7.5 7.5z"/>',
+  ph: '<path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z"/>',
+  lab: '<path d="M9 3h6v2h-1v5.2l4.4 7.6A2 2 0 0 1 16.7 21H7.3a2 2 0 0 1-1.7-3.2L10 10.2V5H9z"/>',
+  rad: '<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3.2"/>',
+  ho: '<path d="M4 21V8l8-5 8 5v13h-5v-6h-6v6z"/>',
+  ctr: '<path d="M3 21V9l9-6 9 6v12h-6v-5H9v5z"/>',
+  phone: '<svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.5.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.4 21 3 13.6 3 4.5c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.5.1.4 0 .8-.2 1z"/></svg>',
+  pin: '<svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>',
+  cal: '<svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M7 2v2H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2zm12 8v9H5v-9z"/></svg>',
+  clock: '<svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 5v5.6l4 2.4-.8 1.4-5.2-3V7z"/></svg>'
+};
 function icon(p) {
-  if (p.t === "pharmacy") return ["💊", "ph"];
-  if (p.t === "hospital") return ["🏥", "ho"];
-  if (p.t === "lab") return ["🧪", "lab"];
-  if (p.t === "radiology") return ["🩻", "rad"];
-  if (p.t === "center") return ["🏬", "ctr"];
-  return ["🩺", "doc"];
+  var map = { pharmacy: "ph", hospital: "ho", lab: "lab", radiology: "rad", center: "ctr" };
+  var cls = map[p.t] || "doc";
+  return ['<svg viewBox="0 0 24 24" width="23" height="23" fill="currentColor">' + SVG[cls] + "</svg>", cls];
 }
 function areaOf(p) { return p.c || "كفر الزيات"; }
 
@@ -215,21 +224,21 @@ function tabMatch(p) { return tab === "all" ? true : p.t === tab; }
 function renderCard(p) {
   var ic = icon(p);
   var name = (lang === "ar" ? p.ar : (p.en || p.ar));
-  var hours = p.h ? '<div class="hours">🕐 ' + (p.h[lang] || p.h.ar) + "</div>" : "";
-  var call = p.p ? '<a class="call" href="tel:' + p.p + '">📞 ' + t("call") + "</a>" : "";
+  var hours = p.h ? '<div class="hours">' + SVG.clock + " " + (p.h[lang] || p.h.ar) + "</div>" : "";
+  var call = p.p ? '<a class="call" href="tel:' + p.p + '">' + SVG.phone + " " + t("call") + "</a>" : "";
   var map = '<a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/' +
-    encodeURIComponent(name + " " + p.a + " كفر الزيات") + '">📍 ' + t("map") + "</a>";
+    encodeURIComponent(name + " " + p.a + " كفر الزيات") + '">' + SVG.pin + " " + t("map") + "</a>";
   var book = (p.t !== "pharmacy")
-    ? '<button class="book" data-book="' + p.id + '">🗓 ' + t("book") + "</button>" : "";
+    ? '<button class="book" data-book="' + p.id + '">' + SVG.cal + " " + t("book") + "</button>" : "";
   var badges = '<div class="badges">';
   if (p.n) badges += '<span class="badge new">' + t("newBadge") + "</span>";
   if (areaOf(p) !== "كفر الزيات") badges += '<span class="badge area">' + areaOf(p) + "</span>";
   badges += "</div>";
   return '<article class="card">' +
-    '<div class="icn ' + ic[1] + '">' + ic[0] + "</div>" +
+    '<div class="card-top"><div class="icn ' + ic[1] + '">' + ic[0] + "</div>" +
     '<div class="body"><h3>' + name + "</h3>" +
-    '<div class="spec">' + specName(p.s) + "</div>" +
-    '<div class="addr">' + p.a + "</div>" + hours + badges + "</div>" +
+    '<div class="spec">' + specName(p.s) + "</div></div></div>" +
+    '<div class="addr">' + p.a + "</div>" + hours + badges +
     '<div class="acts">' + call + map + book + "</div></article>";
 }
 
@@ -447,6 +456,9 @@ $("t-clinics-all").onclick = function (e) {
 })();
 render();
 counts();
+setTimeout(function () {
+  document.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("in"); });
+}, 900);
 </script>
 </body>
 </html>
