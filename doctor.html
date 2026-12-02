@@ -48,6 +48,21 @@
         </table>
         <p id="empty" class="hint" style="display:none;margin-top:10px;color:#5b6b64">مفيش حجوزات لسه.</p>
       </div>
+
+      <div class="panel">
+        <h2>صورة الطبيب</h2>
+        <p class="hint" style="color:#5b6b64;font-size:13px">ارفع صورة واضحة (وش الطبيب، خلفية بسيطة). الصورة بتتحفظ في المتصفح ده بس في النسخة التجريبية، وبعدها بتظهر على كارت الطبيب في الدليل.</p>
+        <div style="display:flex;gap:12px;align-items:center;margin:12px 0">
+          <div id="photoPrev" class="avatar ph" style="width:72px;height:72px;border-radius:16px"></div>
+          <div>
+            <input id="photoFile" type="file" accept="image/*" style="font-size:13px">
+            <div class="row" style="display:flex;gap:8px;margin-top:8px">
+              <button class="btn btn-outline btn-sm" id="photoClear" type="button">شيل الصورة</button>
+            </div>
+          </div>
+        </div>
+        <p id="photoMsg" class="ok" style="display:none;margin-top:6px">اتحفظت في المتصفح.</p>
+      </div>
       <div class="panel">
         <h2>مواعيد العيادة</h2>
         <p class="hint" style="color:#5b6b64;font-size:13px">الأيام والساعات اللي بتستقبل فيها، وتظهر للمرضى وقت الحجز.</p>
@@ -154,6 +169,7 @@ $("loginBtn").onclick = function () {
   KZ.signIn(me);
   $("loginView").style.display = "none";
   $("dashView").style.display = "block";
+  try { paintPhoto(); } catch (e) {}
   render();
 };
 $("logout").onclick = function () {
@@ -168,6 +184,37 @@ if (me && me.role === "doctor") {
   $("dashView").style.display = "block";
   render();
 }
+
+/* ---------- demo photo upload ---------- */
+function paintPhoto() {
+  var box = document.getElementById("photoPrev");
+  var me = KZ.session();
+  var src = me && me.doctorId ? (KZ.photos()[me.doctorId] || null) : null;
+  box.innerHTML = src ? '<img src="' + src + '" alt="">' : "";
+}
+document.getElementById("photoFile").addEventListener("change", function (e) {
+  var f = e.target.files && e.target.files[0];
+  var me = KZ.session();
+  if (!f || !me || !me.doctorId) return;
+  if (f.size > 2.5 * 1024 * 1024) {
+    alert("الصورة كبيرة، اختار صورة أقل من 2.5 ميجا.");
+    return;
+  }
+  var r = new FileReader();
+  r.onload = function () {
+    KZ.setPhoto(me.doctorId, r.result);
+    paintPhoto();
+    var m = document.getElementById("photoMsg");
+    m.style.display = "block";
+    setTimeout(function () { m.style.display = "none"; }, 2500);
+  };
+  r.readAsDataURL(f);
+});
+document.getElementById("photoClear").addEventListener("click", function () {
+  var me = KZ.session();
+  if (me && me.doctorId) { KZ.setPhoto(me.doctorId, null); paintPhoto(); }
+});
+
 </script>
 </body>
 </html>
