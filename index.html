@@ -26,6 +26,7 @@
       <button class="btn btn-ghost" id="t-cta2"></button>
       <a class="btn btn-ghost" href="patient.html" id="t-cta3"></a>
     </div>
+    <div class="nowline" id="nowline"></div>
     <div class="stats">
       <div class="stat"><b data-count="doctors">0</b><span id="t-s1"></span></div>
       <div class="stat"><b data-count="pharmacies">0</b><span id="t-s2"></span></div>
@@ -41,6 +42,7 @@
     <div class="searchrow">
       <input id="q" type="search" autocomplete="off">
       <select id="area"></select>
+      <select id="spec"></select>
     </div>
     <div class="tabs" id="tabs"></div>
     <div class="chips" id="chips"></div>
@@ -74,6 +76,7 @@
     <div>
       <h4 id="t-f1"></h4>
       <p id="t-foot"></p>
+      <p style="font-size:12px;opacity:.75;margin-top:8px">آخر تحديث للبيانات: 2 ديسمبر 2026 · البيانات من أدلة عامة، أكد العنوان والميعاد بالتليفون قبل الزيارة.</p>
     </div>
     <div>
       <h4 id="t-f2"></h4>
@@ -134,7 +137,7 @@ var I18N = {
     note: "ملاحظات (اختياري)", cancel: "إلغاء", send: "تأكيد الحجز", close: "تم",
     done: "تم تسجيل الحجز بنجاح. كود الحجز: ",
     gotoPatient: "لوحة المريض",
-    newBadge: "جديد",
+    newBadge: "جديد", allSpecs: "كل التخصصات", unconfirmed: "للتأكيد",
     f1: "عن الدليل", f2: "لوحات التحكم", f3: "المصادر",
     foot: "البيانات مجموعة من أدلة عامة على الإنترنت بتاريخ ديسمبر 2026، وقد تتغير المواعيد أو الأرقام. اتصل قبل الزيارة للتأكد. الحجز ولوحات التحكم نسخة تجريبية تعمل داخل المتصفح فقط بدون سيرفر."
   },
@@ -155,7 +158,7 @@ var I18N = {
     note: "Notes (optional)", cancel: "Cancel", send: "Confirm booking", close: "Done",
     done: "Booking saved. Reference: ",
     gotoPatient: "Patient dashboard",
-    newBadge: "New",
+    newBadge: "New", allSpecs: "All specialties", unconfirmed: "Unconfirmed",
     f1: "About", f2: "Dashboards", f3: "Sources",
     foot: "Data collected from public online directories in December 2026; hours and numbers may change. Call before visiting. Booking and dashboards are a browser-only demo with no server."
   },
@@ -176,7 +179,7 @@ var I18N = {
     note: "Remarques (facultatif)", cancel: "Annuler", send: "Confirmer", close: "OK",
     done: "Rendez-vous enregistré. Référence : ",
     gotoPatient: "Espace patient",
-    newBadge: "Nouveau",
+    newBadge: "Nouveau", allSpecs: "Toutes spécialités", unconfirmed: "À confirmer",
     f1: "À propos", f2: "Tableaux de bord", f3: "Sources",
     foot: "Données issues d'annuaires publics en décembre 2026 ; horaires et numéros susceptibles de changer. Appelez avant de vous déplacer. Réservation et tableaux de bord : démo locale sans serveur."
   }
@@ -233,6 +236,7 @@ function renderCard(p) {
     ? '<button class="book" data-book="' + p.id + '">' + SVG.cal + " " + t("book") + "</button>" : "";
   var badges = '<div class="badges">';
   if (p.n) badges += '<span class="badge new">' + t("newBadge") + "</span>";
+  if (p.nv) badges += '<span class="badge nv">' + t("unconfirmed") + "</span>";
   if (areaOf(p) !== "كفر الزيات") badges += '<span class="badge area">' + areaOf(p) + "</span>";
   badges += "</div>";
   return '<article class="card">' +
@@ -283,6 +287,15 @@ function render() {
       (k === "all" ? t("all") : specName(k)) + "</button>";
   }).join("");
 
+  // specialty dropdown (mirrors the chips)
+  var sp = document.getElementById("spec");
+  if (sp) {
+    sp.innerHTML = chips.map(function (k) {
+      return '<option value="' + k + '"' + (chip === k ? " selected" : "") + ">" +
+        (k === "all" ? t("allSpecs") : specName(k)) + "</option>";
+    }).join("");
+  }
+
   var nq = norm(query);
   var rows = PLACES_ALL.filter(function (p) {
     if (!tabMatch(p) || !areaMatch(p)) return false;
@@ -316,14 +329,18 @@ function renderNews() {
   var labs = PLACES_ALL.filter(function (p) { return p.t === "lab" || p.t === "radiology"; }).length;
   var items = [
     { d: "2026-12-02", h: "توسيع الدليل: " + PLACES_ALL.length + " منشأة طبية", p: "أضفنا أطباء في كل التخصصات (أعصاب، أسنان، نساء، باطنة وأكثر)، ومعامل تحاليل ومراكز أشعة وعيادات، ووسّعنا البحث ليشمل قرى المركز." },
-    { d: "2026-12-02", h: "حجز موعد أونلاين", p: "تقدر تحجز مع أي طبيب من الكارت نفسه، والحجز يظهر في لوحة المريض ولوحة الطبيب." },
+    { d: "2026-11-20", h: "عيادات كلى جديدة في مستشفى كفر الزيات العام", p: "صحة الغربية أعلنت افتتاح عيادات جديدة لأمراض الكلى بمستشفى كفر الزيات العام. المصدر: بوابة أخبار اليوم." },
+    { d: "2026-12-02", h: "تصحيح بيانات الأطباء والعناوين", p: "شلنا أطباء اتأكد إنهم سابوا المركز، وبنراجع العناوين والتخصصات واحد واحد. لو عارف دكتور مشي أو عنوان اتغير، ابعتلنا." },
+    { d: "2026-12-02", h: "شاشة حجز تجريبية", p: "في شاشة حجز للعرض على الكارت نفسه، والحجز التجريبي يظهر في لوحة المريض ولوحة الطبيب. الحجز الفعلي بالتليفون مع العيادة." },
     { d: "2026-12-02", h: doctors + " طبيب و" + labs + " معمل ومركز أشعة", p: "أرقام التليفونات مضافة فقط للمنشآت التي نشرت رقمها في مصدر عام، والباقي عبر خرائط جوجل." },
     { d: "2026-12-01", h: "بداية الدليل", p: "الدليل بدأ بصيدليات وأطباء مدينة كفر الزيات، والبيانات محدّثة من أدلة عامة في ديسمبر 2026." }
   ];
   if (lang !== "ar") {
     items = [
       { d: "2026-12-02", h: "Directory expanded: " + PLACES_ALL.length + " facilities", p: "Doctors across all specialties (neurology, dentistry, OB/GYN, internal medicine and more), laboratories, radiology centres and clinics, with search widened to the villages of the markaz." },
-      { d: "2026-12-02", h: "Online appointment booking", p: "Book with any doctor from the card itself; the booking shows up in the patient and doctor dashboards." },
+      { d: "2026-11-20", h: "New kidney clinics at Kafr El Zayat General Hospital", p: "Gharbia health directorate announced new nephrology clinics at the general hospital. Source: Akhbar El Yom." },
+      { d: "2026-12-02", h: "Doctor and address corrections", p: "Doctors who have left the markaz were removed, and addresses and specialties are being re-checked one by one." },
+      { d: "2026-12-02", h: "Demo booking screen", p: "A demo booking screen on each card; demo bookings appear in the patient and doctor dashboards. Real bookings are by phone with the clinic." },
       { d: "2026-12-02", h: doctors + " doctors and " + labs + " labs/imaging centres", p: "Phone numbers are added only where a public source published one; the rest link to Google Maps." },
       { d: "2026-12-01", h: "The directory launched", p: "It started with pharmacies and doctors in Kafr El Zayat city, built from public directories in December 2026." }
     ];
@@ -434,6 +451,7 @@ function counts() {
 /* ---------- wiring ---------- */
 $("q").addEventListener("input", function (e) { query = e.target.value; render(); });
 $("area").addEventListener("change", function (e) { area = e.target.value; render(); });
+$("spec").addEventListener("change", function (e) { chip = e.target.value; render(); });
 document.querySelectorAll(".langs button").forEach(function (b) {
   b.onclick = function () {
     lang = b.getAttribute("data-l");
@@ -462,6 +480,24 @@ $("t-clinics-all").onclick = function (e) {
 })();
 render();
 counts();
+
+/* live date, day and time */
+function tickClock() {
+  var el = document.getElementById("nowline");
+  if (!el) return;
+  var loc = lang === "ar" ? "ar-EG" : (lang === "fr" ? "fr-FR" : "en-GB");
+  var now = new Date();
+  try {
+    var d = new Intl.DateTimeFormat(loc, { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(now);
+    var tm = new Intl.DateTimeFormat(loc, { hour: "2-digit", minute: "2-digit" }).format(now);
+    el.textContent = d + " · " + tm;
+  } catch (e) {
+    el.textContent = now.toLocaleString();
+  }
+}
+tickClock();
+setInterval(tickClock, 30000);
+
 
 </script>
 </body>
