@@ -190,4 +190,13 @@ const PLACES = [
   { t:"pharmacy", s:"pharmacy", ar:"صيدلية مصر", a:"شارع عمر بن الخطاب - كفر الزيات", n:1 },
   { t:"pharmacy", s:"pharmacy", ar:"صيدلية مكة الجديدة", en:"Mekka New Pharmacy", a:"شارع جامع السهلى - كفر الزيات", p:"+20402545593" },
   { t:"pharmacy", s:"pharmacy", ar:"صيدلية نصر الدين", en:"Nasr El-Din Pharmacy", a:"شارع مشروع ناصر - كفر الزيات" },
+  { t:"center", s:"physio", ar:"مركز كيان للعلاج الطبيعي", en:"Kayan Physiotherapy Center", a:"كفر الزيات", nv:"1", h:{ar:"اتصل للتأكد من المواعيد",en:"Call to confirm hours",fr:"Appelez pour confirmer les horaires"} },
+  { t:"center", s:"dental", ar:"مركز دنتولوجي للأسنان", en:"Dentology Dental Center", a:"كفر الزيات", nv:"1", h:{ar:"اتصل للتأكد من المواعيد",en:"Call to confirm hours",fr:"Appelez pour confirmer les horaires"} },
+  { t:"center", s:"dental", ar:"مركز د. محمد الصواف لطب وجراحة الأسنان", en:"Dr. Mohamed El-Sawwaf Dental Center", a:"كفر الزيات", nv:"1", h:{ar:"اتصل للتأكد من المواعيد",en:"Call to confirm hours",fr:"Appelez pour confirmer les horaires"} },
+  { t:"center", s:"dental", ar:"مركز د. مصطفى محمود لزراعة وتقويم الأسنان", en:"Dr. Mostafa Mahmoud Dental Center", a:"شارع الشيخ عمر - أعلى صيدلية الحصاوي", h:{ar:"اتصل للتأكد من المواعيد",en:"Call to confirm hours",fr:"Appelez pour confirmer les horaires"} },
+  { t:"center", s:"dental", ar:"عيادة دايموند للأسنان", en:"Diamond Dental Clinic", a:"شارع أبو عوف - بجوار مدرسة بيبي لاند", h:{ar:"اتصل للتأكد من المواعيد",en:"Call to confirm hours",fr:"Appelez pour confirmer les horaires"} },
+  { t:"radiology", s:"radiology", ar:"مركز الشعراوي للأشعة", en:"El-Sharaawy Radiology Center", a:"كفر الزيات", nv:"1", h:{ar:"اتصل للتأكد من المواعيد",en:"Call to confirm hours",fr:"Appelez pour confirmer les horaires"} },
+  { t:"radiology", s:"radiology", ar:"مركز الحياة للأشعة", en:"Al Hayat Radiology Center", a:"كفر الزيات", nv:"1", h:{ar:"اتصل للتأكد من المواعيد",en:"Call to confirm hours",fr:"Appelez pour confirmer les horaires"} },
+  { t:"lab", s:"lab", ar:"معمل المختبر (مؤمنة كامل)", en:"Al Mokhtabar Lab (Moumena Kamel)", a:"شارع سعد زغلول تقاطع شارع الجيش - الدور الأول", h:{ar:"اتصل للتأكد من المواعيد",en:"Call to confirm hours",fr:"Appelez pour confirmer les horaires"} },
+  { t:"lab", s:"lab", ar:"معامل ألفا", en:"Alpha Labs", a:"شارع سعد زغلول - كفر الزيات", nv:"1", h:{ar:"اتصل للتأكد من المواعيد",en:"Call to confirm hours",fr:"Appelez pour confirmer les horaires"} },
 ];
