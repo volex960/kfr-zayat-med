@@ -92,11 +92,11 @@
     <div>
       <h4 id="t-f1"></h4>
       <p id="t-foot"></p>
-      <p style="font-size:12px;opacity:.75;margin-top:8px">آخر تحديث للبيانات: 2 ديسمبر 2026 · البيانات من أدلة عامة، أكد العنوان والميعاد بالتليفون قبل الزيارة.</p>
+      <p id="t-footupd" style="font-size:12px;opacity:.75;margin-top:8px"></p>
     </div>
     <div>
       <h4 id="t-f2"></h4>
-      <p><a href="admin.html">لوحة تحكم الإدارة</a> · <a href="doctor.html">لوحة الطبيب</a> · <a href="patient.html">لوحة المريض</a></p>
+      <p><a href="admin.html" id="t-dashA"></a> · <a href="doctor.html" id="t-dashD"></a> · <a href="patient.html" id="t-dashP"></a></p>
     </div>
     <div>
       <h4 id="t-f3"></h4>
@@ -109,7 +109,7 @@
   <div class="sheet">
     <h3 id="t-book"></h3>
     <p class="sub" id="bookWho"></p>
-    <div class="demo-note">نسخة تجريبية: الحجز هنا للعرض بس ومش بيوصل للعيادة. للحجز الفعلي اتصل بالعيادة بالتليفون.</div>
+    <div class="demo-note" id="t-bookdemo"></div>
     <div id="bookForm">
       <div class="field"><label id="t-name"></label><input id="bName" type="text" autocomplete="name"></div>
       <div class="field"><label id="t-phone"></label><input id="bPhone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx"></div>
@@ -186,6 +186,9 @@ var I18N = {
     acctGoLogin: "دخول", acctGoNew: "إنشاء الحساب", acctErr: "اكتب الاسم ورقم موبايل صحيح.",
     docPick: "الطبيب (من الدليل)", docPass: "الباسورد التجريبي (demo1234)", acctWrongPass: "الباسورد التجريبي هو demo1234.",
     f1: "عن الدليل", f2: "لوحات التحكم", f3: "المصادر",
+    footUpd: "آخر تحديث للبيانات: 2 ديسمبر 2026 · البيانات من أدلة عامة، أكد العنوان والميعاد بالتليفون قبل الزيارة.",
+    dashAdmin: "لوحة تحكم الإدارة", dashDoctor: "لوحة الطبيب", dashPatient: "لوحة المريض",
+    bookDemo: "نسخة تجريبية: الحجز هنا للعرض بس ومش بيوصل للعيادة. للحجز الفعلي اتصل بالعيادة بالتليفون.",
     foot: "البيانات مجموعة من أدلة عامة على الإنترنت بتاريخ ديسمبر 2026، وقد تتغير المواعيد أو الأرقام. اتصل قبل الزيارة للتأكد. الحجز ولوحات التحكم نسخة تجريبية تعمل داخل المتصفح فقط بدون سيرفر."
   },
   en: {
@@ -216,6 +219,9 @@ var I18N = {
     acctGoLogin: "Log in", acctGoNew: "Create account", acctErr: "Enter a name and a valid mobile number.",
     docPick: "Doctor (from the directory)", docPass: "Demo password (demo1234)", acctWrongPass: "The demo password is demo1234.",
     f1: "About", f2: "Dashboards", f3: "Sources",
+    footUpd: "Data last updated 2 December 2026 · Collected from public directories; confirm the address and time by phone before visiting.",
+    dashAdmin: "Admin dashboard", dashDoctor: "Doctor dashboard", dashPatient: "Patient dashboard",
+    bookDemo: "Demo only: this booking is for show and never reaches the clinic. To book for real, call the clinic.",
     foot: "Data collected from public online directories in December 2026; hours and numbers may change. Call before visiting. Booking and dashboards are a browser-only demo with no server."
   },
   fr: {
@@ -246,6 +252,9 @@ var I18N = {
     acctGoLogin: "Connexion", acctGoNew: "Créer le compte", acctErr: "Entrez un nom et un numéro valide.",
     docPick: "Médecin (annuaire)", docPass: "Mot de passe démo (demo1234)", acctWrongPass: "Le mot de passe démo est demo1234.",
     f1: "À propos", f2: "Tableaux de bord", f3: "Sources",
+    footUpd: "Données mises à jour le 2 décembre 2026 · Issues d'annuaires publics ; confirmez l'adresse et l'horaire par téléphone avant de vous déplacer.",
+    dashAdmin: "Tableau de bord admin", dashDoctor: "Espace médecin", dashPatient: "Espace patient",
+    bookDemo: "Démo uniquement : cette réservation est fictive et n'atteint pas la clinique. Pour réserver vraiment, appelez la clinique.",
     foot: "Données issues d'annuaires publics en décembre 2026 ; horaires et numéros susceptibles de changer. Appelez avant de vous déplacer. Réservation et tableaux de bord : démo locale sans serveur."
   }
 };
@@ -343,6 +352,10 @@ function render() {
   $("t-news").textContent = t("news");
   $("t-f1").textContent = t("f1"); $("t-f2").textContent = t("f2"); $("t-f3").textContent = t("f3");
   $("t-foot").textContent = t("foot");
+  $("t-footupd").textContent = t("footUpd");
+  $("t-dashA").textContent = t("dashAdmin");
+  $("t-dashD").textContent = t("dashDoctor");
+  $("t-dashP").textContent = t("dashPatient");
 
   // tabs
   $("tabs").innerHTML = TYPES.map(function (k) {
@@ -440,6 +453,7 @@ function openBooking(id) {
   var name = lang === "ar" ? currentPlace.ar : (currentPlace.en || currentPlace.ar);
   $("bookWho").textContent = name + " · " + specName(currentPlace.s) + " · " + currentPlace.a;
   $("t-book").textContent = t("bookTitle");
+  var bd = document.getElementById("t-bookdemo"); if (bd) bd.textContent = t("bookDemo");
   $("t-name").textContent = t("name");
   $("t-phone").textContent = t("phone");
   $("t-date").textContent = t("date");
@@ -535,6 +549,7 @@ function setLang(l, b) {
   var now = document.getElementById("langNow");
   if (now) now.textContent = l === "ar" ? "عربي" : (l === "fr" ? "Français" : "English");
   render(); acctLabel();
+  if (typeof tickClock === "function") tickClock();
 }
 document.querySelectorAll(".langMenu [data-l]").forEach(function (b) {
   b.onclick = function () {
@@ -611,6 +626,8 @@ function acctLabel() {
   var s = KZ.session();
   var el = document.getElementById("t-login");
   if (!el) return;
+  var sg = document.getElementById("t-signup");
+  if (sg) sg.textContent = t("signup");
   if (!s) { el.textContent = t("login"); return; }
   el.textContent = (s.role === "patient" && s.name) ? s.name : t("acctMine");
 }
