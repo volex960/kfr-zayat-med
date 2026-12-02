@@ -42,7 +42,17 @@ html[dir="ltr"] .hero .veil{background:linear-gradient(270deg,rgba(6,42,32,.88) 
 .hero .langs{display:flex;gap:6px}
 .hero .langs button{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);color:#fff;border-radius:14px;padding:4px 11px;font-size:12px;cursor:pointer}
 .hero .langs button.on{background:#fff;color:var(--green-d);font-weight:700}
-.hero .langs .globe{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);color:#fff}
+.hero .langs{position:relative}
+.hero .langs .globe{display:inline-flex;align-items:center;gap:6px;height:30px;border-radius:15px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.5);color:#fff;padding:0 11px;font-size:12px;cursor:pointer;font-family:inherit}
+.hero .langs .globe:hover{background:rgba(255,255,255,.3)}
+.hero .langMenu{position:absolute;top:calc(100% + 8px);inset-inline-end:0;background:#fff;border-radius:14px;box-shadow:0 14px 36px rgba(0,0,0,.22);padding:6px;min-width:150px;display:none;z-index:6}
+.hero .langMenu.open{display:block;animation:pop .16s ease both}
+.hero .langMenu button{display:block;width:100%;text-align:start;background:transparent;border:0;color:#12332a;border-radius:9px;padding:8px 11px;font-size:13.5px;cursor:pointer;font-family:inherit}
+.hero .langMenu button:hover{background:#eef4f1}
+.hero .langMenu button.on{background:var(--green-d);color:#fff;font-weight:700}
+.heroSearch{display:flex;gap:8px;margin-top:22px;max-width:640px;background:rgba(255,255,255,.97);border-radius:16px;padding:6px;box-shadow:0 16px 36px rgba(0,0,0,.24);animation:riseIn 1s .3s cubic-bezier(.16,.84,.3,1) both}
+.heroSearch input{flex:1;min-width:0;border:0;background:transparent;padding:12px 14px;font-size:15px;font-family:inherit;color:#0d2a22;outline:none}
+.heroSearch .btn{white-space:nowrap;border-radius:12px}
 .float{position:absolute;border-radius:50%;background:rgba(255,255,255,.09);animation:float 9s ease-in-out infinite}
 .float.f1{width:180px;height:180px;top:-40px;inset-inline-start:-40px}
 .float.f2{width:90px;height:90px;bottom:30px;inset-inline-end:12%}
@@ -71,6 +81,8 @@ html[dir="ltr"] .hero .veil{background:linear-gradient(270deg,rgba(6,42,32,.88) 
 .modal .role .dTag{position:absolute;top:9px;inset-inline-end:10px;font-style:normal;font-size:9px;text-transform:uppercase;background:#eef4f1;color:#0d4a37;border-radius:6px;padding:1px 5px}
 @media (max-width:560px){
   .hero{display:block}
+  .heroSearch{max-width:none;margin-top:16px}
+  .heroSearch input{font-size:14px;padding:10px 12px}
   .hero .topbar{position:relative;padding:10px 10px 0;gap:6px;justify-content:center}
   .hero .inner{padding:18px 20px 40px}
   .hero .langs button{padding:3px 8px;font-size:11px}
