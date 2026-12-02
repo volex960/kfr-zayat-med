@@ -75,8 +75,26 @@
     </div>
 
     <div class="panel">
-      <h2>بيانات الطبيب في الدليل</h2>
-      <p id="profile" style="font-size:13.5px;color:#33443d"></p>
+      <h2>بياناتي في الدليل</h2>
+      <div class="demo-note">نسخة تجريبية: التعديل محفوظ في المتصفح ده بس.</div>
+      <p class="hint" style="color:#5b6b64;font-size:13px">صلاحيتك هنا: بياناتك انت، والتخصص بتاعك (<b id="specTitle2"></b>). باقي التخصصات والبيانات كلها للإدارة.</p>
+      <div class="field"><label>الاسم</label><input id="pName" type="text"></div>
+      <div class="field"><label>العنوان</label><input id="pAddr" type="text"></div>
+      <div class="field"><label>التليفون</label><input id="pPhone" type="tel" inputmode="tel"></div>
+      <div class="row" style="display:flex;justify-content:flex-end"><button class="btn btn-green" id="saveProfile" type="button">حفظ بياناتي</button></div>
+      <p id="profMsg" class="ok" style="display:none;margin-top:10px">اتحفظ في المتصفح.</p>
+    </div>
+
+    <div class="panel">
+      <h2>تخصصي: <span id="specTitle"></span></h2>
+      <p class="hint" style="color:#5b6b64;font-size:13px">تقدر تضيف أو تعدّل داخل تخصصك انت بس. مفيش حذف من هنا، وتعديل باقي التخصصات أو حذف أي بيانات للإدارة.</p>
+      <table id="specTbl"><thead><tr><th>الاسم</th><th>العنوان</th><th>التليفون</th><th>إجراء</th></tr></thead><tbody></tbody></table>
+      <h3 style="margin-top:16px;font-size:15px">إضافة جديد في تخصصي</h3>
+      <div class="field"><label>الاسم</label><input id="nName" type="text"></div>
+      <div class="field"><label>العنوان</label><input id="nAddr" type="text"></div>
+      <div class="field"><label>التليفون</label><input id="nPhone" type="tel" inputmode="tel"></div>
+      <div class="row" style="display:flex;justify-content:flex-end"><button class="btn btn-green" id="addSpec" type="button">إضافة</button></div>
+      <p id="specMsg" class="ok" style="display:none;margin-top:10px"></p>
     </div>
   </main>
 </div>
@@ -105,8 +123,6 @@ function render() {
   if (!doc) return;
   $("docName").textContent = doc.ar;
   $("docSpec").textContent = (SPECIALTIES[doc.s] ? SPECIALTIES[doc.s].ar : "") + " · " + doc.a;
-  $("profile").textContent = doc.ar + " — " + (SPECIALTIES[doc.s] ? SPECIALTIES[doc.s].ar : "") + " — " + doc.a +
-    (doc.p ? " — " + doc.p : " — مفيش رقم منشور");
 
   var mine = KZ.bookings().filter(function (b) { return b.doctorId === doc.id; })
     .sort(function (a, b) { return (a.date + a.time).localeCompare(b.date + b.time); });
@@ -147,6 +163,7 @@ function render() {
   });
   $("from").value = conf.from;
   $("to").value = conf.to;
+  renderSpec();
 }
 
 $("saveAvail").onclick = function () {
@@ -170,6 +187,7 @@ $("loginBtn").onclick = function () {
   $("loginView").style.display = "none";
   $("dashView").style.display = "block";
   try { paintPhoto(); } catch (e) {}
+  fillProfile();
   render();
 };
 $("logout").onclick = function () {
@@ -182,8 +200,65 @@ $("logout").onclick = function () {
 if (me && me.role === "doctor") {
   $("loginView").style.display = "none";
   $("dashView").style.display = "block";
+  fillProfile();
   render();
 }
+
+/* ---------- scoped editing: own profile + own specialty only ---------- */
+var editingId = null;
+function specLabel() { var d = docOf(); return d && SPECIALTIES[d.s] ? SPECIALTIES[d.s].ar : ""; }
+function fillProfile() {
+  var d = docOf(); if (!d) return;
+  $("pName").value = d.ar || ""; $("pAddr").value = d.a || ""; $("pPhone").value = d.p || "";
+  $("specTitle2").textContent = specLabel();
+}
+function renderSpec() {
+  var d = docOf(); if (!d) return;
+  $("specTitle").textContent = specLabel();
+  $("specTitle2").textContent = specLabel();
+  var rows = places.filter(function (p) { return p.s === d.s; });
+  $("specTbl").querySelector("tbody").innerHTML = rows.map(function (p) {
+    return "<tr><td>" + p.ar + "</td><td>" + (p.a || "") + "</td><td>" + (p.p || "—") + "</td>" +
+      '<td><button class="btn btn-outline btn-sm" data-edit="' + p.id + '">تعديل</button></td></tr>';
+  }).join("");
+  $("specTbl").querySelectorAll("[data-edit]").forEach(function (b) {
+    b.onclick = function () {
+      var id = b.getAttribute("data-edit");
+      var p = places.filter(function (x) { return x.id === id; })[0];
+      var mine = docOf();
+      if (!p || !mine || p.s !== mine.s) { $("specMsg").style.display = "block"; $("specMsg").textContent = "ده مش في تخصصك، مش مسموح."; return; }
+      editingId = id;
+      $("nName").value = p.ar || ""; $("nAddr").value = p.a || ""; $("nPhone").value = p.p || "";
+      $("addSpec").textContent = "حفظ التعديل";
+      $("specMsg").style.display = "block"; $("specMsg").textContent = "بتعدّل: " + p.ar;
+    };
+  });
+}
+$("saveProfile").onclick = function () {
+  var d = docOf(); if (!d) return;
+  KZ.editListing(d.id, { ar: $("pName").value.trim() || d.ar, a: $("pAddr").value.trim(), p: $("pPhone").value.trim() });
+  places = KZ.mergedPlaces();
+  fillProfile(); render();
+  $("profMsg").style.display = "block"; setTimeout(function () { $("profMsg").style.display = "none"; }, 2500);
+};
+$("addSpec").onclick = function () {
+  var d = docOf(); if (!d) return;
+  var nm = $("nName").value.trim(), ad = $("nAddr").value.trim(), ph = $("nPhone").value.trim();
+  if (!nm) { $("specMsg").style.display = "block"; $("specMsg").textContent = "اكتب الاسم الأول."; return; }
+  if (editingId) {
+    var tgt = places.filter(function (x) { return x.id === editingId; })[0];
+    if (!tgt || tgt.s !== d.s) { $("specMsg").style.display = "block"; $("specMsg").textContent = "ده مش في تخصصك، مش مسموح."; editingId = null; $("addSpec").textContent = "إضافة"; return; }
+    KZ.editListing(editingId, { ar: nm, a: ad, p: ph });
+  } else {
+    KZ.addListing({ t: d.t, s: d.s, ar: nm, a: ad, p: ph });
+  }
+  editingId = null;
+  $("addSpec").textContent = "إضافة";
+  $("nName").value = ""; $("nAddr").value = ""; $("nPhone").value = "";
+  places = KZ.mergedPlaces();
+  render();
+  $("specMsg").style.display = "block"; $("specMsg").textContent = "اتحفظ في المتصفح (نسخة تجريبية).";
+};
 
 /* ---------- demo photo upload ---------- */
 function paintPhoto() {
