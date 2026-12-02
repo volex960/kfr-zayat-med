@@ -6,7 +6,6 @@
   --r:16px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
 body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 img{max-width:100%;display:block}
@@ -16,7 +15,7 @@ button{font-family:inherit}
 .hero{position:relative;min-height:460px;display:flex;align-items:center;overflow:hidden;
   background:linear-gradient(135deg,#0a6b49,#0e8a5f 55%,#12a06d);color:#fff}
 .hero .bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.28;
-  transform:scale(1.05);animation:heroZoom 24s ease-in-out infinite alternate}
+  transform:scale(1.05);animation:heroZoom 16s ease-out both}
 .hero .veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,60,44,.92) 0%,rgba(8,60,44,.72) 45%,rgba(8,60,44,.25) 100%)}
 html[dir="ltr"] .hero .veil{background:linear-gradient(270deg,rgba(8,60,44,.92) 0%,rgba(8,60,44,.72) 45%,rgba(8,60,44,.25) 100%)}
 .hero .inner{position:relative;max-width:1100px;margin:0 auto;padding:64px 20px;width:100%}
@@ -44,8 +43,8 @@ html[dir="ltr"] .hero .veil{background:linear-gradient(270deg,rgba(8,60,44,.92) 
 .float.f3{width:54px;height:54px;top:40%;inset-inline-end:32%;animation-delay:1.4s}
 
 /* ---------- toolbar ---------- */
-.toolbar{position:sticky;top:0;z-index:40;background:rgba(244,247,245,.94);backdrop-filter:blur(10px);
-  border-bottom:1px solid var(--line);padding:12px 16px}
+.toolbar{position:sticky;top:0;z-index:40;background:rgba(244,247,245,.97);
+  border-bottom:1px solid var(--line);padding:12px 16px;transform:translateZ(0)}
 .toolbar .wrap{max-width:1100px;margin:0 auto}
 .searchrow{display:flex;gap:8px;flex-wrap:wrap}
 .searchrow input[type="search"]{flex:1 1 260px;padding:13px 16px;border:1px solid var(--line);border-radius:12px;font-size:15px;background:#fff;box-shadow:var(--shadow)}
@@ -62,7 +61,7 @@ html[dir="ltr"] .hero .veil{background:linear-gradient(270deg,rgba(8,60,44,.92) 
 
 /* ---------- layout ---------- */
 main{max-width:1100px;margin:0 auto;padding:8px 16px 60px}
-section{margin-top:34px}
+section{margin-top:34px;scroll-margin-top:120px}
 .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:14px}
 .sec-head h2{font-size:20px;letter-spacing:-.2px}
 .sec-head a{font-size:13px;color:var(--green-d);font-weight:700;text-decoration:none}
@@ -156,8 +155,9 @@ tr:last-child td{border-bottom:0}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
 
 /* ---------- animation helpers ---------- */
-.reveal{opacity:0;transform:translateY(18px)}
-.reveal.in{opacity:1;transform:none;transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.3,1)}
+.reveal{opacity:0;transform:translateY(16px);
+  transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.3,1)}
+.reveal.in{opacity:1;transform:none}
 @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 @keyframes pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
@@ -170,6 +170,10 @@ tr:last-child td{border-bottom:0}
   .reveal{opacity:1;transform:none}
 }
 @media (max-width:640px){
+  .toolbar{padding:9px 12px}
+  .toolbar .tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px;-webkit-overflow-scrolling:touch}
+  .toolbar .tabs button{flex:0 0 auto;white-space:nowrap}
+  section{scroll-margin-top:104px}
   .hero{min-height:400px}
   .hero .inner{padding:48px 16px}
   .grid{grid-template-columns:1fr}
