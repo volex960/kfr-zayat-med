@@ -14,6 +14,7 @@
   <div class="veil"></div>
   <span class="float f1"></span><span class="float f2"></span><span class="float f3"></span>
   <div class="langs">
+    <span class="globe" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 2.6 15.4 0 18M12 3c-2.6 2.6-2.6 15.4 0 18"/></svg></span>
     <button data-l="ar" class="on">عربي</button>
     <button data-l="en">EN</button>
     <button data-l="fr">FR</button>
@@ -239,8 +240,14 @@ function renderCard(p) {
   if (p.nv) badges += '<span class="badge nv">' + t("unconfirmed") + "</span>";
   if (areaOf(p) !== "كفر الزيات") badges += '<span class="badge area">' + areaOf(p) + "</span>";
   badges += "</div>";
+  var photo = null;
+  try { photo = (window.KZ && KZ.photos) ? KZ.photos()[p.id] : null; } catch (e) { photo = null; }
+  var src = photo || p.img;
+  var face = src
+    ? '<div class="avatar ph"><img src="' + src + '" alt="" loading="lazy" onerror="this.parentNode.classList.add(\'broken\');this.remove()"></div>'
+    : '<div class="icn ' + ic[1] + '">' + ic[0] + "</div>";
   return '<article class="card">' +
-    '<div class="card-top"><div class="icn ' + ic[1] + '">' + ic[0] + "</div>" +
+    '<div class="card-top">' + face +
     '<div class="body"><h3>' + name + "</h3>" +
     '<div class="spec">' + specName(p.s) + "</div></div></div>" +
     '<div class="addr">' + p.a + "</div>" + hours + badges +
@@ -438,13 +445,20 @@ function counts() {
     specialties: new Set(PLACES_ALL.filter(function (p) { return p.t === "doctor"; }).map(function (p) { return p.s; })).size
   };
   document.querySelectorAll("[data-count]").forEach(function (el) {
-    var target = c[el.getAttribute("data-count")] || 0, cur = 0;
-    var step = Math.max(1, Math.round(target / 24));
-    var timer = setInterval(function () {
-      cur += step;
-      if (cur >= target) { cur = target; clearInterval(timer); }
-      el.textContent = cur;
-    }, 34);
+    var target = c[el.getAttribute("data-count")] || 0, start = null, dur = 1200;
+    function frame(ts) {
+      if (start === null) start = ts;
+      var p = Math.min(1, (ts - start) / dur);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(target * eased);
+      if (p < 1) { requestAnimationFrame(frame); }
+      else {
+        el.textContent = target;
+        var st = el.closest(".stat");
+        if (st) { st.classList.add("pop"); setTimeout(function () { st.classList.remove("pop"); }, 500); }
+      }
+    }
+    requestAnimationFrame(frame);
   });
 }
 
