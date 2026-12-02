@@ -15,10 +15,16 @@
   <span class="float f1"></span><span class="float f2"></span><span class="float f3"></span>
   <div class="topbar">
   <div class="langs">
-    <span class="globe" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 2.6 15.4 0 18M12 3c-2.6 2.6-2.6 15.4 0 18"/></svg></span>
-    <button data-l="ar" class="on">عربي</button>
-    <button data-l="en">EN</button>
-    <button data-l="fr">FR</button>
+    <button class="globe" id="langBtn" type="button" aria-haspopup="true" aria-expanded="false" title="اللغة / Language">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 2.6 15.4 0 18M12 3c-2.6 2.6-2.6 15.4 0 18"/></svg>
+      <span id="langNow">عربي</span>
+      <svg viewBox="0 0 10 6" width="9" height="6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1 1l4 4 4-4"/></svg>
+    </button>
+    <div class="langMenu" id="langMenu">
+      <button data-l="ar" class="on" type="button">عربي</button>
+      <button data-l="en" type="button">English</button>
+      <button data-l="fr" type="button">Français</button>
+    </div>
   </div>
   <div class="acct">
     <button class="acct-btn" id="acctLogin" type="button"><span id="t-login">دخول</span><i class="dTag">demo</i></button>
@@ -32,6 +38,10 @@
       <a class="btn btn-primary" href="#directory" id="t-cta1"></a>
       <button class="btn btn-ghost" id="t-cta2"></button>
       <a class="btn btn-ghost" href="patient.html" id="t-cta3"></a>
+    </div>
+    <div class="heroSearch">
+      <input id="heroQ" type="search" autocomplete="off">
+      <button class="btn btn-green" id="heroGo" type="button"></button>
     </div>
     <div class="nowline" id="nowline"></div>
     <div class="stats">
@@ -166,7 +176,7 @@ var I18N = {
     done: "تم تسجيل الحجز بنجاح. كود الحجز: ",
     gotoPatient: "لوحة المريض",
     newBadge: "جديد", allSpecs: "كل التخصصات", unconfirmed: "للتأكيد",
-    login: "دخول", signup: "حساب جديد", acctMine: "حسابي",
+    login: "دخول", signup: "حساب جديد", acctMine: "حسابي", heroQ: "ابحث بالاسم أو التخصص أو الشارع…", heroGo: "بحث",
     acctLoginTitle: "الدخول للوحات التحكم", acctLoginSub: "اختار نوع الحساب. كل الحسابات تجريبية وبتشتغل في المتصفح ده بس.",
     acctNewTitle: "إنشاء حساب تجريبي", acctNewSub: "حساب مريض أو حساب طبيب. الحساب بيتحفظ في المتصفح ده بس، مفيش سيرفر ولا بيانات بتتبعت لأي جهة.",
     acctDemo: "نسخة تجريبية (Demo): مفيش تسجيل حقيقي، والبيانات محفوظة محليًا على جهازك.",
@@ -196,7 +206,7 @@ var I18N = {
     done: "Booking saved. Reference: ",
     gotoPatient: "Patient dashboard",
     newBadge: "New", allSpecs: "All specialties", unconfirmed: "Unconfirmed",
-    login: "Log in", signup: "Create account", acctMine: "My account",
+    login: "Log in", signup: "Create account", acctMine: "My account", heroQ: "Search by name, specialty or street…", heroGo: "Search",
     acctLoginTitle: "Log in to the dashboards", acctLoginSub: "Pick an account type. Every account is a demo and lives in this browser only.",
     acctNewTitle: "Create a demo account", acctNewSub: "A patient account or a doctor account. Saved in this browser only: no server, nothing is sent anywhere.",
     acctDemo: "Demo: there is no real registration; data stays on this device.",
@@ -226,7 +236,7 @@ var I18N = {
     done: "Rendez-vous enregistré. Référence : ",
     gotoPatient: "Espace patient",
     newBadge: "Nouveau", allSpecs: "Toutes spécialités", unconfirmed: "À confirmer",
-    login: "Connexion", signup: "Créer un compte", acctMine: "Mon compte",
+    login: "Connexion", signup: "Créer un compte", acctMine: "Mon compte", heroQ: "Rechercher par nom, spécialité ou rue…", heroGo: "Rechercher",
     acctLoginTitle: "Connexion aux tableaux de bord", acctLoginSub: "Choisissez un type de compte. Tous les comptes sont des démos, dans ce navigateur seulement.",
     acctNewTitle: "Créer un compte démo", acctNewSub: "Compte patient ou compte médecin. Enregistré dans ce navigateur : pas de serveur, rien n'est envoyé.",
     acctDemo: "Démo : pas d'inscription réelle, les données restent sur cet appareil.",
@@ -320,6 +330,10 @@ function render() {
   $("t-s3").textContent = t("s3"); $("t-s4").textContent = t("s4");
   $("t-s5").textContent = t("s5");
   $("q").placeholder = t("ph");
+  var hq = document.getElementById("heroQ");
+  if (hq) { hq.placeholder = t("heroQ"); }
+  var hg = document.getElementById("heroGo");
+  if (hg) { hg.textContent = t("heroGo"); }
   $("t-latest").textContent = t("latest");
   $("t-clinics").textContent = t("clinics");
   $("t-clinics-all").textContent = t("clinicsAll");
@@ -510,17 +524,43 @@ function counts() {
 }
 
 /* ---------- wiring ---------- */
-$("q").addEventListener("input", function (e) { query = e.target.value; render(); });
+$("q").addEventListener("input", function (e) { query = e.target.value; var h = document.getElementById("heroQ"); if (h) h.value = query; render(); });
 $("area").addEventListener("change", function (e) { area = e.target.value; render(); });
 $("spec").addEventListener("change", function (e) { chip = e.target.value; render(); });
-document.querySelectorAll(".langs button").forEach(function (b) {
+function setLang(l, b) {
+  lang = l;
+  document.querySelectorAll(".langMenu [data-l]").forEach(function (x) { x.classList.toggle("on", x === b); });
+  var now = document.getElementById("langNow");
+  if (now) now.textContent = l === "ar" ? "عربي" : (l === "fr" ? "Français" : "English");
+  render(); acctLabel();
+}
+document.querySelectorAll(".langMenu [data-l]").forEach(function (b) {
   b.onclick = function () {
-    lang = b.getAttribute("data-l");
-    document.querySelectorAll(".langs button").forEach(function (x) { x.classList.toggle("on", x === b); });
-    render();
-    acctLabel();
+    setLang(b.getAttribute("data-l"), b);
+    document.getElementById("langMenu").classList.remove("open");
+    document.getElementById("langBtn").setAttribute("aria-expanded", "false");
   };
 });
+$("langBtn").onclick = function (e) {
+  e.stopPropagation();
+  var m = $("langMenu");
+  m.classList.toggle("open");
+  $("langBtn").setAttribute("aria-expanded", m.classList.contains("open") ? "true" : "false");
+};
+document.addEventListener("click", function (e) {
+  if (!e.target.closest || !e.target.closest(".langs")) {
+    $("langMenu").classList.remove("open");
+    $("langBtn").setAttribute("aria-expanded", "false");
+  }
+});
+$("heroQ").addEventListener("input", function (e) {
+  query = e.target.value; $("q").value = query; render();
+});
+$("heroGo").onclick = function () {
+  query = $("heroQ").value; $("q").value = query; render();
+  document.getElementById("directory").scrollIntoView({ behavior: "smooth" });
+};
+$("heroQ").addEventListener("keydown", function (e) { if (e.key === "Enter") $("heroGo").click(); });
 $("t-cta2").onclick = function () {
   var first = PLACES_ALL.filter(function (p) { return p.t === "doctor"; })[0];
   if (first) openBooking(first.id);
