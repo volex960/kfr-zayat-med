@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة الطبيب | دليل كفر الزيات الطبي</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="loginView" class="auth">
+  <h1>لوحة الطبيب</h1>
+  <p class="hint">اختار اسمك من الدليل وادخل بالباسورد التجريبي <b>demo1234</b>.</p>
+  <div class="demo-note">نسخة تجريبية بدون سيرفر: الحجوزات والإعدادات محفوظة في المتصفح بس.</div>
+  <div class="field"><label>الطبيب</label><select id="lDoc"></select></div>
+  <div class="field"><label>الباسورد</label><input id="lPass" type="password" value="demo1234"></div>
+  <div class="row" style="display:flex;gap:8px;justify-content:flex-end">
+    <a class="btn btn-outline" href="index.html">رجوع للدليل</a>
+    <button class="btn btn-green" id="loginBtn">دخول</button>
+  </div>
+  <p id="loginErr" class="hint" style="color:#8d2b2b;margin-top:10px;display:none"></p>
+</div>
+
+<div id="dashView" style="display:none">
+  <div class="dash-head">
+    <div class="wrap">
+      <h1 id="docName">لوحة الطبيب</h1>
+      <span id="docSpec" style="opacity:.9;font-size:13px"></span>
+      <span class="spacer"></span>
+      <a href="index.html">الدليل</a>
+      <button id="logout">خروج</button>
+    </div>
+  </div>
+  <main>
+    <div class="demo-note">نسخة تجريبية: أي تغيير في حالة الحجز أو المواعيد محفوظ في المتصفح فقط، ومش بيوصل للمريض.</div>
+    <div class="kpis">
+      <div class="kpi"><b id="kToday">0</b><span>حجوزات النهاردة</span></div>
+      <div class="kpi"><b id="kPending">0</b><span>بانتظار التأكيد</span></div>
+      <div class="kpi"><b id="kAll">0</b><span>إجمالي الحجوزات</span></div>
+    </div>
+
+    <div class="two">
+      <div class="panel">
+        <h2>المواعيد</h2>
+        <table id="tbl">
+          <thead><tr><th>التاريخ</th><th>الميعاد</th><th>المريض</th><th>التليفون</th><th>الحالة</th><th>إجراء</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <p id="empty" class="hint" style="display:none;margin-top:10px;color:#5b6b64">مفيش حجوزات لسه.</p>
+      </div>
+      <div class="panel">
+        <h2>مواعيد العيادة</h2>
+        <p class="hint" style="color:#5b6b64;font-size:13px">الأيام والساعات اللي بتستقبل فيها، وتظهر للمرضى وقت الحجز.</p>
+        <div id="days" style="display:flex;gap:6px;flex-wrap:wrap;margin:10px 0"></div>
+        <div class="field"><label>من</label><input id="from" type="time"></div>
+        <div class="field"><label>إلى</label><input id="to" type="time"></div>
+        <div class="row" style="display:flex;justify-content:flex-end"><button class="btn btn-green" id="saveAvail">حفظ</button></div>
+        <p id="availMsg" class="ok" style="display:none;margin-top:10px">تم الحفظ في المتصفح.</p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>بيانات الطبيب في الدليل</h2>
+      <p id="profile" style="font-size:13.5px;color:#33443d"></p>
+    </div>
+  </main>
+</div>
+
+<script src="data.js"></script>
+<script src="store.js"></script>
+<script>
+var $ = function (id) { return document.getElementById(id); };
+var places = KZ.mergedPlaces();
+var docs = places.filter(function (p) { return p.t !== "pharmacy"; });
+var me = KZ.session();
+var DAYS = ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
+
+$("lDoc").innerHTML = docs.map(function (p) {
+  return '<option value="' + p.id + '">' + p.ar + " — " + (SPECIALTIES[p.s] ? SPECIALTIES[p.s].ar : "") + "</option>";
+}).join("");
+
+function statusLabel(s) {
+  return { pending: "بانتظار التأكيد", confirmed: "مؤكد", done: "تمت الزيارة", cancelled: "ملغي" }[s] || s;
+}
+function statusClass(s) { return "pill " + (s === "pending" ? "pending" : s === "confirmed" ? "confirmed" : s === "done" ? "done" : "cancelled"); }
+function docOf() { return places.filter(function (p) { return p.id === me.doctorId; })[0]; }
+
+function render() {
+  var doc = docOf();
+  if (!doc) return;
+  $("docName").textContent = doc.ar;
+  $("docSpec").textContent = (SPECIALTIES[doc.s] ? SPECIALTIES[doc.s].ar : "") + " · " + doc.a;
+  $("profile").textContent = doc.ar + " — " + (SPECIALTIES[doc.s] ? SPECIALTIES[doc.s].ar : "") + " — " + doc.a +
+    (doc.p ? " — " + doc.p : " — مفيش رقم منشور");
+
+  var mine = KZ.bookings().filter(function (b) { return b.doctorId === doc.id; })
+    .sort(function (a, b) { return (a.date + a.time).localeCompare(b.date + b.time); });
+  var today = KZ.today();
+  $("kToday").textContent = mine.filter(function (b) { return b.date === today && b.status !== "cancelled"; }).length;
+  $("kPending").textContent = mine.filter(function (b) { return b.status === "pending"; }).length;
+  $("kAll").textContent = mine.length;
+
+  var tb = $("tbl").querySelector("tbody");
+  tb.innerHTML = mine.map(function (b) {
+    var next = b.status === "pending" ? "confirmed" : b.status === "confirmed" ? "done" : "pending";
+    var label = b.status === "pending" ? "تأكيد" : b.status === "confirmed" ? "تمت" : "إرجاع";
+    return "<tr><td>" + KZ.fmtDate(b.date) + "</td><td>" + b.time + "</td><td>" + b.patient + "</td><td>" + b.phone +
+      '</td><td><span class="' + statusClass(b.status) + '">' + statusLabel(b.status) + "</span></td>" +
+      '<td><button class="btn btn-outline btn-sm" data-next="' + b.id + '" data-status="' + next + '">' + label + "</button></td></tr>";
+  }).join("");
+  $("empty").style.display = mine.length ? "none" : "block";
+  tb.querySelectorAll("[data-next]").forEach(function (btn) {
+    btn.onclick = function () {
+      KZ.updateBooking(btn.getAttribute("data-next"), { status: btn.getAttribute("data-status") });
+      render();
+    };
+  });
+
+  var conf = KZ.doctorAvail(doc.id);
+  $("days").innerHTML = DAYS.map(function (d, i) {
+    var on = conf.days.indexOf(i) > -1;
+    return '<button class="btn ' + (on ? "btn-green" : "btn-outline") + ' btn-sm" data-day="' + i + '">' + d + "</button>";
+  }).join("");
+  $("days").querySelectorAll("[data-day]").forEach(function (b) {
+    b.onclick = function () {
+      var i = +b.getAttribute("data-day");
+      var idx = conf.days.indexOf(i);
+      if (idx > -1) conf.days.splice(idx, 1); else conf.days.push(i);
+      KZ.setAvail(doc.id, conf);
+      render();
+    };
+  });
+  $("from").value = conf.from;
+  $("to").value = conf.to;
+}
+
+$("saveAvail").onclick = function () {
+  var doc = docOf();
+  if (!doc) return;
+  var conf = KZ.doctorAvail(doc.id);
+  conf.from = $("from").value || "17:00";
+  conf.to = $("to").value || "22:00";
+  KZ.setAvail(doc.id, conf);
+  $("availMsg").style.display = "block";
+};
+
+$("loginBtn").onclick = function () {
+  if ($("lPass").value !== "demo1234") {
+    $("loginErr").style.display = "block";
+    $("loginErr").textContent = "الباسورد التجريبي هو demo1234";
+    return;
+  }
+  me = { role: "doctor", doctorId: $("lDoc").value };
+  KZ.signIn(me);
+  $("loginView").style.display = "none";
+  $("dashView").style.display = "block";
+  render();
+};
+$("logout").onclick = function () {
+  KZ.signOut();
+  me = null;
+  $("dashView").style.display = "none";
+  $("loginView").style.display = "block";
+};
+
+if (me && me.role === "doctor") {
+  $("loginView").style.display = "none";
+  $("dashView").style.display = "block";
+  render();
+}
+</script>
+</body>
+</html>
