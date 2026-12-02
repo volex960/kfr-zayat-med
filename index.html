@@ -101,7 +101,7 @@ function render(){
   document.documentElement.dir = lang==="ar" ? "rtl" : "ltr";
 
   $("tabs").innerHTML = ["all","doctors","pharmacies","hospitals"].map(k =>
-    `<button data-t="${k}" class="${tab===k?'on':''}">${T[k==="all"?"all":k]}</button>`).join("");
+    `<button data-t="${k}" class="${tab===k?'on':''}">${T[k==="hospitals"?"hospitalTab":k]}</button>`).join("");
 
   const chips = ["all", ...specOrder()];
   $("chips").innerHTML = chips.map(k =>
