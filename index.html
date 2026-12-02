@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دليل كفر الزيات الطبي | Kafr El Zayat Medical Directory</title>
+<style>
+  :root{--green:#0e8a5f;--green-d:#0a6b49;--bg:#f4f6f5;--card:#fff;--ink:#1c2b26;--mut:#5b6b64;--line:#e3e9e6}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  header{background:linear-gradient(135deg,var(--green),var(--green-d));color:#fff;padding:22px 16px 18px;text-align:center}
+  header h1{font-size:22px}
+  header p{opacity:.9;font-size:13px;margin-top:4px}
+  .langs{position:absolute;top:10px;inset-inline-end:12px;display:flex;gap:6px}
+  .langs button{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:14px;padding:3px 10px;font-size:12px;cursor:pointer}
+  .langs button.on{background:#fff;color:var(--green-d);font-weight:700}
+  .wrap{max-width:760px;margin:0 auto;padding:14px}
+  .search{display:flex;gap:8px;margin-bottom:10px}
+  .search input{flex:1;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font-size:15px;background:#fff}
+  .tabs{display:flex;gap:8px;margin-bottom:10px}
+  .tabs button{flex:1;padding:10px;border:1px solid var(--line);background:#fff;border-radius:12px;font-size:14px;cursor:pointer;color:var(--mut)}
+  .tabs button.on{background:var(--green);border-color:var(--green);color:#fff;font-weight:700}
+  .chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:6px;-webkit-overflow-scrolling:touch}
+  .chips button{white-space:nowrap;padding:7px 13px;border:1px solid var(--line);background:#fff;border-radius:20px;font-size:13px;cursor:pointer;color:var(--mut)}
+  .chips button.on{background:var(--green-d);border-color:var(--green-d);color:#fff}
+  .count{font-size:12px;color:var(--mut);margin:6px 2px 10px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 14px;margin-bottom:10px;display:flex;gap:12px;align-items:flex-start}
+  .icn{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+  .icn.doc{background:#e7f3ee}.icn.ph{background:#fdf2e3}.icn.ho{background:#e8eefc}
+  .card h3{font-size:15px}
+  .card .spec{font-size:12px;color:var(--green-d);font-weight:600;margin:2px 0}
+  .card .addr{font-size:13px;color:var(--mut)}
+  .card .hours{font-size:12px;color:var(--mut);margin-top:2px}
+  .acts{margin-inline-start:auto;display:flex;flex-direction:column;gap:6px}
+  .acts a{display:inline-flex;align-items:center;gap:5px;text-decoration:none;font-size:12px;font-weight:700;padding:7px 12px;border-radius:10px}
+  .acts a.call{background:var(--green);color:#fff}
+  .acts a.map{background:#eef4f1;color:var(--green-d)}
+  footer{text-align:center;font-size:11px;color:var(--mut);padding:16px;line-height:1.7}
+  .empty{text-align:center;color:var(--mut);padding:30px;font-size:14px}
+</style>
+</head>
+<body>
+<header>
+  <div class="langs">
+    <button data-l="ar" class="on">عربي</button>
+    <button data-l="en">EN</button>
+    <button data-l="fr">FR</button>
+  </div>
+  <h1 id="t-title"></h1>
+  <p id="t-sub"></p>
+</header>
+<div class="wrap">
+  <div class="search"><input id="q" type="search"></div>
+  <div class="tabs" id="tabs"></div>
+  <div class="chips" id="chips"></div>
+  <div class="count" id="count"></div>
+  <div id="list"></div>
+</div>
+<footer id="foot"></footer>
+<script src="data.js"></script>
+<script>
+const I18N = {
+  ar:{title:"دليل كفر الزيات الطبي",sub:"أطباء وصيدليات مدينة كفر الزيات - محافظة الغربية",
+      ph:"ابحث بالاسم أو التخصص أو الشارع…",all:"الكل",doctors:"أطباء",pharmacies:"صيدليات",hospitalTab:"مستشفيات",
+      call:"اتصل",map:"الخريطة",results:"نتيجة",none:"لا توجد نتائج مطابقة للبحث",
+      foot:"البيانات مجموعة من أدلة عامة على الإنترنت (دليل مصر، الدكتورز، كشوفات، med.tn) بتاريخ ديسمبر 2026، وقد تتغير المواعيد أو الأرقام. اتصل قبل الزيارة للتأكد."},
+  en:{title:"Kafr El Zayat Medical Directory",sub:"Doctors and pharmacies in Kafr El Zayat, Gharbia",
+      ph:"Search by name, specialty or street…",all:"All",doctors:"Doctors",pharmacies:"Pharmacies",hospitalTab:"Hospitals",
+      call:"Call",map:"Map",results:"results",none:"No matching results",
+      foot:"Data collected from public online directories (InfoEg, AlDoctorz, Koshofat, med.tn) as of December 2026; hours and numbers may change. Call before visiting."},
+  fr:{title:"Annuaire médical de Kafr El Zayat",sub:"Médecins et pharmacies à Kafr El Zayat, Gharbia",
+      ph:"Rechercher par nom, spécialité ou rue…",all:"Tout",doctors:"Médecins",pharmacies:"Pharmacies",hospitalTab:"Hôpitaux",
+      call:"Appeler",map:"Carte",results:"résultats",none:"Aucun résultat",
+      foot:"Données issues d'annuaires publics (InfoEg, AlDoctorz, Koshofat, med.tn), décembre 2026; horaires et numéros susceptibles de changer. Appelez avant de vous déplacer."}
+};
+let lang = "ar", tab = "all", chip = "all", query = "";
+
+const $ = id => document.getElementById(id);
+const specKeys = Object.keys(SPECIALTIES);
+
+function specOrder(){
+  // chips only for specialties present in current tab
+  const set = new Set(PLACES.filter(p => tabMatch(p)).map(p => p.s));
+  return specKeys.filter(k => set.has(k));
+}
+function tabMatch(p){
+  if(tab==="all") return true;
+  if(tab==="doctors") return p.t==="doctor";
+  if(tab==="pharmacies") return p.t==="pharmacy";
+  if(tab==="hospitals") return p.t==="hospital";
+  return true;
+}
+function norm(s){return (s||"").toLowerCase().replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه");}
+function render(){
+  const T = I18N[lang];
+  $("t-title").textContent = T.title;
+  $("t-sub").textContent = T.sub;
+  $("q").placeholder = T.ph;
+  $("foot").textContent = T.foot;
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang==="ar" ? "rtl" : "ltr";
+
+  $("tabs").innerHTML = ["all","doctors","pharmacies","hospitals"].map(k =>
+    `<button data-t="${k}" class="${tab===k?'on':''}">${T[k==="all"?"all":k]}</button>`).join("");
+
+  const chips = ["all", ...specOrder()];
+  $("chips").innerHTML = chips.map(k =>
+    `<button data-c="${k}" class="${chip===k?'on':''}">${k==="all"?T.all:SPECIALTIES[k][lang]}</button>`).join("");
+
+  const nq = norm(query);
+  const rows = PLACES.filter(p => tabMatch(p) && (chip==="all"||p.s===chip) &&
+    (!nq || norm(p.ar).includes(nq) || norm(p.en).includes(nq) || norm(p.a).includes(nq) || norm(SPECIALTIES[p.s][lang]).includes(nq)));
+
+  $("count").textContent = rows.length + " " + T.results;
+  $("list").innerHTML = rows.length ? rows.map(p => {
+    const icn = p.t==="pharmacy" ? ["💊","ph"] : p.t==="hospital" ? ["🏥","ho"] : ["🩺","doc"];
+    const name = (lang==="ar" ? p.ar : (p.en || p.ar));
+    const hours = p.h ? `<div class="hours">🕐 ${p.h[lang]||p.h.ar}</div>` : "";
+    const call = p.p ? `<a class="call" href="tel:${p.p}">📞 ${T.call}</a>` : "";
+    const map = `<a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/${encodeURIComponent((lang==="ar"?p.ar:p.en)+" "+p.a)}">📍 ${T.map}</a>`;
+    return `<div class="card">
+      <div class="icn ${icn[1]}">${icn[0]}</div>
+      <div><h3>${name}</h3><div class="spec">${SPECIALTIES[p.s][lang]}</div><div class="addr">${p.a}</div>${hours}</div>
+      <div class="acts">${call}${map}</div>
+    </div>`;
+  }).join("") : `<div class="empty">${T.none}</div>`;
+
+  document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => { tab=b.dataset.t; chip="all"; render(); });
+  document.querySelectorAll("#chips button").forEach(b => b.onclick = () => { chip=b.dataset.c; render(); });
+}
+$("q").addEventListener("input", e => { query = e.target.value; render(); });
+document.querySelectorAll(".langs button").forEach(b => b.onclick = () => {
+  lang = b.dataset.l;
+  document.querySelectorAll(".langs button").forEach(x => x.classList.toggle("on", x===b));
+  render();
+});
+render();
+</script>
+</body>
+</html>
