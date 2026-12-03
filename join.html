@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>انضم للدليل | دليل كفر الزيات الطبي</title>
+<style>
+:root{--g:#0e8a5f;--gd:#0a6b49;--bg:#f4f7f5;--ink:#14261f;--mut:#5b6b64;--line:#e2e9e5}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
+header{background:linear-gradient(150deg,var(--g),#0b3d44);color:#fff;padding:22px 16px 26px}
+.w{max-width:720px;margin:auto}
+header a{color:#ffffffcc;font-size:14px;text-decoration:none}
+h1{margin:8px 0 6px;font-size:26px}header p{margin:0;opacity:.92}
+.perks{display:grid;gap:8px;margin:16px 0 0;padding:0;list-style:none}
+.perks li{background:#ffffff1f;border-radius:10px;padding:8px 12px;font-size:14px}
+main{padding:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+h2{margin:0 0 10px;font-size:19px;color:var(--gd)}
+label{display:block;margin-bottom:12px;font-weight:600;font-size:14px}
+input,select,textarea{display:block;width:100%;margin-top:4px;padding:12px;border:1px solid #cdd8d3;border-radius:10px;font:inherit;font-size:16px;background:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:12px;border:2px solid var(--g);background:var(--g);color:#fff;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
+.btn.o{background:#fff;color:var(--g)}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:500}.chk input{width:22px;height:22px;margin:3px 0 0}
+.note{color:var(--mut);font-size:13px}
+.warn{background:#fff8e6;border:1px solid #f1d58a;border-radius:10px;padding:10px 12px;font-size:14px}
+pre{background:#0f1c22;color:#d7e8ee;padding:12px;border-radius:10px;overflow:auto;direction:ltr;text-align:left;max-height:200px;font-size:12px;white-space:pre-wrap;word-break:break-word}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+#res{display:none}
+</style></head><body>
+<header><div class="w">
+<a href="index.html">&rarr; دليل كفر الزيات الطبي</a>
+<h1>انضم للدليل واخد موقعك الخاص</h1>
+<p>سجّل بياناتك مرة واحدة. بتظهر في الدليل، وبنجهزلك موقع شخصي باسمك فيه بياناتك انت بس.</p>
+<ul class="perks"><li>ظهور في دليل المدينة والبحث بالتخصص</li><li>موقع شخصي بالعربي للموبايل: خدمات ومواعيد وحجز واتساب</li><li>انت اللي بتتحكم في بياناتك وبتعدلها وقت ما تحب</li></ul>
+</div></header>
+<main class="w">
+<div class="warn" style="margin-bottom:14px"><b>مهم:</b> النموذج ده مش متصل بقاعدة بيانات. لما تضغط «جهّز بياناتي» بيطلعلك ملف جاهز بتبعته لإدارة الدليل، والإدارة بتراجعه وتضيفه يدويًا. مفيش حاجة بتظهر في الدليل أو بتتنشر قبل المراجعة.</div>
+<form id="f" class="card" autocomplete="off">
+<h2>بياناتك</h2>
+<label>الاسم بالكامل (مثال: د. محمد أحمد)<input name="name" required></label>
+<label>التخصص<select name="spec" id="spec" required></select></label>
+<label>اللقب العلمي (اختياري)<input name="title" placeholder="مثال: استشاري أمراض القلب"></label>
+<label>العيادة والعنوان<input name="clinic" required placeholder="اسم العيادة، الشارع، علامة مميزة"></label>
+<div class="two"><label>رقم الموبايل<input name="phone" type="tel" inputmode="tel" dir="ltr" required placeholder="010..."></label><label>رقم الواتساب<input name="wa" type="tel" inputmode="tel" dir="ltr" placeholder="نفس الرقم لو واحد"></label></div>
+<label>مواعيد العمل<input name="hours" required placeholder="مثال: السبت إلى الخميس 5 - 9 مساءً، عدا الجمعة"></label>
+<label>سعر الكشف (اختياري)<input name="fee"></label>
+<label>نبذة عنك (اختياري)<textarea name="about" rows="3"></textarea></label>
+<label>الخدمات (كل خدمة في سطر)<textarea name="svc" rows="3" placeholder="كشف وفحص&#10;متابعة"></textarea></label>
+<label>رابط الخريطة (اختياري)<input name="map" dir="ltr"></label>
+<label class="chk"><input type="checkbox" name="ok" required><span>أوافق على نشر البيانات دي في دليل كفر الزيات الطبي وفي موقعي الشخصي، وأقدر أطلب تعديلها أو حذفها.</span></label>
+<button class="btn" type="submit">جهّز بياناتي</button>
+</form>
+<div id="res">
+<div class="card"><h2>1. سطر الدليل</h2><p class="note">ده اللي بيتضاف لقائمة الدليل بعد المراجعة.</p><pre id="o1"></pre><div class="row"><button class="btn o" data-c="o1">انسخ</button></div></div>
+<div class="card"><h2>2. ملف موقعك الشخصي</h2><p class="note">ده <b>data.js</b> بتاع موقعك. بنركّبه على قالب الطبيب ويطلع موقعك.</p><pre id="o2"></pre><div class="row"><button class="btn o" data-c="o2">انسخ</button><button class="btn o" id="dl">نزّل data.js</button></div></div>
+<div class="card"><h2>3. ابعتهم لإدارة الدليل</h2><p class="note" id="sendNote"></p><div class="row"><a class="btn" id="waSend" target="_blank" rel="noopener">ابعت على واتساب</a><button class="btn o" data-c="o3">انسخ الرسالة</button></div><pre id="o3"></pre></div>
+<div class="card" id="pay"><h2>4. الدفع وتفعيل ظهورك</h2><div id="payOff"><p>رسوم التفعيل لسه متحددتش. <b>متحولش أي فلوس دلوقتي.</b> هنبلغك بالمبلغ على واتساب قبل أي دفع.</p></div>
+<div id="payOn" style="display:none"><p>رسوم التفعيل: <b id="priceT"></b> جنيه. الدفع بفودافون كاش:</p><ol><li>حوّل المبلغ على رقم فودافون كاش: <b dir="ltr" id="walletT"></b> <button class="btn o" type="button" data-c="walletT" style="min-height:36px">انسخ الرقم</button></li><li>خد لقطة شاشة من رسالة التحويل (فيها المبلغ ورقم العملية).</li><li>ابعت اللقطة على واتساب لنفس الرقم مع اسمك وتخصصك.</li><li>بعد ما نتأكد من التحويل، بنفعّل ظهورك في الدليل ونبعتلك موقعك الشخصي. التأكيد يدويًا وبياخد من ساعات لـ ٢٤ ساعة.</li></ol><div class="row"><a class="btn" id="proofWa" target="_blank" rel="noopener">ابعت إثبات التحويل</a></div></div>
+<p class="note">مفيش دفع بيتم من الصفحة دي. التحويل بيتم من تطبيق فودافون كاش عندك.</p></div>
+</div>
+</main>
+<script>
+// رقم استقبال الطلبات (بكود الدولة، بدون +). لو فاضي بيظهر زر النسخ بس.
+var INTAKE_WHATSAPP = "201018374804";
+// رسوم التفعيل بالجنيه. سيبها فاضية لحد ما يتحدد المبلغ: الصفحة مش بتطلب أي دفع طول ما هي فاضية.
+var PRICE_EGP = "";
+var WALLET = "01018374804";
+var SPECS = {cardiology:"قلب وأوعية دموية",internal:"باطنة",gastro:"جهاز هضمي وكبد",nephro:"كلى",chest:"صدر",neuro:"مخ وأعصاب",psychiatry:"نفسية وإدمان",obgyn:"نساء وولادة",dental:"أسنان",surgery:"جراحة عامة",ortho:"عظام",peds:"أطفال",derm:"جلدية",eye:"عيون",ent:"أنف وأذن وحنجرة",urology:"مسالك بولية",oncology:"أورام",physio:"علاج طبيعي",speech:"تخاطب وتنمية مهارات",gp:"ممارسة عامة",radiology:"أشعة",center:"مركز طبي"};
+var sp=document.getElementById('spec');
+sp.innerHTML='<option value="">اختر التخصص</option>'+Object.keys(SPECS).map(function(k){return '<option value="'+k+'">'+SPECS[k]+'</option>'}).join('');
+function intl(n){n=String(n).replace(/\D/g,'');if(n.indexOf('00')===0)n=n.slice(2);if(n.charAt(0)==='0')n='20'+n.slice(1);return n}
+var cur='';
+document.getElementById('f').addEventListener('submit',function(e){
+  e.preventDefault(); var f=e.target, v=function(k){return f[k].value.trim()};
+  var ph=intl(v('phone')), wa=intl(v('wa')||v('phone')), arSpec=SPECS[v('spec')];
+  var entry={t:"doctor",s:v('spec'),ar:v('name'),a:v('clinic'),p:"+"+ph,h:{ar:v('hours')}};
+  var o1='  '+JSON.stringify(entry).replace(/"(t|s|ar|a|p|h)":/g,'$1:')+',';
+  var site={demo:false,name:v('name'),title:v('title')||arSpec,specialty:arSpec,color:"#0f766e",photo:"",tagline:"",about:v('about'),services:v('svc').split('\n').map(function(x){return x.trim()}).filter(Boolean).map(function(x){return {t:x,d:""}}),clinic:v('clinic'),map:v('map'),hours:[{d:"المواعيد",h:v('hours')}],phone:v('phone'),whatsapp:wa,fee:v('fee')};
+  var o2='// بيانات الطبيب\nwindow.DOCTOR = '+JSON.stringify(site,null,2)+';\n';
+  var o3='طلب انضمام لدليل كفر الزيات الطبي\n\nالاسم: '+v('name')+'\nالتخصص: '+arSpec+'\nالموبايل: '+v('phone')+'\n\n--- سطر الدليل ---\n'+o1+'\n\n--- data.js لموقعي ---\n'+o2+'\nأوافق على نشر البيانات في الدليل وفي موقعي الشخصي.';
+  document.getElementById('o1').textContent=o1;document.getElementById('o2').textContent=o2;document.getElementById('o3').textContent=o3;cur=o2;
+  var a=document.getElementById('waSend'),n=document.getElementById('sendNote');
+  if(INTAKE_WHATSAPP){a.href='https://wa.me/'+INTAKE_WHATSAPP+'?text='+encodeURIComponent(o3);n.textContent='الزر بيفتح الرسالة على واتساب، وانت اللي بتضغط إرسال.'}
+  else{a.style.display='none';n.textContent='انسخ الرسالة وابعتها لإدارة الدليل. (رقم الاستقبال لسه متضافش للصفحة.)'}
+  if(PRICE_EGP){document.getElementById('payOff').style.display='none';document.getElementById('payOn').style.display='block';document.getElementById('priceT').textContent=PRICE_EGP;document.getElementById('walletT').textContent=WALLET;document.getElementById('proofWa').href='https://wa.me/'+INTAKE_WHATSAPP+'?text='+encodeURIComponent('إثبات تحويل فودافون كاش لتفعيل ظهوري في دليل كفر الزيات الطبي\nالاسم: '+v('name')+'\nالتخصص: '+arSpec);}
+  document.getElementById('res').style.display='block';document.getElementById('res').scrollIntoView({behavior:'smooth'});
+});
+document.addEventListener('click',function(e){var c=e.target.getAttribute&&e.target.getAttribute('data-c');if(c){navigator.clipboard.writeText(document.getElementById(c).textContent);e.target.textContent='تم النسخ'}});
+document.getElementById('dl').onclick=function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([cur],{type:'text/javascript'}));a.download='data.js';a.click()};
+</script></body></html>
