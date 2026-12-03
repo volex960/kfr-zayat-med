@@ -33,6 +33,16 @@ pre{background:#0f1c22;color:#d7e8ee;padding:12px;border-radius:10px;overflow:au
 .price.on{background:var(--g);color:#fff;box-shadow:0 10px 24px rgba(14,138,95,.35)}.price.off{background:#eef3f0;color:var(--mut);border:2px dashed #c9d6cf}
 .btn{border-radius:99px}
 header{padding-bottom:36px}
+.plans{display:grid;gap:12px;margin-bottom:12px}
+.plan{position:relative;display:block;background:#fff;border:2px solid var(--line);border-radius:20px;padding:16px;cursor:pointer;margin:0}
+.plan input{position:absolute;opacity:0;width:1px;height:1px}
+.plan:has(input:checked){border-color:var(--g);box-shadow:0 10px 26px rgba(14,138,95,.22)}
+.plan.rec{border-color:#9fd8bd}
+.plan em{position:absolute;top:-11px;inset-inline-start:16px;background:#d4a04a;color:#fff;font-style:normal;font-size:12px;font-weight:800;padding:2px 12px;border-radius:99px}
+.pn{display:block;font-size:18px;margin-bottom:8px}
+.pp{display:inline-block;background:var(--g);color:#fff;font-weight:800;border-radius:99px;padding:6px 16px;margin-bottom:10px;box-shadow:0 6px 16px rgba(14,138,95,.3)}
+.plan ul{margin:0;padding:0;list-style:none}.plan li{padding:3px 0;font-size:14px;font-weight:500}
+.plan li:before{content:"\2713";color:var(--g);font-weight:800;margin-inline-end:8px}
 </style></head><body>
 <header><div class="w">
 <a href="index.html">&rarr; دليل كفر الزيات الطبي</a>
@@ -41,8 +51,11 @@ header{padding-bottom:36px}
 <ul class="perks"><li><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4-4"/></svg></span>ظهور في دليل المدينة والبحث بالتخصص</li><li><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span>موقع شخصي بالعربي للموبايل: خدمات ومواعيد وحجز واتساب</li><li><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></span>انت اللي بتتحكم في بياناتك وبتعدلها وقت ما تحب</li></ul>
 </div></header>
 <main class="w">
-<div class="stats" id="stats"><div class="st"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6-7-12a7 7 0 0114 0c0 6-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><b>كفر الزيات</b><span>الغربية</span></div><div class="st"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><b>٣ لغات</b><span>AR · EN · FR</span></div><div class="st"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg><b><span id="stFee" style="color:inherit;font-size:inherit">يتحدد</span></b><span>رسوم التفعيل</span></div></div>
-<div class="price off" id="priceBlock">رسوم التفعيل: هتتحدد قريبًا</div>
+<div class="stats" id="stats"><div class="st"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6-7-12a7 7 0 0114 0c0 6-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><b>كفر الزيات</b><span>الغربية</span></div><div class="st"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><b>٣ لغات</b><span>AR · EN · FR</span></div><div class="st"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg><b><span id="stFee" style="color:inherit;font-size:inherit">من ١٥٠ جنيه</span></b><span>اشتراك سنوي</span></div></div>
+<div class="price on" id="priceBlock">الاشتراك سنوي: من ١٥٠ جنيه في السنة</div>
+<h2 style="margin:6px 0 10px">اختار باقتك</h2>
+<div class="plans" id="plans"></div>
+<p class="note" style="margin:-4px 0 14px">كل الأسعار <b>في السنة</b> (مش في الشهر). الدفع مرة واحدة كل سنة.</p>
 <div class="warn" style="margin-bottom:14px"><b>مهم:</b> النموذج ده مش متصل بقاعدة بيانات. لما تضغط «جهّز بياناتي» بيطلعلك ملف جاهز بتبعته لإدارة الدليل، والإدارة بتراجعه وتضيفه يدويًا. مفيش حاجة بتظهر في الدليل أو بتتنشر قبل المراجعة.</div>
 <form id="f" class="card" autocomplete="off">
 <h2>بياناتك</h2>
@@ -64,22 +77,26 @@ header{padding-bottom:36px}
 <div class="card"><h2>2. ملف موقعك الشخصي</h2><p class="note">ده <b>data.js</b> بتاع موقعك. بنركّبه على قالب الطبيب ويطلع موقعك.</p><pre id="o2"></pre><div class="row"><button class="btn o" data-c="o2">انسخ</button><button class="btn o" id="dl">نزّل data.js</button></div></div>
 <div class="card"><h2>3. ابعتهم لإدارة الدليل</h2><p class="note" id="sendNote"></p><div class="row"><a class="btn" id="waSend" target="_blank" rel="noopener">ابعت على واتساب</a><button class="btn o" data-c="o3">انسخ الرسالة</button></div><pre id="o3"></pre></div>
 <div class="card" id="pay"><h2>4. الدفع وتفعيل ظهورك</h2><div id="payOff"><p>رسوم التفعيل لسه متحددتش. <b>متحولش أي فلوس دلوقتي.</b> هنبلغك بالمبلغ على واتساب قبل أي دفع.</p></div>
-<div id="payOn" style="display:none"><p>رسوم التفعيل: <b id="priceT"></b> جنيه. الدفع بفودافون كاش:</p><ol><li>حوّل المبلغ على رقم فودافون كاش: <b dir="ltr" id="walletT"></b> <button class="btn o" type="button" data-c="walletT" style="min-height:36px">انسخ الرقم</button></li><li>خد لقطة شاشة من رسالة التحويل (فيها المبلغ ورقم العملية).</li><li>ابعت اللقطة على واتساب لنفس الرقم مع اسمك وتخصصك.</li><li>بعد ما نتأكد من التحويل، بنفعّل ظهورك في الدليل ونبعتلك موقعك الشخصي. التأكيد يدويًا وبياخد من ساعات لـ ٢٤ ساعة.</li></ol><div class="row"><a class="btn" id="proofWa" target="_blank" rel="noopener">ابعت إثبات التحويل</a></div></div>
+<div id="payOn" style="display:none"><p>رسوم التفعيل: <b id="priceT"></b> جنيه في السنة. الدفع بفودافون كاش:</p><ol><li>حوّل المبلغ على رقم فودافون كاش: <b dir="ltr" id="walletT"></b> <button class="btn o" type="button" data-c="walletT" style="min-height:36px">انسخ الرقم</button></li><li>خد لقطة شاشة من رسالة التحويل (فيها المبلغ ورقم العملية).</li><li>ابعت اللقطة على واتساب لنفس الرقم مع اسمك وتخصصك.</li><li>بعد ما نتأكد من التحويل، بنفعّل ظهورك في الدليل ونبعتلك موقعك الشخصي. التأكيد يدويًا وبياخد من ساعات لـ ٢٤ ساعة.</li></ol><div class="row"><a class="btn" id="proofWa" target="_blank" rel="noopener">ابعت إثبات التحويل</a></div></div>
 <p class="note">مفيش دفع بيتم من الصفحة دي. التحويل بيتم من تطبيق فودافون كاش عندك.</p></div>
 </div>
 </main>
 <script>
 // رقم استقبال الطلبات (بكود الدولة، بدون +). لو فاضي بيظهر زر النسخ بس.
 var INTAKE_WHATSAPP = "201018374804";
-// رسوم التفعيل بالجنيه. سيبها فاضية لحد ما يتحدد المبلغ: الصفحة مش بتطلب أي دفع طول ما هي فاضية.
-var PRICE_EGP = "";
+// الدفع مفتوح: غيّرها لـ false لو عايز تقفل الدفع مؤقتًا.
+var PAY_OPEN = true;
 var WALLET = "01018374804";
 var SPECS = {cardiology:"قلب وأوعية دموية",internal:"باطنة",gastro:"جهاز هضمي وكبد",nephro:"كلى",chest:"صدر",neuro:"مخ وأعصاب",psychiatry:"نفسية وإدمان",obgyn:"نساء وولادة",dental:"أسنان",surgery:"جراحة عامة",ortho:"عظام",peds:"أطفال",derm:"جلدية",eye:"عيون",ent:"أنف وأذن وحنجرة",urology:"مسالك بولية",oncology:"أورام",physio:"علاج طبيعي",speech:"تخاطب وتنمية مهارات",gp:"ممارسة عامة",radiology:"أشعة",center:"مركز طبي"};
 var sp=document.getElementById('spec');
 sp.innerHTML='<option value="">اختر التخصص</option>'+Object.keys(SPECS).map(function(k){return '<option value="'+k+'">'+SPECS[k]+'</option>'}).join('');
 function intl(n){n=String(n).replace(/\D/g,'');if(n.indexOf('00')===0)n=n.slice(2);if(n.charAt(0)==='0')n='20'+n.slice(1);return n}
 var cur='';
-if(PRICE_EGP){var pb=document.getElementById('priceBlock');pb.className='price on';pb.textContent='رسوم التفعيل: '+PRICE_EGP+' جنيه';document.getElementById('stFee').textContent=PRICE_EGP+' جنيه';}
+var AD=function(n){return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})};
+var PLANS=[{k:'basic',n:'العادية',p:150,f:['صفحة في دليل كفر الزيات','ظهور في البحث بالتخصص','الاسم والعنوان والمواعيد والتليفون']},
+{k:'plus',n:'المتقدمة',p:300,f:['كل مميزات العادية','خيارات أكتر في لوحة تحكم الدكتور','تعديل بياناتك ومواعيدك بنفسك']},
+{k:'site',n:'الموقع الشخصي',p:500,rec:1,f:['كل مميزات المتقدمة','موقع شخصي باسمك بنبنيه ونستضيفه إحنا','بياناتك انت بس، من غير أي دكاترة تانيين','رابط للدليل على موقعك']}];
+document.getElementById('plans').innerHTML=PLANS.map(function(x){return '<label class="plan'+(x.rec?' rec':'')+'"><input type="radio" name="plan" value="'+x.k+'" form="f" required>'+(x.rec?'<em>الأفضل</em>':'')+'<b class="pn">'+x.n+'</b><span class="pp">'+AD(x.p)+' جنيه / سنة</span><ul>'+x.f.map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul></label>'}).join('');
 document.getElementById('f').addEventListener('submit',function(e){
   e.preventDefault(); var f=e.target, v=function(k){return f[k].value.trim()};
   var ph=intl(v('phone')), wa=intl(v('wa')||v('phone')), arSpec=SPECS[v('spec')];
@@ -87,12 +104,13 @@ document.getElementById('f').addEventListener('submit',function(e){
   var o1='  '+JSON.stringify(entry).replace(/"(t|s|ar|a|p|h)":/g,'$1:')+',';
   var site={demo:false,name:v('name'),title:v('title')||arSpec,specialty:arSpec,color:"#0f766e",photo:"",tagline:"",about:v('about'),services:v('svc').split('\n').map(function(x){return x.trim()}).filter(Boolean).map(function(x){return {t:x,d:""}}),clinic:v('clinic'),map:v('map'),hours:[{d:"المواعيد",h:v('hours')}],phone:v('phone'),whatsapp:wa,fee:v('fee')};
   var o2='// بيانات الطبيب\nwindow.DOCTOR = '+JSON.stringify(site,null,2)+';\n';
-  var o3='طلب انضمام لدليل كفر الزيات الطبي\n\nالاسم: '+v('name')+'\nالتخصص: '+arSpec+'\nالموبايل: '+v('phone')+'\n\n--- سطر الدليل ---\n'+o1+'\n\n--- data.js لموقعي ---\n'+o2+'\nأوافق على نشر البيانات في الدليل وفي موقعي الشخصي.';
+  var o3='طلب انضمام لدليل كفر الزيات الطبي\n\nالباقة: '+(PLANS.filter(function(x){return x.k===f.plan.value})[0]||{}).n+'\nالاسم: '+v('name')+'\nالتخصص: '+arSpec+'\nالموبايل: '+v('phone')+'\n\n--- سطر الدليل ---\n'+o1+'\n\n--- data.js لموقعي ---\n'+o2+'\nأوافق على نشر البيانات في الدليل وفي موقعي الشخصي.';
   document.getElementById('o1').textContent=o1;document.getElementById('o2').textContent=o2;document.getElementById('o3').textContent=o3;cur=o2;
   var a=document.getElementById('waSend'),n=document.getElementById('sendNote');
   if(INTAKE_WHATSAPP){a.href='https://wa.me/'+INTAKE_WHATSAPP+'?text='+encodeURIComponent(o3);n.textContent='الزر بيفتح الرسالة على واتساب، وانت اللي بتضغط إرسال.'}
   else{a.style.display='none';n.textContent='انسخ الرسالة وابعتها لإدارة الدليل. (رقم الاستقبال لسه متضافش للصفحة.)'}
-  if(PRICE_EGP){document.getElementById('payOff').style.display='none';document.getElementById('payOn').style.display='block';document.getElementById('priceT').textContent=PRICE_EGP;document.getElementById('walletT').textContent=WALLET;document.getElementById('proofWa').href='https://wa.me/'+INTAKE_WHATSAPP+'?text='+encodeURIComponent('إثبات تحويل فودافون كاش لتفعيل ظهوري في دليل كفر الزيات الطبي\nالاسم: '+v('name')+'\nالتخصص: '+arSpec);}
+  var pl=PLANS.filter(function(x){return x.k===f.plan.value})[0];
+  if(PAY_OPEN&&pl){document.getElementById('payOff').style.display='none';document.getElementById('payOn').style.display='block';document.getElementById('priceT').textContent=AD(pl.p)+' (باقة '+pl.n+'، سنة واحدة)';document.getElementById('walletT').textContent=WALLET;document.getElementById('proofWa').href='https://wa.me/'+INTAKE_WHATSAPP+'?text='+encodeURIComponent('إثبات تحويل فودافون كاش لتفعيل ظهوري في دليل كفر الزيات الطبي\nالباقة: '+pl.n+' ('+AD(pl.p)+' جنيه / سنة)\nالاسم: '+v('name')+'\nالتخصص: '+arSpec);}
   document.getElementById('res').style.display='block';document.getElementById('res').scrollIntoView({behavior:'smooth'});
 });
 document.addEventListener('click',function(e){var c=e.target.getAttribute&&e.target.getAttribute('data-c');if(c){navigator.clipboard.writeText(document.getElementById(c).textContent);e.target.textContent='تم النسخ'}});
