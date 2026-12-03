@@ -24,14 +24,25 @@ input,select,textarea{display:block;width:100%;margin-top:4px;padding:12px;borde
 pre{background:#0f1c22;color:#d7e8ee;padding:12px;border-radius:10px;overflow:auto;direction:ltr;text-align:left;max-height:200px;font-size:12px;white-space:pre-wrap;word-break:break-word}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
 #res{display:none}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:-20px 0 14px;position:relative}
+.st{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 6px;text-align:center;box-shadow:0 8px 24px rgba(14,86,63,.14);color:var(--g);display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
+.st b{color:var(--ink);font-size:15px;line-height:1.3}.st span{color:var(--mut);font-size:12px}
+.perks li{display:flex;gap:12px;align-items:center;padding:10px 12px}
+.ic{flex:none;width:40px;height:40px;border-radius:12px;background:#ffffff2e;display:grid;place-items:center;color:#fff}
+.price{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:99px;padding:14px 18px;font-weight:800;font-size:18px;margin:6px 0 14px;text-align:center}
+.price.on{background:var(--g);color:#fff;box-shadow:0 10px 24px rgba(14,138,95,.35)}.price.off{background:#eef3f0;color:var(--mut);border:2px dashed #c9d6cf}
+.btn{border-radius:99px}
+header{padding-bottom:36px}
 </style></head><body>
 <header><div class="w">
 <a href="index.html">&rarr; دليل كفر الزيات الطبي</a>
 <h1>انضم للدليل واخد موقعك الخاص</h1>
 <p>سجّل بياناتك مرة واحدة. بتظهر في الدليل، وبنجهزلك موقع شخصي باسمك فيه بياناتك انت بس.</p>
-<ul class="perks"><li>ظهور في دليل المدينة والبحث بالتخصص</li><li>موقع شخصي بالعربي للموبايل: خدمات ومواعيد وحجز واتساب</li><li>انت اللي بتتحكم في بياناتك وبتعدلها وقت ما تحب</li></ul>
+<ul class="perks"><li><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4-4"/></svg></span>ظهور في دليل المدينة والبحث بالتخصص</li><li><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span>موقع شخصي بالعربي للموبايل: خدمات ومواعيد وحجز واتساب</li><li><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></span>انت اللي بتتحكم في بياناتك وبتعدلها وقت ما تحب</li></ul>
 </div></header>
 <main class="w">
+<div class="stats" id="stats"><div class="st"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6-7-12a7 7 0 0114 0c0 6-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><b>كفر الزيات</b><span>الغربية</span></div><div class="st"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><b>٣ لغات</b><span>AR · EN · FR</span></div><div class="st"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg><b><span id="stFee" style="color:inherit;font-size:inherit">يتحدد</span></b><span>رسوم التفعيل</span></div></div>
+<div class="price off" id="priceBlock">رسوم التفعيل: هتتحدد قريبًا</div>
 <div class="warn" style="margin-bottom:14px"><b>مهم:</b> النموذج ده مش متصل بقاعدة بيانات. لما تضغط «جهّز بياناتي» بيطلعلك ملف جاهز بتبعته لإدارة الدليل، والإدارة بتراجعه وتضيفه يدويًا. مفيش حاجة بتظهر في الدليل أو بتتنشر قبل المراجعة.</div>
 <form id="f" class="card" autocomplete="off">
 <h2>بياناتك</h2>
@@ -39,7 +50,7 @@ pre{background:#0f1c22;color:#d7e8ee;padding:12px;border-radius:10px;overflow:au
 <label>التخصص<select name="spec" id="spec" required></select></label>
 <label>اللقب العلمي (اختياري)<input name="title" placeholder="مثال: استشاري أمراض القلب"></label>
 <label>العيادة والعنوان<input name="clinic" required placeholder="اسم العيادة، الشارع، علامة مميزة"></label>
-<div class="two"><label>رقم الموبايل<input name="phone" type="tel" inputmode="tel" dir="ltr" required placeholder="010..."></label><label>رقم الواتساب<input name="wa" type="tel" inputmode="tel" dir="ltr" placeholder="نفس الرقم لو واحد"></label></div>
+<div class="two"><label>رقم الموبايل<input name="phone" type="tel" inputmode="tel" dir="ltr" required placeholder="010..."></label><label>رقم الواتساب<input name="wa" type="tel" inputmode="tel" dir="ltr" placeholder="نفس الرقم"></label></div>
 <label>مواعيد العمل<input name="hours" required placeholder="مثال: السبت إلى الخميس 5 - 9 مساءً، عدا الجمعة"></label>
 <label>سعر الكشف (اختياري)<input name="fee"></label>
 <label>نبذة عنك (اختياري)<textarea name="about" rows="3"></textarea></label>
@@ -68,6 +79,7 @@ var sp=document.getElementById('spec');
 sp.innerHTML='<option value="">اختر التخصص</option>'+Object.keys(SPECS).map(function(k){return '<option value="'+k+'">'+SPECS[k]+'</option>'}).join('');
 function intl(n){n=String(n).replace(/\D/g,'');if(n.indexOf('00')===0)n=n.slice(2);if(n.charAt(0)==='0')n='20'+n.slice(1);return n}
 var cur='';
+if(PRICE_EGP){var pb=document.getElementById('priceBlock');pb.className='price on';pb.textContent='رسوم التفعيل: '+PRICE_EGP+' جنيه';document.getElementById('stFee').textContent=PRICE_EGP+' جنيه';}
 document.getElementById('f').addEventListener('submit',function(e){
   e.preventDefault(); var f=e.target, v=function(k){return f[k].value.trim()};
   var ph=intl(v('phone')), wa=intl(v('wa')||v('phone')), arSpec=SPECS[v('spec')];
