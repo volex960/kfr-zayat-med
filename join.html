@@ -43,7 +43,7 @@ header{padding-bottom:36px}
 .pp{display:inline-block;background:var(--g);color:#fff;font-weight:800;border-radius:99px;padding:6px 16px;margin-bottom:10px;box-shadow:0 6px 16px rgba(14,138,95,.3)}
 .plan ul{margin:0;padding:0;list-style:none}.plan li{padding:3px 0;font-size:14px;font-weight:500}
 .plan li:before{content:"\2713";color:var(--g);font-weight:800;margin-inline-end:8px}
-</style></head><body>
+</style></head><body><div style="background:#fef3c7;color:#78350f;padding:10px 14px;text-align:center;font-size:14px;border-bottom:1px solid #fcd34d">صفحة تجريبية (ديمو): الأرقام والدفع هنا للتوضيح فقط وليست حقيقية.</div>
 <header><div class="w">
 <a href="index.html">&rarr; دليل كفر الزيات الطبي</a>
 <h1>انضم للدليل واخد موقعك الخاص</h1>
@@ -83,10 +83,10 @@ header{padding-bottom:36px}
 </main>
 <script>
 // رقم استقبال الطلبات (بكود الدولة، بدون +). لو فاضي بيظهر زر النسخ بس.
-var INTAKE_WHATSAPP = "201018374804";
+var INTAKE_WHATSAPP = ""; // ديمو: بدون رقم حقيقي
 // الدفع مفتوح: غيّرها لـ false لو عايز تقفل الدفع مؤقتًا.
 var PAY_OPEN = true;
-var WALLET = "01018374804";
+var WALLET = "01000000000"; // ديمو: رقم تجريبي مش حقيقي
 var SPECS = {cardiology:"قلب وأوعية دموية",internal:"باطنة",gastro:"جهاز هضمي وكبد",nephro:"كلى",chest:"صدر",neuro:"مخ وأعصاب",psychiatry:"نفسية وإدمان",obgyn:"نساء وولادة",dental:"أسنان",surgery:"جراحة عامة",ortho:"عظام",peds:"أطفال",derm:"جلدية",eye:"عيون",ent:"أنف وأذن وحنجرة",urology:"مسالك بولية",oncology:"أورام",physio:"علاج طبيعي",speech:"تخاطب وتنمية مهارات",gp:"ممارسة عامة",radiology:"أشعة",center:"مركز طبي"};
 var sp=document.getElementById('spec');
 sp.innerHTML='<option value="">اختر التخصص</option>'+Object.keys(SPECS).map(function(k){return '<option value="'+k+'">'+SPECS[k]+'</option>'}).join('');
