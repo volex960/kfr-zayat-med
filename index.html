@@ -261,9 +261,9 @@ var I18N = {
 
 var lang = "ar", tab = "all", chip = "all", query = "", area = "all";
 var $ = function (id) { return document.getElementById(id); };
-// Public list: entries we could not tie to the town stay out of the directory and its counters.
-// They remain visible (with the "للتأكيد" badge) in the admin dashboard only.
-var PLACES_ALL = KZ.mergedPlaces().filter(function (p) { return !p.nv; });
+// t: entries we could not tie to the town now show with the "غير مؤكد" badge.
+// They appear on the site and in the counters with that badge.
+var PLACES_ALL = KZ.mergedPlaces();
 var TYPES = ["all", "doctor", "center", "lab", "radiology", "hospital", "pharmacy"];
 var SLOTS = ["10:00", "11:00", "12:00", "13:00", "16:00", "17:00", "18:00", "19:00", "20:00", "21:00"];
 
