@@ -199,4 +199,5 @@ const PLACES = [
   { t:"radiology", s:"radiology", ar:"مركز الحياة للأشعة", en:"Al Hayat Radiology Center", a:"كفر الزيات", nv:"1", h:{ar:"اتصل للتأكد من المواعيد",en:"Call to confirm hours",fr:"Appelez pour confirmer les horaires"} },
   { t:"lab", s:"lab", ar:"معمل المختبر (مؤمنة كامل)", en:"Al Mokhtabar Lab (Moumena Kamel)", a:"شارع سعد زغلول تقاطع شارع الجيش - الدور الأول", h:{ar:"اتصل للتأكد من المواعيد",en:"Call to confirm hours",fr:"Appelez pour confirmer les horaires"} },
   { t:"lab", s:"lab", ar:"معامل ألفا", en:"Alpha Labs", a:"شارع سعد زغلول - كفر الزيات", nv:"1", h:{ar:"اتصل للتأكد من المواعيد",en:"Call to confirm hours",fr:"Appelez pour confirmer les horaires"} },
+  { t:"doctor", s:"internal", ar:"د. شذى عاطف مدكور", en:"Dr. Shaza Atef Madkour", a:"شارع الشيخ صالح - بجوار مسجد أبو سيف - خلف أسواق المنشاوي", p:"+201040652993", h:{ar:"اتصل للتأكد من المواعيد",en:"Call to confirm hours",fr:"Appelez pour confirmer les horaires"} },
 ];
