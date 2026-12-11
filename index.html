@@ -6,6 +6,10 @@
 <title>دليل كفر الزيات الطبي | Kafr El Zayat Medical Directory</title>
 <meta name="description" content="دليل أطباء وصيدليات ومعامل ومراكز أشعة كفر الزيات - محافظة الغربية، مع بحث بالتخصص والشارع وحجز موعد.">
 <link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0e8a5f">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 </head>
 <body>
 
@@ -698,6 +702,29 @@ $("acctGo").onclick = function () {
 acctLabel();
 
 
+</script>
+<script>/* KZPWA_V1 */
+(function(){
+  if('serviceWorker' in navigator){ window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); }); }
+  var deferred=null, btn=null;
+  function ensureBtn(){
+    if(btn) return btn;
+    btn=document.createElement('button');
+    btn.id='kzpwa_btn'; btn.type='button'; btn.textContent='تثبيت التطبيق';
+    btn.style.cssText='position:fixed;bottom:18px;left:18px;z-index:9000;display:none;align-items:center;gap:8px;padding:12px 18px;border:0;border-radius:999px;background:#0e8a5f;color:#fff;font:700 14px/1 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;box-shadow:0 10px 26px rgba(14,86,63,.35);cursor:pointer';
+    btn.onclick=function(){
+      if(!deferred) return;
+      deferred.prompt();
+      deferred.userChoice.then(function(){ deferred=null; btn.style.display='none'; });
+    };
+    document.body.appendChild(btn);
+    return btn;
+  }
+  window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); deferred=e; var b=ensureBtn(); b.style.display='inline-flex'; });
+  window.addEventListener('appinstalled', function(){ deferred=null; if(btn) btn.style.display='none'; });
+  window.__KZ_INSTALLABLE=false;
+  window.addEventListener('beforeinstallprompt', function(){ window.__KZ_INSTALLABLE=true; });
+})();
 </script>
 </body>
 </html>
