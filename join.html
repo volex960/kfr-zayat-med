@@ -115,4 +115,4 @@ document.getElementById('f').addEventListener('submit',function(e){
 });
 document.addEventListener('click',function(e){var c=e.target.getAttribute&&e.target.getAttribute('data-c');if(c){navigator.clipboard.writeText(document.getElementById(c).textContent);e.target.textContent='تم النسخ'}});
 document.getElementById('dl').onclick=function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([cur],{type:'text/javascript'}));a.download='data.js';a.click()};
-</script></body></html>
+</script><script src="auth.js" defer></script></body></html>
