@@ -72,7 +72,7 @@ const DEMO = {
   function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
   var list = (typeof PLACES!=='undefined' && PLACES) ? PLACES : [];
   var p = (name==='ديمو' || qs.get('demo')==='1') ? DEMO : (list.filter(function(x){return x.ar===name;})[0] || list.filter(function(x){return name && x.ar.indexOf(name)===0;})[0]);
-  if(!name || !p){
+  if(!p){
     document.title = 'الصفحة غير موجودة — دليل كفر الزيات الطبي';
     app.innerHTML = '<div class="card empty"><h2>الصفحة مش موجودة</h2><p>مفيش عيادة بالاسم ده على الدليل.</p><p><a class="btn p" href="./">رجوع للدليل</a></p></div>';
     return;
