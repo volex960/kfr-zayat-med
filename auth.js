@@ -28,7 +28,7 @@
    +'<button class="kzBtn" id="kzSignUp">إنشاء حساب جديد</button><button id="kzAuthClose">إغلاق</button></div>';
   document.body.appendChild(mask);
   var who=document.getElementById('kzWho'),err=document.getElementById('kzAuthErr');
-  function showErr(m){err.textContent=m||'';}
+function showErr(m){err.textContent=m||'';err.style.color=(m&&m.indexOf('جاري')===0)?'#0e8a5f':'#8a2b2b';}
   btn.addEventListener('click',function(){ if(window.__kzUser){ if(confirm('تسجيل الخروج؟')) window.__kzAuth.signOut(); } else { mask.classList.add('on'); showErr(''); } });
   document.getElementById('kzAuthClose').addEventListener('click',function(){mask.classList.remove('on');});
   mask.addEventListener('click',function(e){if(e.target===mask)mask.classList.remove('on');});
@@ -36,7 +36,7 @@
    .then(function(){return load('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js');})
    .then(function(){
      if(!firebase.apps.length) firebase.initializeApp(cfg);
-     var auth=firebase.auth(); window.__kzAuth=auth;
+var auth=firebase.auth(); auth.languageCode='ar'; window.__kzAuth=auth;
      auth.onAuthStateChanged(function(u){
        window.__kzUser=u||null;
        if(u){who.textContent=(u.displayName||u.email||'حسابي');btn.title=u.email||'';mask.classList.remove('on');}
@@ -55,11 +55,11 @@
        return 'حصل خطأ: '+(e&&e.message?e.message:'جرّب تاني');
      }
      document.getElementById('kzGoogle').addEventListener('click',function(){
-       var p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});
+showErr('جاري تسجيل الدخول بجوجل…');var p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account',hl:'ar'});
        auth.signInWithPopup(p).catch(function(e){showErr(friendly(e));});
      });
      document.getElementById('kzGithub').addEventListener('click',function(){
-       auth.signInWithPopup(new firebase.auth.GithubAuthProvider()).catch(function(e){showErr(friendly(e));});
+showErr('جاري تسجيل الدخول بجت هاب…');auth.signInWithPopup(new firebase.auth.GithubAuthProvider())
      });
      document.getElementById('kzSignIn').addEventListener('click',function(){
        var em=document.getElementById('kzEmail').value.trim(),pw=document.getElementById('kzPass').value;
