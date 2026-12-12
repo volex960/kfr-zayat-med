@@ -38,7 +38,6 @@
     <div class="cta">
       <a class="btn btn-primary" href="#directory" id="t-cta1"></a>
       <button class="btn btn-ghost" id="t-cta2"></button>
-      <a class="btn btn-ghost" href="patient.html" id="t-cta3"></a>
     </div>
     <div class="heroSearch">
       <input id="heroQ" type="search" autocomplete="off">
@@ -97,7 +96,6 @@
     </div>
     <div>
       <h4 id="t-f2"></h4>
-      <p><a href="admin.html" id="t-dashA"></a> · <a href="doctor.html" id="t-dashD"></a> · <a href="patient.html" id="t-dashP"></a></p>
     </div>
     <div>
       <h4 id="t-f3"></h4>
@@ -106,53 +104,9 @@
   </div>
 </footer>
 
-<div class="modal" id="modal">
-  <div class="sheet">
-    <h3 id="t-book"></h3>
-    <p class="sub" id="bookWho"></p>
-    <div class="demo-note" id="t-bookdemo"></div>
-    <div id="bookForm">
-      <div class="field"><label id="t-name"></label><input id="bName" type="text" autocomplete="name"></div>
-      <div class="field"><label id="t-phone"></label><input id="bPhone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx"></div>
-      <div class="field"><label id="t-date"></label><input id="bDate" type="date"></div>
-      <div class="field"><label id="t-time"></label><div class="slots" id="bSlots"></div></div>
-      <div class="field"><label id="t-note"></label><textarea id="bNote" rows="2"></textarea></div>
-      <div class="row">
-        <button class="btn btn-outline" id="bCancel"></button>
-        <button class="btn btn-green" id="bSend"></button>
-      </div>
-    </div>
-    <div id="bookDone" style="display:none">
-      <div class="ok" id="doneText"></div>
-      <div class="row">
-        <a class="btn btn-outline" href="patient.html" id="t-gotoPatient"></a>
-        <button class="btn btn-green" id="bClose"></button>
-      </div>
-    </div>
-  </div>
-</div>
 
-<div class="modal" id="acctModal">
-  <div class="sheet">
-    <h3 id="t-acctTitle"></h3>
-    <p class="sub" id="t-acctSub"></p>
-    <div class="demo-note" id="t-acctDemo"></div>
-    <div class="roles" id="acctRoles"></div>
-    <div id="acctForm">
-      <div class="field"><label id="t-name2"></label><input id="acctName" type="text" autocomplete="name"></div>
-      <div class="field"><label id="t-phone2"></label><input id="acctPhone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx"></div>
-    </div>
-    <div id="acctDocForm">
-      <div class="field"><label id="t-docPick"></label><select id="acctDoc"></select></div>
-      <div class="field"><label id="t-docPass"></label><input id="acctPass" type="password" placeholder="demo1234"></div>
-    </div>
-    <p class="hint" id="acctErr" style="display:none;color:#8d2b2b;margin-top:8px"></p>
-    <div class="row">
-      <button class="btn btn-outline" id="acctCancel" type="button"></button>
-      <button class="btn btn-green" id="acctGo" type="button"></button>
-    </div>
-  </div>
-</div>
+
+
 
 <script src="data.js"></script>
 <script src="store.js"></script>
@@ -178,20 +132,20 @@ var I18N = {
     gotoPatient: "لوحة المريض",
 unconfirmed: "غير مؤكد",
     login: "دخول", signup: "حساب جديد", acctMine: "حسابي", heroQ: "ابحث بالاسم أو التخصص أو الشارع…", heroGo: "بحث",
-    acctLoginTitle: "الدخول للوحات التحكم", acctLoginSub: "اختار نوع الحساب. كل الحسابات تجريبية وبتشتغل في المتصفح ده بس.",
-    acctNewTitle: "إنشاء حساب تجريبي", acctNewSub: "حساب مريض أو حساب طبيب. الحساب بيتحفظ في المتصفح ده بس، مفيش سيرفر ولا بيانات بتتبعت لأي جهة.",
-    acctDemo: "نسخة تجريبية (Demo): مفيش تسجيل حقيقي، والبيانات محفوظة محليًا على جهازك.",
+    acctLoginTitle: "الدخول للوحات التحكم", acctLoginSub: "",
+    acctNewTitle: "إنشاء حساب", acctNewSub: "",
+    acctDemo: "",
     role_patient: "مريض", role_patient_d: "تشوف حجوزاتك ومواعيدك",
-    role_doctor: "طبيب", role_doctor_d: "الباسورد التجريبي demo1234",
+    role_doctor: "طبيب", role_doctor_d: "",
     role_admin: "إدارة", role_admin_d: "إدارة البيانات والحجوزات",
     acctGoLogin: "دخول", acctGoNew: "إنشاء الحساب", acctErr: "اكتب الاسم ورقم موبايل صحيح.",
-    docPick: "الطبيب (من الدليل)", docPass: "الباسورد التجريبي (demo1234)", acctWrongPass: "الباسورد التجريبي هو demo1234.",
+    docPick: "الطبيب (من الدليل)", docPass: "", acctWrongPass: "",
     f1: "عن الدليل", f2: "لوحات التحكم", f3: "المصادر",
     footUpd: "آخر تحديث للبيانات: 2 ديسمبر 2026 · البيانات من أدلة عامة، أكد العنوان والميعاد بالتليفون قبل الزيارة.",
     dashAdmin: "لوحة تحكم الإدارة", dashDoctor: "لوحة الطبيب", dashPatient: "لوحة المريض",
     allSpecs: "كل التخصصات", newBadge: "جديد",
-    bookDemo: "نسخة تجريبية: الحجز هنا للعرض بس ومش بيوصل للعيادة. للحجز الفعلي اتصل بالعيادة بالتليفون.",
-    foot: "البيانات مجموعة من أدلة عامة على الإنترنت بتاريخ ديسمبر 2026، وقد تتغير المواعيد أو الأرقام. اتصل قبل الزيارة للتأكد. الحجز ولوحات التحكم نسخة تجريبية تعمل داخل المتصفح فقط بدون سيرفر."
+    bookDemo: "",
+    foot: "البيانات مجموعة من أدلة عامة على الإنترنت بتاريخ ديسمبر 2026، وقد تتغير المواعيد أو الأرقام. اتصل قبل الزيارة للتأكد."
   },
   en: {
     title: "Kafr El Zayat Medical Directory",
@@ -212,19 +166,19 @@ unconfirmed: "غير مؤكد",
     gotoPatient: "Patient dashboard",
     newBadge: "New", allSpecs: "All specialties", unconfirmed: "Unconfirmed",
     login: "Log in", signup: "Create account", acctMine: "My account", heroQ: "Search by name, specialty or street…", heroGo: "Search",
-    acctLoginTitle: "Log in to the dashboards", acctLoginSub: "Pick an account type. Every account is a demo and lives in this browser only.",
-    acctNewTitle: "Create a demo account", acctNewSub: "A patient account or a doctor account. Saved in this browser only: no server, nothing is sent anywhere.",
-    acctDemo: "Demo: there is no real registration; data stays on this device.",
+    acctLoginTitle: "Log in to the dashboards", acctLoginSub: "",
+    acctNewTitle: "Create an account", acctNewSub: "",
+    acctDemo: "",
     role_patient: "Patient", role_patient_d: "See your bookings",
-    role_doctor: "Doctor", role_doctor_d: "Demo password demo1234",
+    role_doctor: "Doctor", role_doctor_d: "",
     role_admin: "Admin", role_admin_d: "Manage listings and bookings",
     acctGoLogin: "Log in", acctGoNew: "Create account", acctErr: "Enter a name and a valid mobile number.",
-    docPick: "Doctor (from the directory)", docPass: "Demo password (demo1234)", acctWrongPass: "The demo password is demo1234.",
+    docPick: "Doctor (from the directory)", docPass: "", acctWrongPass: "",
     f1: "About", f2: "Dashboards", f3: "Sources",
     footUpd: "Data last updated 2 December 2026 · Collected from public directories; confirm the address and time by phone before visiting.",
     dashAdmin: "Admin dashboard", dashDoctor: "Doctor dashboard", dashPatient: "Patient dashboard",
-    bookDemo: "Demo only: this booking is for show and never reaches the clinic. To book for real, call the clinic.",
-    foot: "Data collected from public online directories in December 2026; hours and numbers may change. Call before visiting. Booking and dashboards are a browser-only demo with no server."
+    bookDemo: "",
+    foot: "Data collected from public online directories in December 2026; hours and numbers may change. Call before visiting."
   },
   fr: {
     title: "Annuaire médical de Kafr El Zayat",
@@ -245,18 +199,18 @@ unconfirmed: "غير مؤكد",
     gotoPatient: "Espace patient",
     newBadge: "Nouveau", allSpecs: "Toutes spécialités", unconfirmed: "À confirmer",
     login: "Connexion", signup: "Créer un compte", acctMine: "Mon compte", heroQ: "Rechercher par nom, spécialité ou rue…", heroGo: "Rechercher",
-    acctLoginTitle: "Connexion aux tableaux de bord", acctLoginSub: "Choisissez un type de compte. Tous les comptes sont des démos, dans ce navigateur seulement.",
-    acctNewTitle: "Créer un compte démo", acctNewSub: "Compte patient ou compte médecin. Enregistré dans ce navigateur : pas de serveur, rien n'est envoyé.",
-    acctDemo: "Démo : pas d'inscription réelle, les données restent sur cet appareil.",
+    acctLoginTitle: "Connexion aux tableaux de bord", acctLoginSub: "",
+    acctNewTitle: "Créer un compte", acctNewSub: "",
+    acctDemo: "",
     role_patient: "Patient", role_patient_d: "Voir vos rendez-vous",
-    role_doctor: "Médecin", role_doctor_d: "Mot de passe démo demo1234",
+    role_doctor: "Médecin", role_doctor_d: "",
     role_admin: "Admin", role_admin_d: "Gérer les fiches et les rendez-vous",
     acctGoLogin: "Connexion", acctGoNew: "Créer le compte", acctErr: "Entrez un nom et un numéro valide.",
-    docPick: "Médecin (annuaire)", docPass: "Mot de passe démo (demo1234)", acctWrongPass: "Le mot de passe démo est demo1234.",
+    docPick: "Médecin (annuaire)", docPass: "", acctWrongPass: "",
     f1: "À propos", f2: "Tableaux de bord", f3: "Sources",
     footUpd: "Données mises à jour le 2 décembre 2026 · Issues d'annuaires publics ; confirmez l'adresse et l'horaire par téléphone avant de vous déplacer.",
     dashAdmin: "Tableau de bord admin", dashDoctor: "Espace médecin", dashPatient: "Espace patient",
-    bookDemo: "Démo uniquement : cette réservation est fictive et n'atteint pas la clinique. Pour réserver vraiment, appelez la clinique.",
+    bookDemo: "",
     foot: "Données issues d'annuaires publics en décembre 2026 ; horaires et numéros susceptibles de changer. Appelez avant de vous déplacer. Réservation et tableaux de bord : démo locale sans serveur."
   }
 };
@@ -311,7 +265,7 @@ function renderCard(p) {
   var map = '<a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/' +
     encodeURIComponent(name + " " + p.a + " كفر الزيات") + '">' + SVG.pin + " " + t("map") + "</a>";
   var book = (p.t !== "pharmacy")
-    ? '<button class="book" data-book="' + p.id + '">' + SVG.cal + " " + t("book") + "</button>" : "";
+    ? "" : "";
   var badges = '<div class="badges">';
   if (p.n) badges += '<span class="badge new">' + t("newBadge") + "</span>";
   if (p.nv) badges += '<span class="badge nv">' + t("unconfirmed") + "</span>";
@@ -338,7 +292,6 @@ function render() {
   $("t-sub").textContent = t("sub");
   $("t-cta1").textContent = t("cta1");
   $("t-cta2").textContent = t("cta2");
-  $("t-cta3").textContent = t("cta3");
   $("t-s1").textContent = t("s1"); $("t-s2").textContent = t("s2");
   $("t-s3").textContent = t("s3"); $("t-s4").textContent = t("s4");
   $("t-s5").textContent = t("s5");
@@ -419,7 +372,7 @@ function renderNews() {
     { d: "2026-12-02", h: "توسيع الدليل: " + PLACES_ALL.length + " منشأة طبية", p: "أضفنا أطباء في كل التخصصات (أعصاب، أسنان، نساء، باطنة وأكثر)، ومعامل تحاليل ومراكز أشعة وعيادات، ووسّعنا البحث ليشمل قرى المركز." },
     { d: "2026-11-20", h: "عيادات كلى جديدة في مستشفى كفر الزيات العام", p: "صحة الغربية أعلنت افتتاح عيادات جديدة لأمراض الكلى بمستشفى كفر الزيات العام. المصدر: بوابة أخبار اليوم." },
     { d: "2026-12-02", h: "تصحيح بيانات الأطباء والعناوين", p: "شلنا أطباء اتأكد إنهم سابوا المركز، وبنراجع العناوين والتخصصات واحد واحد. لو عارف دكتور مشي أو عنوان اتغير، ابعتلنا." },
-    { d: "2026-12-02", h: "شاشة حجز تجريبية", p: "في شاشة حجز للعرض على الكارت نفسه، والحجز التجريبي يظهر في لوحة المريض ولوحة الطبيب. الحجز الفعلي بالتليفون مع العيادة." },
+    { d: "2026-12-02", h: "تحديث الكروت", p: "كل كارت فيه زرار اتصال ولينك خريطة، والحجز بيتم بالتليفون مع العيادة." },
     { d: "2026-12-02", h: doctors + " طبيب و" + labs + " معمل ومركز أشعة", p: "أرقام التليفونات مضافة فقط للمنشآت التي نشرت رقمها في مصدر عام، والباقي عبر خرائط جوجل." },
     { d: "2026-12-01", h: "بداية الدليل", p: "الدليل بدأ بصيدليات وأطباء مدينة كفر الزيات، والبيانات محدّثة من أدلة عامة في ديسمبر 2026." }
   ];
@@ -428,7 +381,7 @@ function renderNews() {
       { d: "2026-12-02", h: "Directory expanded: " + PLACES_ALL.length + " facilities", p: "Doctors across all specialties (neurology, dentistry, OB/GYN, internal medicine and more), laboratories, radiology centres and clinics, with search widened to the villages of the markaz." },
       { d: "2026-11-20", h: "New kidney clinics at Kafr El Zayat General Hospital", p: "Gharbia health directorate announced new nephrology clinics at the general hospital. Source: Akhbar El Yom." },
       { d: "2026-12-02", h: "Doctor and address corrections", p: "Doctors who have left the markaz were removed, and addresses and specialties are being re-checked one by one." },
-      { d: "2026-12-02", h: "Demo booking screen", p: "A demo booking screen on each card; demo bookings appear in the patient and doctor dashboards. Real bookings are by phone with the clinic." },
+      { d: "2026-12-02", h: "Card update", p: "Every card has a call button and a map link; booking is by phone with the clinic." },
       { d: "2026-12-02", h: doctors + " doctors and " + labs + " labs/imaging centres", p: "Phone numbers are added only where a public source published one; the rest link to Google Maps." },
       { d: "2026-12-01", h: "The directory launched", p: "It started with pharmacies and doctors in Kafr El Zayat city, built from public directories in December 2026." }
     ];
@@ -442,70 +395,7 @@ function bindButtons() {
   document.querySelectorAll("[data-t]").forEach(function (b) {
     b.onclick = function () { tab = b.getAttribute("data-t"); chip = "all"; render(); };
   });
-  document.querySelectorAll("[data-book]").forEach(function (b) {
-    b.onclick = function () { openBooking(b.getAttribute("data-book")); };
-  });
 }
-
-/* ---------- booking ---------- */
-var currentPlace = null;
-function openBooking(id) {
-  currentPlace = PLACES_ALL.filter(function (p) { return p.id === id; })[0];
-  if (!currentPlace) return;
-  var name = lang === "ar" ? currentPlace.ar : (currentPlace.en || currentPlace.ar);
-  $("bookWho").textContent = name + " · " + specName(currentPlace.s) + " · " + currentPlace.a;
-  $("t-book").textContent = t("bookTitle");
-  var bd = document.getElementById("t-bookdemo"); if (bd) bd.textContent = t("bookDemo");
-  $("t-name").textContent = t("name");
-  $("t-phone").textContent = t("phone");
-  $("t-date").textContent = t("date");
-  $("t-time").textContent = t("time");
-  $("t-note").textContent = t("note");
-  $("bCancel").textContent = t("cancel");
-  $("bSend").textContent = t("send");
-  $("bClose").textContent = t("close");
-  $("t-gotoPatient").textContent = t("gotoPatient");
-  $("bDate").min = KZ.today();
-  $("bDate").value = KZ.today();
-  $("bSlots").innerHTML = SLOTS.map(function (s, i) {
-    return '<button data-slot="' + s + '" class="' + (i === 0 ? "on" : "") + '">' + s + "</button>";
-  }).join("");
-  document.querySelectorAll("[data-slot]").forEach(function (b) {
-    b.onclick = function () {
-      document.querySelectorAll("[data-slot]").forEach(function (x) { x.classList.remove("on"); });
-      b.classList.add("on");
-    };
-  });
-  $("bookForm").style.display = "block";
-  $("bookDone").style.display = "none";
-  $("modal").classList.add("open");
-}
-function closeModal() { $("modal").classList.remove("open"); }
-$("bCancel").onclick = closeModal;
-$("bClose").onclick = closeModal;
-$("modal").addEventListener("click", function (e) { if (e.target === $("modal")) closeModal(); });
-$("bSend").onclick = function () {
-  var name = $("bName").value.trim();
-  var phone = $("bPhone").value.trim();
-  var date = $("bDate").value;
-  var slotEl = document.querySelector("[data-slot].on");
-  if (!name || phone.replace(/\D/g, "").length < 9 || !date || !slotEl) {
-    $("doneText").textContent = lang === "ar"
-      ? "اكتب الاسم ورقم موبايل صحيح والتاريخ والميعاد."
-      : "Please enter a name, a valid mobile number, a date and a time.";
-    $("bookForm").style.display = "none";
-    $("bookDone").style.display = "block";
-    return;
-  }
-  var rec = KZ.addBooking({
-    doctorId: currentPlace.id, doctorName: currentPlace.ar,
-    patient: name, phone: phone, date: date, time: slotEl.getAttribute("data-slot"),
-    note: $("bNote").value.trim()
-  });
-  $("doneText").textContent = t("done") + rec.code + " · " + KZ.fmtDate(date) + " " + rec.time;
-  $("bookForm").style.display = "none";
-  $("bookDone").style.display = "block";
-};
 
 /* ---------- hero ---------- */
 (function heroBg() {
@@ -581,8 +471,7 @@ $("heroGo").onclick = function () {
 };
 $("heroQ").addEventListener("keydown", function (e) { if (e.key === "Enter") $("heroGo").click(); });
 $("t-cta2").onclick = function () {
-  var first = PLACES_ALL.filter(function (p) { return p.t === "doctor"; })[0];
-  if (first) openBooking(first.id);
+  document.getElementById("directory").scrollIntoView({ behavior: "smooth" });
 };
 $("t-clinics-all").onclick = function (e) {
   e.preventDefault(); tab = "center"; chip = "all"; render();
@@ -618,87 +507,6 @@ function tickClock() {
 }
 tickClock();
 setInterval(tickClock, 30000);
-
-/* ---------- demo accounts: login / create account (browser only) ---------- */
-var acctMode = "login", acctRole = "patient";
-function acctRoute(r) {
-  location.href = r === "doctor" ? "doctor.html" : (r === "admin" ? "admin.html" : "patient.html");
-}
-function acctLabel() {
-  var s = KZ.session();
-  var el = document.getElementById("t-login");
-  if (!el) return;
-  var sg = document.getElementById("t-signup");
-  if (sg) sg.textContent = t("signup");
-  if (!s) { el.textContent = t("login"); return; }
-  el.textContent = (s.role === "patient" && s.name) ? s.name : t("acctMine");
-}
-function paintAcct() {
-  $("t-acctTitle").textContent = t(acctMode === "login" ? "acctLoginTitle" : "acctNewTitle");
-  $("t-acctSub").textContent = t(acctMode === "login" ? "acctLoginSub" : "acctNewSub");
-  $("t-acctDemo").textContent = t("acctDemo");
-  var roles = acctMode === "signup" ? ["patient", "doctor"] : ["patient", "doctor", "admin"];
-  if (roles.indexOf(acctRole) < 0) acctRole = "patient";
-  $("acctRoles").innerHTML = roles.map(function (r) {
-    return '<button class="role' + (acctRole === r ? " on" : "") + '" data-r="' + r + '" type="button">' +
-      "<b>" + t("role_" + r) + "</b><span>" + t("role_" + r + "_d") + "</span><i class=\"dTag\">demo</i></button>";
-  }).join("");
-  $("acctForm").style.display = (acctMode === "signup" && acctRole === "patient") ? "block" : "none";
-  $("acctDocForm").style.display = (acctMode === "signup" && acctRole === "doctor") ? "block" : "none";
-  $("t-name2").textContent = t("name");
-  $("t-phone2").textContent = t("phone");
-  $("t-docPick").textContent = t("docPick");
-  $("t-docPass").textContent = t("docPass");
-  $("acctDoc").innerHTML = PLACES_ALL.filter(function (p) { return p.t === "doctor"; }).map(function (p) {
-    return '<option value="' + p.id + '">' + p.ar + " — " + specName(p.s) + "</option>";
-  }).join("");
-  $("acctErr").style.display = "none";
-  $("acctCancel").textContent = t("cancel");
-  $("acctGo").textContent = t(acctMode === "login" ? "acctGoLogin" : "acctGoNew");
-  $("acctRoles").querySelectorAll("[data-r]").forEach(function (b) {
-    b.onclick = function () { acctRole = b.getAttribute("data-r"); paintAcct(); };
-  });
-}
-function openAcct(mode) {
-  acctMode = mode; acctRole = "patient";
-  $("acctModal").classList.add("open");
-  paintAcct();
-}
-function closeAcct() { $("acctModal").classList.remove("open"); }
-$("acctLogin").onclick = function () {
-  var s = KZ.session();
-  if (s) { acctRoute(s.role); return; }
-  openAcct("login");
-};
-$("acctNew").onclick = function () { openAcct("signup"); };
-$("acctCancel").onclick = closeAcct;
-$("acctModal").addEventListener("click", function (e) { if (e.target === $("acctModal")) closeAcct(); });
-$("acctGo").onclick = function () {
-  if (acctMode === "login") { acctRoute(acctRole); return; }
-  if (acctRole === "doctor") {
-    if ($("acctPass").value !== "demo1234") {
-      $("acctErr").style.display = "block";
-      $("acctErr").textContent = t("acctWrongPass");
-      return;
-    }
-    var did = $("acctDoc").value;
-    var doc = PLACES_ALL.filter(function (p) { return p.id === did; })[0];
-    KZ.signIn({ role: "doctor", doctorId: did, name: doc ? doc.ar : "" });
-    location.href = "doctor.html";
-    return;
-  }
-  if (acctRole !== "patient") { acctRoute(acctRole); return; }
-  var n = $("acctName").value.trim(), ph = $("acctPhone").value.trim();
-  if (!n || ph.replace(/\D/g, "").length < 9) {
-    $("acctErr").style.display = "block";
-    $("acctErr").textContent = t("acctErr");
-    return;
-  }
-  KZ.signIn({ role: "patient", name: n, phone: ph });
-  location.href = "patient.html";
-};
-acctLabel();
-
 
 </script>
 <script>/* KZPWA_V1 */
