@@ -25,6 +25,7 @@
    +'<div class="kzOr">أو</div><input id="kzEmail" type="email" placeholder="الإيميل" autocomplete="email" dir="ltr">'
    +'<input id="kzPass" type="password" placeholder="الباسورد (٦ حروف على الأقل)" autocomplete="current-password">'
    +'<div id="kzAuthErr"></div><button class="kzBtn primary" id="kzSignIn">دخول</button>'
+   +'<button id="kzForgot" type="button" style="background:none;border:0;color:#0e8a5f;font:600 13px Tajawal,Tahoma,Arial,sans-serif;cursor:pointer;padding:2px 0 10px;text-decoration:underline">نسيت كلمة المرور؟</button>'
    +'<button class="kzBtn" id="kzSignUp">إنشاء حساب جديد</button><button id="kzAuthClose">إغلاق</button></div>';
   document.body.appendChild(mask);
   var who=document.getElementById('kzWho'),err=document.getElementById('kzAuthErr');
@@ -52,7 +53,10 @@ var auth=firebase.auth(); auth.languageCode='ar'; window.__kzAuth=auth;
        if(c.indexOf('invalid-email')>=0)return 'الإيميل غير صحيح.';
        if(c.indexOf('weak-password')>=0)return 'الباسورد ضعيف، ٦ حروف على الأقل.';
        if(c.indexOf('account-exists-with-different-credential')>=0)return 'الإيميل ده مسجل بطريقة دخول تانية.';
-       return 'حصل خطأ: '+(e&&e.message?e.message:'جرّب تاني');
+       if(c.indexOf('user-not-found')>=0)return 'الإيميل ده مش مسجل عندنا. جرّب «إنشاء حساب جديد».';
+      if(c.indexOf('too-many-requests')>=0)return 'محاولات كتير في وقت قصير. استنى دقيقة وجرّب تاني.';
+      if(c.indexOf('network-request-failed')>=0)return 'النت فصل. اتأكد من الاتصال وجرّب تاني.';
+      return 'حصل خطأ ('+(c||'unknown')+'). جرّب تاني.';
      }
      document.getElementById('kzGoogle').addEventListener('click',function(){
 showErr('جاري تسجيل الدخول بجوجل…');var p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account',hl:'ar'});
@@ -70,6 +74,14 @@ showErr('جاري تسجيل الدخول بجت هاب…');auth.signInWithPopu
        var em=document.getElementById('kzEmail').value.trim(),pw=document.getElementById('kzPass').value;
        if(!em||pw.length<6)return showErr('اكتب إيميل صحيح وباسورد ٦ حروف على الأقل.');
        auth.createUserWithEmailAndPassword(em,pw).catch(function(e){showErr(friendly(e));});
+     });
+     document.getElementById('kzForgot').addEventListener('click',function(){
+       var em=document.getElementById('kzEmail').value.trim();
+       if(!em)return showErr('اكتب إيميلك الأول في خانة الإيميل، وبعدين دوس «نسيت كلمة المرور؟».');
+       showErr('جاري إرسال لينك إعادة التعيين…');
+       auth.sendPasswordResetEmail(em,{url:'https://volex960.github.io/kfr-zayat-med/',handleCodeInApp:false}).then(function(){
+         showErr('تم إرسال لينك إعادة التعيين على '+em+'. افتح الرسالة (وشوف الـ Spam كمان) ودوس على اللينك وغيّر الباسورد.');
+       }).catch(function(e){showErr(friendly(e));});
      });
    })
    .catch(function(){btn.style.display='none';});
