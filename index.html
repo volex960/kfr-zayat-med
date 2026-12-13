@@ -308,9 +308,9 @@ function render() {
   $("t-f1").textContent = t("f1"); $("t-f2").textContent = t("f2"); $("t-f3").textContent = t("f3");
   $("t-foot").textContent = t("foot");
   $("t-footupd").textContent = t("footUpd");
-  $("t-dashA").textContent = t("dashAdmin");
-  $("t-dashD").textContent = t("dashDoctor");
-  $("t-dashP").textContent = t("dashPatient");
+  [["t-dashA","dashAdmin"],["t-dashD","dashDoctor"],["t-dashP","dashPatient"]].forEach(function (p) {
+    var el = $(p[0]); if (el) el.textContent = t(p[1]);
+  });
 
   // tabs
   $("tabs").innerHTML = TYPES.map(function (k) {
