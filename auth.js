@@ -1,6 +1,6 @@
 /* تسجيل الدخول — Firebase Auth (جوجل، جت هاب، إيميل وباسورد) */
 (function () {
-  var cfg = {apiKey:"AIzaSyA7pkpqMCpBm6UVXw85Px0MyE0qfxozzUg",authDomain:"mal3ab-alkora.firebaseapp.com",projectId:"mal3ab-alkora",appId:"1:454018426808:web:fada150a7bd5d9c750514d"};
+  var cfg = {apiKey:"AIzaSyDIVZ14AOaeOTT2jDZb6IVBKANl73OayPw",authDomain:"kzmed-directory.firebaseapp.com",projectId:"kzmed-directory",storageBucket:"kzmed-directory.firebasestorage.app",messagingSenderId:"834132001116",appId:"1:834132001116:web:79e373d55156496a294199"};
   function load(src){return new Promise(function(res,rej){var s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s);});}
   var css='#kzAuthBtn{position:fixed;inset-inline-start:16px;bottom:16px;z-index:9998;display:flex;align-items:center;gap:8px;background:#0e8a5f;color:#fff;border:0;border-radius:999px;padding:11px 18px;font:700 14px Tajawal,Tahoma,Arial,sans-serif;box-shadow:0 8px 24px rgba(14,138,95,.32);cursor:pointer}'
    +'#kzAuthBtn .dot{width:8px;height:8px;border-radius:50%;background:#bff3dc}'
