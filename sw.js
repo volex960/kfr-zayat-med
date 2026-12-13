@@ -1,6 +1,6 @@
 /* دليل كفر الزيات الطبي — service worker */
-var V = 'kz-v1';
-var SHELL = ['/', '/index.html', '/style.css', '/data.js', '/store.js', '/hero-data.js',
+var V = 'kz-v2';
+var SHELL = ['/', '/index.html', '/style.css', '/data.js', '/ads.js', '/store.js', '/hero-data.js',
              '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png'];
 
 self.addEventListener('install', function (e) {
