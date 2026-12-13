@@ -85,6 +85,58 @@
     <div class="sec-head"><h2 id="t-news"></h2></div>
     <div class="news" id="newsGrid"></div>
   </section>
+
+<!-- ================= حمّل التطبيق =================
+     ⬇️⬇️ مكان التعديل الوحيد: متغيّر APK_URL تحت.
+     لما يبقى فيه لينك متجر (APKPure / Aptoide / Google Play)،
+     بدّل قيمة APK_URL وبس، وغيّر نص الزرار لو حبيت.
+     ================================================= -->
+<section id="kz-app" class="kz-app-sec" dir="rtl">
+  <style>
+    .kz-app-sec{max-width:1100px;margin:34px auto 0;padding:0 16px;box-sizing:border-box}
+    .kz-app-card{display:flex;align-items:center;gap:18px;flex-wrap:wrap;background:linear-gradient(135deg,#0a3f30,#0e5a44);color:#fff;border:1px solid rgba(201,162,39,.5);border-radius:18px;padding:20px 22px;box-shadow:0 12px 30px rgba(10,63,48,.18)}
+    .kz-app-ico{flex:0 0 56px;width:56px;height:56px;border-radius:14px;background:rgba(201,162,39,.16);border:1px solid rgba(201,162,39,.55);display:flex;align-items:center;justify-content:center}
+    .kz-app-ico svg{width:28px;height:28px;display:block}
+    .kz-app-txt{flex:1;min-width:220px}
+    .kz-app-txt h2{margin:0 0 6px;font-size:19px;color:#fff;letter-spacing:-.2px}
+    .kz-app-txt p{margin:0;font-size:13.5px;color:rgba(255,255,255,.85);line-height:1.6}
+    .kz-app-side{display:flex;flex-direction:column;gap:6px;align-items:stretch;min-width:200px}
+    .kz-app-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#c9a227;color:#0a3f30;font-weight:700;font-size:14.5px;padding:12px 20px;border-radius:12px;text-decoration:none;white-space:nowrap}
+    .kz-app-btn:hover{background:#d8b23a}
+    .kz-app-note{font-size:11.5px;color:rgba(255,255,255,.7);text-align:center;line-height:1.5}
+    @media (max-width:560px){
+      .kz-app-card{padding:16px;gap:12px}
+      .kz-app-txt h2{font-size:17px}
+      .kz-app-side{width:100%}
+      .kz-app-btn{width:100%;padding:13px 16px}
+    }
+  </style>
+  <div class="kz-app-card">
+    <div class="kz-app-ico" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#c9a227" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="6" y="2.5" width="12" height="19" rx="2.6"></rect>
+        <path d="M10.5 18.5h3"></path>
+      </svg>
+    </div>
+    <div class="kz-app-txt">
+      <h2>حمّل تطبيق دليل كفر الزيات</h2>
+      <p>نفس دليل الأطباء والصيدليات والمعامل في تطبيق خفيف على أندرويد (٥ وأحدث)، بيفتح أسرع من المتصفح.</p>
+    </div>
+    <div class="kz-app-side">
+      <a class="kz-app-btn" id="kz-app-btn" href="__APK__" rel="noopener">تحميل النسخة ١.٩ (APK)</a>
+      <span class="kz-app-note">لو التحميل مبدأش، اسمح للمتصفح بـ«تثبيت تطبيقات من مصادر غير معروفة».</span>
+    </div>
+  </div>
+  <script>
+    /* ⬇️⬇️ مكان التعديل: بدّل اللينك هنا لما يبقى فيه لينك متجر */
+    var APK_URL = "https://github.com/volex960/kfr-zayat-med/releases/download/v1.9/1-kafrelzayat-med-1.9.apk";
+    (function () {
+      var a = document.getElementById("kz-app-btn");
+      if (a && APK_URL) a.href = APK_URL;
+    })();
+  </script>
+</section>
+<!-- =============== نهاية قسم حمّل التطبيق =============== -->
 </main>
 
 <footer>
