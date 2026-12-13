@@ -586,5 +586,43 @@ setInterval(tickClock, 30000);
 </script>
 <script src="ads.js?v=20261213" defer></script>
 <script src="auth.js" defer></script>
+
+<!-- ================= الشريط السفلي الثابت ================= -->
+<div id="kz-bar" dir="rtl" role="navigation" aria-label="تحميل التطبيق والدخول">
+  <a id="kz-bar-app" href="__APK__" rel="noopener">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-inline-end:6px"><path d="M12 3v12"></path><path d="M7 11l5 5 5-5"></path><path d="M4 21h16"></path></svg>حمّل التطبيق
+  </a>
+  <button id="kz-bar-login" type="button">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-inline-end:6px"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path><path d="M10 17l5-5-5-5"></path><path d="M15 12H3"></path></svg>الدخول
+  </button>
+</div>
+<style>
+  #kz-bar{position:fixed;inset-inline:0;bottom:0;z-index:9997;display:flex;gap:10px;align-items:center;justify-content:center;padding:10px 14px;background:linear-gradient(135deg,#0a3f30,#0e5a44);border-top:1px solid rgba(201,162,39,.55);box-shadow:0 -6px 20px rgba(10,63,48,.22);box-sizing:border-box}
+  #kz-bar a,#kz-bar button{flex:1 1 0;max-width:320px;display:inline-flex;align-items:center;justify-content:center;font:700 14.5px Tajawal,Tahoma,Arial,sans-serif;padding:12px 16px;border-radius:12px;text-decoration:none;cursor:pointer;white-space:nowrap}
+  #kz-bar a{background:#c9a227;color:#0a3f30;border:0}
+  #kz-bar button{background:rgba(255,255,255,.08);color:#fff;border:1.5px solid rgba(255,255,255,.55)}
+  #kz-bar a:active,#kz-bar button:active{transform:translateY(1px)}
+  body{padding-bottom:78px !important}
+  #kzAuthBtn{display:none !important}
+  @media (max-width:420px){#kz-bar a,#kz-bar button{font-size:13.5px;padding:11px 10px}}
+</style>
+<script>
+(function () {
+  /* ⬇️ نفس مكان التعديل: لينك التطبيق */
+  var APK_URL = "https://github.com/volex960/kfr-zayat-med/releases/download/v1.9/1-kafrelzayat-med-1.9.apk";
+  var app = document.getElementById("kz-bar-app");
+  if (app && APK_URL) app.href = APK_URL;
+  var login = document.getElementById("kz-bar-login");
+  if (login) login.addEventListener("click", function () {
+    var b = document.getElementById("kzAuthBtn");
+    if (b) { b.click(); return; }
+    location.href = "https://volex960.github.io/kfr-zayat-med/?login=1";
+  });
+  if (/[?&]login=1/.test(location.search)) {
+    setTimeout(function () { var b = document.getElementById("kzAuthBtn"); if (b) b.click(); }, 1200);
+  }
+})();
+</script>
+<!-- =============== نهاية الشريط السفلي =============== -->
 </body>
 </html>
