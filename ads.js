@@ -187,7 +187,7 @@ var KZ_ADS_DEMO = {
       (DEMO ? '<div class="kz-demo-ribbon">نموذج تجريبي — بيانات وهمية، الإعلانات الحقيقية بتظهر لما يتمسح وضع المعاينة</div>' : "") +
       '<div class="kz-in">' + slides + dots + "</div>";
 
-    host.insertAdjacentElement("afterend", box);
+    host.parentNode.insertBefore(box, host); // البانر فوق كل حاجة، أول الصفحة
     if (bannerAds.length > 1) rotate(box, ".kz-slide", ".kz-dots i", "banner");
     else bump("banner", bannerAds[0].id, "imp");
     box.addEventListener("click", function (e) {
