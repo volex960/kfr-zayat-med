@@ -16,6 +16,7 @@ const vm = require("vm");
 const ROOT = path.resolve(__dirname, "..");
 const SITE = "https://volex960.github.io/kfr-zayat-med/";
 const TODAY = new Date().toISOString().slice(0, 10);
+const CSS_V = "3"; // ارفع الرقم ده مع أي تعديل في seo.css
 
 const src = fs.readFileSync(path.join(ROOT, "data.js"), "utf8");
 const { PLACES, SPECIALTIES } = vm.runInNewContext(src + ";({PLACES,SPECIALTIES})");
@@ -74,7 +75,7 @@ function page({ title, desc, canonical, body, jsonld, nav }) {
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${canonical}">
 <meta property="og:locale" content="ar_EG">
-<link rel="stylesheet" href="/kfr-zayat-med/seo.css">
+<link rel="stylesheet" href="/kfr-zayat-med/seo.css?v=${CSS_V}">
 <link rel="icon" type="image/png" sizes="32x32" href="/kfr-zayat-med/icons/favicon-32.png">
 <script type="application/ld+json">${JSON.stringify(jsonld)}</script>
 </head>
