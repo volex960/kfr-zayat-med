@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://volex960.github.io/kfr-zayat-med/sitemap.xml

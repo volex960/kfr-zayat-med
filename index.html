@@ -10,6 +10,15 @@
 <meta name="theme-color" content="#0e8a5f">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="canonical" href="https://volex960.github.io/kfr-zayat-med/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="دليل كفر الزيات الطبي">
+<meta property="og:title" content="دليل كفر الزيات الطبي — أطباء وصيدليات ومعامل ومراكز">
+<meta property="og:description" content="دليل أطباء وصيدليات ومعامل تحاليل ومراكز أشعة كفر الزيات، محافظة الغربية. بحث بالتخصص والشارع وأرقام تليفون.">
+<meta property="og:url" content="https://volex960.github.io/kfr-zayat-med/">
+<meta property="og:locale" content="ar_EG">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"دليل كفر الزيات الطبي","alternateName":"Kafr El Zayat Medical Directory","url":"https://volex960.github.io/kfr-zayat-med/","inLanguage":"ar","potentialAction":{"@type":"SearchAction","target":"https://volex960.github.io/kfr-zayat-med/?q={search_term_string}","query-input":"required name=search_term_string"}},{"@type":"Organization","name":"دليل كفر الزيات الطبي","url":"https://volex960.github.io/kfr-zayat-med/","areaServed":{"@type":"City","name":"كفر الزيات"},"description":"دليل مستقل لأطباء وصيدليات ومعامل تحاليل ومراكز أشعة كفر الزيات، محافظة الغربية، مصر."}]}</script>
+<script src="seo-map.js"></script>
 </head>
 <body>
 
@@ -138,6 +147,37 @@
 </section>
 <!-- =============== نهاية قسم حمّل التطبيق =============== -->
 </main>
+
+<nav class="seo-index" aria-label="تصفح بالتخصص">
+  <div class="wrap">
+    <h4>تصفح الدليل بالتخصص</h4>
+    <div class="seo-links">
+<!--SEO-INDEX-->
+      <a href="sp/doctors.html">أطباء كفر الزيات <span class="n">١٠٦</span></a>
+      <a href="sp/doc-cardiology.html">أطباء قلب وأوعية دموية <span class="n">٨</span></a>
+      <a href="sp/doc-internal.html">أطباء باطنة <span class="n">٨</span></a>
+      <a href="sp/doc-gastro.html">أطباء جهاز هضمي وكبد <span class="n">١</span></a>
+      <a href="sp/doc-neuro.html">أطباء مخ وأعصاب <span class="n">٣</span></a>
+      <a href="sp/doc-obgyn.html">أطباء نساء وولادة <span class="n">١١</span></a>
+      <a href="sp/doc-dental.html">أطباء أسنان <span class="n">٢٥</span></a>
+      <a href="sp/doc-surgery.html">أطباء جراحة عامة <span class="n">٨</span></a>
+      <a href="sp/doc-ortho.html">أطباء عظام <span class="n">٨</span></a>
+      <a href="sp/doc-peds.html">أطباء أطفال <span class="n">٩</span></a>
+      <a href="sp/doc-derm.html">أطباء جلدية <span class="n">٢</span></a>
+      <a href="sp/doc-eye.html">أطباء عيون <span class="n">٤</span></a>
+      <a href="sp/doc-ent.html">أطباء أنف وأذن وحنجرة <span class="n">٨</span></a>
+      <a href="sp/doc-urology.html">أطباء مسالك بولية <span class="n">٢</span></a>
+      <a href="sp/doc-physio.html">أطباء علاج طبيعي <span class="n">٣</span></a>
+      <a href="sp/doc-gp.html">أطباء ممارسة عامة <span class="n">٦</span></a>
+      <a href="sp/centers.html">عيادات ومراكز <span class="n">١٨</span></a>
+      <a href="sp/labs.html">معامل تحاليل <span class="n">١١</span></a>
+      <a href="sp/radiology.html">مراكز أشعة <span class="n">١١</span></a>
+      <a href="sp/hospitals.html">مستشفيات <span class="n">١</span></a>
+      <a href="sp/pharmacies.html">صيدليات <span class="n">٣٥</span></a>
+      <!--/SEO-INDEX-->
+    </div>
+  </div>
+</nav>
 
 <footer>
   <div class="wrap">
@@ -310,6 +350,16 @@ function areaMatch(p) {
 }
 function tabMatch(p) { return tab === "all" ? true : p.t === tab; }
 
+function nameLink(name) {
+  try {
+    if (window.KZ_SEO) {
+      var key = lang === "ar" ? name : null;
+      if (key && KZ_SEO[key]) return '<a href="' + KZ_SEO[key] + '">' + name + "</a>";
+    }
+  } catch (e) {}
+  return name;
+}
+
 function renderCard(p) {
   var ic = icon(p);
   var name = (lang === "ar" ? p.ar : (p.en || p.ar));
@@ -333,7 +383,7 @@ function renderCard(p) {
     : '<div class="icn ' + ic[1] + '">' + ic[0] + "</div>";
   return '<article class="card">' +
     '<div class="card-top">' + face +
-    '<div class="body"><h3>' + name + "</h3>" +
+    '<div class="body"><h3>' + nameLink(name) + "</h3>" +
     '<div class="spec">' + specName(p.s) + "</div></div></div>" +
     '<div class="addr">' + p.a + "</div>" + phoneLine + hours + badges +
     '<div class="acts">' + call + map + book + "</div></article>";
