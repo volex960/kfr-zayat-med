@@ -17,7 +17,7 @@ h2{font-size:18px;margin:26px 0 10px;color:var(--green-d)}
 .list.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
 .sp{color:var(--green-d);font-size:13px;background:#eaf6f0;border-radius:999px;padding:1px 8px}
 .ad{color:var(--mut);font-size:13.5px;margin-top:2px}
-.ph{color:var(--green-d);font-weight:700;font-size:14px;margin-top:2px}
+.ph{color:var(--green-d);font-weight:700;font-size:14px;margin-top:2px;text-align:right;unicode-bidi:isolate}
 .noph{color:#a15b00;font-size:12.5px;margin-top:2px}
 .facts{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:14px 0}
 .facts th,.facts td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:right;font-size:15px;vertical-align:top}

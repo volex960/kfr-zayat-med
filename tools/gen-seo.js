@@ -51,7 +51,7 @@ const slugOf = e => slugs[e.t + "|" + e.ar];
 const esc = s => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const arNum = n => String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
 const specAr = e => (SPECIALTIES[e.s] && SPECIALTIES[e.s].ar) || "";
-const kindOf = e => (e.t === "doctor" ? specAr(e) : TYPE_AR[e.t]);
+const kindOf = e => (e.t === "doctor" ? "طبيب" : TYPE_AR[e.t]);
 
 function write(rel, html) {
   const full = path.join(ROOT, rel);
@@ -220,7 +220,7 @@ PLACES.forEach(e => {
   ]);
 
   const rows = [];
-  rows.push(`<tr><th>النوع</th><td>${esc(kind)}</td></tr>`);
+  rows.push(`<tr><th>النوع</th><td>${esc(e.t === "doctor" ? "طبيب" : TYPE_AR[e.t])}</td></tr>`);
   if (e.t === "doctor" && specAr(e)) rows.push(`<tr><th>التخصص</th><td>${esc(specAr(e))}</td></tr>`);
   if (e.a) rows.push(`<tr><th>العنوان</th><td>${esc(e.a)}</td></tr>`);
   if (e.p) rows.push(`<tr><th>التليفون</th><td dir="ltr"><a href="tel:${esc(e.p)}">${esc(e.p)}</a></td></tr>`);
