@@ -96,7 +96,7 @@
       if (el) el.textContent = nums[id];
     });
     var cen = document.getElementById("s-cen");
-    if (cen && cen.nextElementSibling) cen.nextElementSibling.textContent = "مركز وعيادة";
+    if (cen && cen.nextElementSibling) cen.nextElementSibling.textContent = "مركز وأشعة";
     var nl = document.getElementById("nowline");
     if (nl) nl.textContent = "آخر تحديث: ديسمبر ٢٠٢٦";
     var fu = document.getElementById("footupd");
