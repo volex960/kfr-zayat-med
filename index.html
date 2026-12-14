@@ -319,6 +319,7 @@ function renderCard(p) {
     encodeURIComponent(name + " " + p.a + " كفر الزيات") + '">' + SVG.pin + " " + t("map") + "</a>";
   var book = (p.t !== "pharmacy")
     ? "" : "";
+  var phoneLine = p.p ? '<a class="phone" href="tel:' + p.p + '" aria-label="' + p.p + '">' + SVG.phone + "<span>" + p.p + "</span></a>" : "";
   var badges = '<div class="badges">';
   if (p.n) badges += '<span class="badge new">' + t("newBadge") + "</span>";
   if (p.nv) badges += '<span class="badge nv">' + t("unconfirmed") + "</span>";
@@ -334,7 +335,7 @@ function renderCard(p) {
     '<div class="card-top">' + face +
     '<div class="body"><h3>' + name + "</h3>" +
     '<div class="spec">' + specName(p.s) + "</div></div></div>" +
-    '<div class="addr">' + p.a + "</div>" + hours + badges +
+    '<div class="addr">' + p.a + "</div>" + phoneLine + hours + badges +
     '<div class="acts">' + call + map + book + "</div></article>";
 }
 
