@@ -140,11 +140,7 @@ var KZ_ADS_DEMO = {
     box.innerHTML = (DEMO ? '<div class="kz-demo-ribbon">نموذج تجريبي — بيانات وهمية، الإعلانات الحقيقية بتظهر لما يتمسح وضع المعاينة</div>' : "") +
       '<div class="kz-in">' + slides + dots + "</div>";
 
-    var hero = document.querySelector("header.hero");
-    var mainSec = document.getElementById("main");
-    if (hero && hero.parentNode) hero.parentNode.insertBefore(box, hero);
-    else if (mainSec && mainSec.parentNode) mainSec.parentNode.insertBefore(box, mainSec);
-    else document.body.insertBefore(box, document.body.firstChild);
+    document.body.insertBefore(box, document.body.firstChild);
 
     if (bannerAds.length > 1) rotate(box, ".kz-slide", ".kz-dots i", "banner");
     else bump("banner", bannerAds[0].id, "imp");
@@ -156,8 +152,8 @@ var KZ_ADS_DEMO = {
 
   /* ---------- المساحة الجانبية (شمال المحتوى) ---------- */
   function buildSide() {
-    var host = document.querySelector("section.directory") || document.querySelector(".directory") ||
-               document.getElementById("main");
+    var host = document.querySelector("section#directory") || document.getElementById("directory") ||
+               document.querySelector("section.directory") || document.getElementById("main");
     if (!host || !host.parentNode) return;
     var wrap = document.createElement("div");
     wrap.className = "kz-dirwrap";
@@ -211,8 +207,16 @@ var KZ_ADS_DEMO = {
     });
   }
 
-  function init() { buildBanner(); buildSide(); }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
-  else init();
+  /* البانر فورًا، والمساحة الجانبية بعد ما محتوى الدليل يتّرندر */
+  function boot() {
+    buildBanner();
+    var n = 0;
+    (function waitDir() {
+      if (document.getElementById("directory") || document.querySelector("section.directory")) buildSide();
+      else if (++n < 40) setTimeout(waitDir, 250);
+    })();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
   window.KZAds = { stats: readStats, reset: function () { try { localStorage.removeItem(KEY); } catch (e) {} }, demo: DEMO };
 })();
