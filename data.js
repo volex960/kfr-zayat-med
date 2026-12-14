@@ -32,13 +32,13 @@ const SPECIALTIES = {
 
 const PLACES = [
   { t:"doctor", s:"cardiology", ar:"د. احمد فاروق الاعرج", a:"شارع المطافي - اعلى تاون تيم للملابس - بجوار مركز الحياة للاشعة - الدور الاول", h:{ar:"14:00 - 19:00 (5 أيام أسبوعيًا)",en:"14:00-19:00 (5 days/week)",fr:"14:00-19:00 (5 jours/sem.)"}, n:1 },
-  { t:"doctor", s:"cardiology", ar:"د. رامز شاكر نجيب", en:"Dr. Ramez Shaker Naguib", a:"شارع سعد زغلول - كفر الزيات" },
-  { t:"doctor", s:"cardiology", ar:"د. سعيد ياسين مرجان", en:"Dr. Said Yassin Morgan", a:"شارع سعد زغلول - كفر الزيات - بجوار صيدلية الامان" },
-  { t:"doctor", s:"cardiology", ar:"د. علاء سليمان الجزار", en:"Dr. Alaa Soliman El-Gazzar", a:"شارع هدى شعراوى - كفر الزيات", h:{ar:"17:00 - 22:00 (4 أيام أسبوعيًا)",en:"17:00-22:00 (4 days/week)",fr:"17:00-22:00 (4 jours/sem.)"} },
+  { t:"doctor", s:"cardiology", ar:"د. رامز شاكر نجيب", en:"Dr. Ramez Shaker Naguib", a:"شارع سعد زغلول - كفر الزيات", p:"01278356557" },
+  { t:"doctor", s:"cardiology", ar:"د. سعيد ياسين مرجان", en:"Dr. Said Yassin Morgan", a:"شارع سعد زغلول - كفر الزيات - بجوار صيدلية الامان", p:"01225596229" },
+  { t:"doctor", s:"cardiology", ar:"د. علاء سليمان الجزار", en:"Dr. Alaa Soliman El-Gazzar", a:"شارع هدى شعراوى - كفر الزيات", h:{ar:"17:00 - 22:00 (4 أيام أسبوعيًا)",en:"17:00-22:00 (4 days/week)",fr:"17:00-22:00 (4 jours/sem.)"}, p:"01148145561" },
   { t:"doctor", s:"cardiology", ar:"د. عماد الدين إبراهيم عامر", en:"Dr. Emad El-Din Ibrahim Amer", a:"شارع عمر بن الخطاب - كفر الزيات" },
-  { t:"doctor", s:"cardiology", ar:"د. محمود فهيم عامر", en:"Dr. Mahmoud Fahim Amer", a:"شارع الجلاء - كفر الزيات - اعلى صيدلية الجلاء" , nv:"1" },
+  { t:"doctor", s:"cardiology", ar:"د. محمود فهيم عامر", en:"Dr. Mahmoud Fahim Amer", a:"شارع الجلاء - كفر الزيات - اعلى صيدلية الجلاء" , nv:"1", p:"0402536810" },
   { t:"doctor", s:"cardiology", ar:"د. هاني زكي", en:"Dr. Hany Zaki", a:"كفر الزيات" },
-  { t:"doctor", s:"cardiology", ar:"د. ياسر البديوى", en:"Dr. Yasser El-Badawy", a:"شارع الإمام على - كفر الزيات" },
+  { t:"doctor", s:"cardiology", ar:"د. ياسر البديوى", en:"Dr. Yasser El-Badawy", a:"شارع الإمام على - كفر الزيات", p:"0402539994" },
   { t:"doctor", s:"internal", ar:"د. عبد الرحيم الشتيوى", en:"Dr. Abdel Rahim El-Shetiwy", a:"شارع أحمد شوقى - كفر الزيات" },
   { t:"doctor", s:"internal", ar:"د. عبدالله قوزع", a:"سعد زغلول", h:{ar:"12:00 - 22:00 (6 أيام أسبوعيًا)",en:"12:00-22:00 (6 days/week)",fr:"12:00-22:00 (6 jours/sem.)"}, n:1 },
   { t:"doctor", s:"internal", ar:"د. علي الطملاوي افضل", a:"شارع السلخانة مع الجيش", h:{ar:"12:00 - 23:00 (4 أيام أسبوعيًا)",en:"12:00-23:00 (4 days/week)",fr:"12:00-23:00 (4 jours/sem.)"}, n:1 },

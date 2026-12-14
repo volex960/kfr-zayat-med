@@ -1,5 +1,5 @@
 /* دليل كفر الزيات الطبي — service worker */
-var V = 'kz-v7';
+var V = 'kz-v8';
 var SHELL = ['/', '/index.html', '/style.css', '/data.js', '/ads.js', '/store.js', '/hero-data.js',
              '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png'];
 
