@@ -149,6 +149,7 @@ footer{background:#0c2a20;color:#c9d8d2;padding:28px 16px;font-size:12.5px}
 footer .wrap{max-width:1100px;margin:0 auto;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
 footer a{color:#eaf3ef;text-decoration:none;border-bottom:1px dotted rgba(255,255,255,.35)}
 footer h4{font-size:13px;color:#fff;margin-bottom:6px}
+footer .credit{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.16);padding-top:12px;margin-top:4px;text-align:center;font-size:12px;opacity:.85;letter-spacing:.2px}
 
 /* ---------- modal ---------- */
 .modal{position:fixed;inset:0;background:rgba(8,32,24,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:90}
