@@ -78,9 +78,21 @@
     return orig.apply(window, args);
   };
 
+
+  /* سطر الهوية — VIZORA MARKETING + رقم النسخة */
+  function credit() {
+    if (document.getElementById("kzcredit")) return;
+    var d = document.createElement("div");
+    d.id = "kzcredit";
+    d.style.cssText = "text-align:center;font-size:12px;opacity:.75;padding:16px 10px 24px;color:#3b4a44;line-height:1.7";
+    d.textContent = "تصميم وتطوير VIZORA MARKETING — الإصدار ٢.٠";
+    document.body.appendChild(d);
+  }
+
   /* بعد ما التطبيق يرسم: نطابق أرقام الهيرو مع أرقام الموقع */
   function align() {
     if (document.body.getAttribute("data-loaded") !== "1") { setTimeout(align, 150); return; }
+    credit();
     var P = places();
     if (!P.length) return;
     var docs = P.filter(function (e) { return e.t === "doctor"; });
@@ -106,4 +118,5 @@
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", align);
   else align();
+  setTimeout(credit, 3000);
 })();
