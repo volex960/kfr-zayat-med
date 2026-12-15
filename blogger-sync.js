@@ -89,6 +89,23 @@
     document.body.appendChild(d);
   }
 
+
+  /* رقم النسخة على أزرار التحميل — من version.json نفسه، عشان ميبقاش رقم مكتوب بالإيد */
+  var AR = "٠١٢٣٤٥٦٧٨٩";
+  function toAr(x) { return String(x).replace(/[0-9]/g, function (d) { return AR[+d]; }); }
+  function syncVersionLabel() {
+    fetch(SITE + "version.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (v) {
+      if (!v || !v.app) return;
+      var els = document.querySelectorAll("a, button, span, div");
+      for (var i = 0; i < els.length; i++) {
+        var t = (els[i].textContent || "").trim();
+        if (t.indexOf("تحميل النسخة") === 0 && els[i].children.length === 0) {
+          els[i].textContent = "تحميل النسخة " + toAr(v.app) + " (APK)";
+        }
+      }
+    }).catch(function () {});
+  }
+
   /* بعد ما التطبيق يرسم: نطابق أرقام الهيرو مع أرقام الموقع */
   function align() {
     if (document.body.getAttribute("data-loaded") !== "1") { setTimeout(align, 150); return; }
@@ -119,4 +136,5 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", align);
   else align();
   setTimeout(credit, 3000);
+  syncVersionLabel();
 })();
