@@ -110,6 +110,7 @@
   function align() {
     if (document.body.getAttribute("data-loaded") !== "1") { setTimeout(align, 150); return; }
     credit();
+    syncVersionLabel();
     var P = places();
     if (!P.length) return;
     var docs = P.filter(function (e) { return e.t === "doctor"; });
