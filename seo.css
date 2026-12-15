@@ -31,5 +31,6 @@ h2{font-size:18px;margin:26px 0 10px;color:var(--green-d)}
 .cta{margin-top:18px}
 footer{border-top:1px solid var(--line);margin-top:30px;padding:18px;text-align:center;color:var(--mut);font-size:13px}
 footer p{margin:4px 0}
-footer .credit{margin-top:10px;font-size:12px;opacity:.8}
+footer .credit{margin-top:10px;font-size:12px;opacity:.8;text-align:center}
+footer .credit .rights{display:inline-block;margin-top:4px;opacity:.95}
 @media(max-width:560px){.list.grid2{grid-template-columns:1fr}h1{font-size:22px}main{padding:16px 14px 30px}}

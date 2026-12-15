@@ -85,7 +85,7 @@
     var d = document.createElement("div");
     d.id = "kzcredit";
     d.style.cssText = "text-align:center;font-size:12px;opacity:.75;padding:16px 10px 24px;color:#3b4a44;line-height:1.7";
-    d.textContent = "تصميم وتطوير VIZORA MARKETING — الإصدار ٢.٠";
+    d.innerHTML = "تصميم وتطوير VIZORA MARKETING — الإصدار ٢.١<br><span style=\"display:inline-block;margin-top:4px\">كل الحقوق محفوظة © 2026</span>";
     document.body.appendChild(d);
   }
 
