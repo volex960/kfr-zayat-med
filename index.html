@@ -368,7 +368,7 @@ function renderCard(p) {
   var call = p.p ? '<a class="call" href="tel:' + p.p + '">' + SVG.phone + " " + t("call") + "</a>" : "";
   var map = '<a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/' +
     encodeURIComponent(name + " " + p.a + " كفر الزيات") + '">' + SVG.pin + " " + t("map") + "</a>";
-  var book = (p.p && p.t !== "pharmacy" && window.KZBook && KZBook.waNumber(p.p))
+  var book = (p.p && p.t !== "pharmacy" && /^(?:\+20|0020|0)?1[0125]\d{8}$/.test(String(p.p).replace(/[^\d+]/g, "")))
     ? '<button type="button" class="call kzbook" data-kz-book="1" data-id="' + (p.id || "") + '" data-name="' + String(name).replace(/"/g, "&quot;") + '" data-phone="' + p.p + '">' + SVG.cal + " " + t("book") + "</button>"
     : "";
   var phoneLine = p.p ? '<a class="phone" href="tel:' + p.p + '" aria-label="' + p.p + '">' + SVG.phone + "<span>" + p.p + "</span></a>" : "";
