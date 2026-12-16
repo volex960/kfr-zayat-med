@@ -106,10 +106,26 @@
     }).catch(function () {});
   }
 
+
+  /* روابط نسخة قديمة في قالب المدونة — تتصلّح لآخر إصدار */
+  function fixOldApkLinks() {
+    var LATEST = "https://github.com/volex960/kfr-zayat-med/releases/latest/download/kafrelzayat-med.apk";
+    var as = document.querySelectorAll("a[href]");
+    for (var i = 0; i < as.length; i++) {
+      var h = as[i].getAttribute("href") || "";
+      if (/v1\.9|1-kafrelzayat-med-1\.9\.apk/i.test(h)) {
+        as[i].setAttribute("href", LATEST);
+        as[i].setAttribute("rel", "noopener");
+        as[i].setAttribute("target", "_blank");
+      }
+    }
+  }
+
   /* بعد ما التطبيق يرسم: نطابق أرقام الهيرو مع أرقام الموقع */
   function align() {
     if (document.body.getAttribute("data-loaded") !== "1") { setTimeout(align, 150); return; }
     credit();
+    fixOldApkLinks();
     syncVersionLabel();
     var P = places();
     if (!P.length) return;
@@ -137,5 +153,7 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", align);
   else align();
   setTimeout(credit, 3000);
+  setTimeout(fixOldApkLinks, 2500);
+  setTimeout(fixOldApkLinks, 6000);
   syncVersionLabel();
 })();
