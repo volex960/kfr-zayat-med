@@ -320,4 +320,21 @@ const map = {};
 PLACES.forEach(e => { map[e.ar] = `p/${slugOf(e)}.html`; });
 fs.writeFileSync(path.join(ROOT, "seo-map.js"), "window.KZ_SEO=" + JSON.stringify(map) + ";\n", "utf8");
 
-console.log(JSON.stringify({ places: PLACES.length, groups: groups.size, pages: PLACES.length + groups.size + 1, urls: urls.length }, null, 1));
+
+/* ---------- تنظيف الصفحات القديمة (أسماء اتغيّرت أو إدخالات اتدمجت) ---------- */
+function pruneStale() {
+  const keep = new Set(PLACES.map(e => slugOf(e) + ".html"));
+  let removed = 0;
+  for (const dir of ["p", "sp"]) {
+    const d = path.join(ROOT, dir);
+    if (!fs.existsSync(d)) continue;
+    for (const f of fs.readdirSync(d)) {
+      if (!f.endsWith(".html")) continue;
+      if (dir === "p" && !keep.has(f)) { fs.unlinkSync(path.join(d, f)); removed++; }
+    }
+  }
+  return removed;
+}
+const pruned = pruneStale();
+
+console.log(JSON.stringify({ places: PLACES.length, groups: groups.size, pages: PLACES.length + groups.size + 1, urls: urls.length, pruned }, null, 1));
