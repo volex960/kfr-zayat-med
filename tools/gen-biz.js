@@ -111,7 +111,7 @@ function crumbs(items) {
   return { nav, ld };
 }
 
-const SCHEMA = { gym: "HealthClub", hall: "EventVenue", shop: "Store", food: "Restaurant", service: "LocalBusiness" };
+const SCHEMA = { gym: "HealthClub", hall: ["LocalBusiness", "EventVenue"], shop: "Store", food: "Restaurant", service: "LocalBusiness" };
 const urls = [SITE + "biz/", SITE + "biz/gyms.html", SITE + "biz/halls.html"];
 
 /* ---------- صفحات الأقسام ---------- */
@@ -214,6 +214,7 @@ ${waLink(e) ? `<a class="btn ghost" target="_blank" rel="noopener" href="${waLin
 <a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/${mapQ}">الخريطة</a>
 </p>
 ${e.warn ? `<p class="note">البيانات من مصدر عام، لو فيه تصحيح كلّمنا.</p>` : `<p class="note">البيانات دي من صفحات عامة. اتصل قبل الزيارة لتأكيد التفاصيل.</p>`}
+<p class="cta"><a class="btn ghost" href="${cat.slug}.html">← رجوع لقسم ${esc(cat.ar)}</a></p>
 <h2>${esc(cat.ar)} تانية في كفر الزيات</h2>
 <ul class="list">
 ${related}
