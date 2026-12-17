@@ -94,6 +94,19 @@ ${body}
 </html>`;
 }
 
+
+/* رابط واتساب جاهز للحجز — موبايل بس */
+function waLink(e) {
+  var d = String(e.p || "").replace(/[^\d]/g, "");
+  if (d.indexOf("0020") === 0) d = d.slice(4);
+  else if (d.indexOf("20") === 0 && d.length > 10) d = d.slice(2);
+  else if (d.charAt(0) === "0") d = d.slice(1);
+  if (!/^1[0125]\d{8}$/.test(d)) return "";
+  var msg = "السلام عليكم،\nعايز أحجز موعد عند " + e.ar + (specAr(e) ? " (" + specAr(e) + ")" : "") +
+            ".\nجايلكم من دليل كفر الزيات الطبي — ممكن تأكدوا لي أقرب ميعاد متاح؟";
+  return "https://wa.me/20" + d + "?text=" + encodeURIComponent(msg);
+}
+
 const HOME_CRUMB = { name: "الرئيسية", url: SITE };
 function crumbs(items) {
   const list = [HOME_CRUMB, ...items];
@@ -182,7 +195,7 @@ ${rows}
   const c = crumbs([{ name: "كل التخصصات", url: SITE + "sp/" }, { name: "أطباء كفر الزيات", url }]);
   const blocks = [...bySpec.entries()].map(([k, arr]) => {
     const items = arr.slice().sort((a, b) => a.ar.localeCompare(b.ar, "ar"))
-      .map(e => `<li><a href="p/${slugOf(e)}.html"><b>${esc(e.ar)}</b></a><div class="ad">${esc(e.a || "كفر الزيات")}</div>${e.p ? `<div class="ph" dir="ltr">${esc(e.p)}</div>` : ""}</li>`).join("\n");
+      .map(e => `<li><a href="p/${slugOf(e)}.html"><b>${esc(e.ar)}</b></a><div class="ad">${esc(e.a || "كفر الزيات")}</div>${e.p ? `<div class="ph" dir="ltr">${esc(e.p)}</div>` : ""}${waLink(e) ? `<a class="wa" target="_blank" rel="noopener" href="${waLink(e)}">احجز واتساب</a>` : ""}</li>`).join("\n");
     return `<h2>${esc(SPECIALTIES[k] ? SPECIALTIES[k].ar : k)} <span class="sp">${arNum(arr.length)}</span></h2>\n<ul class="list">\n${items}\n</ul>`;
   }).join("\n");
   const desc = `أطباء كفر الزيات: ${arNum(docs.length)} طبيب في ${arNum(bySpec.size)} تخصص، بعناوينهم وأرقام تليفوناتهم المنشورة. دليل كفر الزيات الطبي.`;
@@ -266,7 +279,8 @@ PLACES.forEach(e => {
 ${rows.join("\n")}
 </table>
 <p class="acts">
-${e.p ? `<a class="btn" href="tel:${esc(e.p)}">اتصل</a>` : ""}
+${waLink(e) ? `<a class="btn" target="_blank" rel="noopener" href="${waLink(e)}">احجز على واتساب</a>` : ""}
+${e.p ? `<a class="btn ghost" href="tel:${esc(e.p)}">اتصل</a>` : ""}
 <a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/${mapQ}">الخريطة</a>
 <a class="btn ghost" href="/kfr-zayat-med/?q=${encodeURIComponent(e.ar)}">شوفه في الدليل</a>
 </p>
