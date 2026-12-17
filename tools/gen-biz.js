@@ -145,6 +145,7 @@ ${rows}
 <p class="note">البيانات دي من مصدر عام، لو فيه تصحيح كلّمنا.</p>
 <p class="cta"><a href="./">كل خدمات كفر الزيات</a></p>`;
   write(`biz/${cat.slug}.html`, page({ title: `${cat.title} | دليل خدمات كفر الزيات`, desc, canonical: url, body, jsonld }));
+  if (!urls.includes(url)) urls.push(url);
   items.forEach(e => urls.push(`${SITE}biz/${slugOf(e)}.html`));
 });
 
