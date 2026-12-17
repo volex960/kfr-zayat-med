@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>دليل كفر الزيات الطبي | Kafr El Zayat Medical Directory</title>
 <meta name="description" content="دليل أطباء وصيدليات ومعامل ومراكز أشعة كفر الزيات - محافظة الغربية، مع بحث بالتخصص والشارع وحجز موعد.">
-<link rel="stylesheet" href="style.css?v=17">
+<link rel="stylesheet" href="style.css?v=18">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0e8a5f">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -346,6 +346,7 @@ function areaOf(p) { return p.c || "كفر الزيات"; }
 
 function areaMatch(p) {
   if (area === "all") return true;
+  if (p.out) return false;                 /* خارج مركز كفر الزيات: مش في فلتر المدينة ولا القرى */
   if (area === "city") return areaOf(p) === "كفر الزيات";
   return areaOf(p) !== "كفر الزيات";
 }
@@ -375,7 +376,7 @@ function renderCard(p) {
   var badges = '<div class="badges">';
   if (p.n) badges += '<span class="badge new">' + t("newBadge") + "</span>";
   if (p.nv) badges += '<span class="badge nv">' + t("unconfirmed") + "</span>";
-  if (areaOf(p) !== "كفر الزيات") badges += '<span class="badge area">' + areaOf(p) + "</span>";
+  if (areaOf(p) !== "كفر الزيات") badges += '<span class="badge area">' + areaOf(p) + (p.out ? " · خارج المركز" : "") + "</span>";
   badges += "</div>";
   var photo = null;
   try { photo = (window.KZ && KZ.photos) ? KZ.photos()[p.id] : null; } catch (e) { photo = null; }
