@@ -21,7 +21,8 @@ const { BIZ } = vm.runInNewContext(fs.readFileSync(path.join(ROOT, "bizdata.js")
 
 const CAT = {
   gym: { ar: "جيم ولياقة", slug: "gyms", title: "جيم ولياقة في كفر الزيات", prefix: "gym" },
-  hall: { ar: "قاعات أفراح", slug: "halls", title: "قاعات أفراح في كفر الزيات", prefix: "hall" }
+  hall: { ar: "قاعات أفراح", slug: "halls", title: "قاعات أفراح في كفر الزيات", prefix: "hall" },
+  shop: { ar: "محلات", slug: "shops", title: "محلات كفر الزيات", prefix: "shop" }
 };
 
 const esc = s => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -108,7 +109,7 @@ function crumbs(items) {
   return { nav, ld };
 }
 
-const SCHEMA = { gym: "HealthClub", hall: "EventVenue" };
+const SCHEMA = { gym: "HealthClub", hall: "EventVenue", shop: "Store" };
 const urls = [SITE + "biz/", SITE + "biz/gyms.html", SITE + "biz/halls.html"];
 
 /* ---------- صفحات الأقسام ---------- */
@@ -119,7 +120,7 @@ Object.keys(CAT).forEach(k => {
   const url = `${SITE}biz/${cat.slug}.html`;
   const c = crumbs([{ name: cat.ar, url }]);
   const rows = items.slice().sort((a, b) => a.n.localeCompare(b.n, "ar")).map(e =>
-    `<li><a href="${slugOf(e)}.html"><b>${esc(e.n)}</b></a>` +
+    `<li><a href="${slugOf(e)}.html"><b>${esc(e.n)}</b></a>${e.k ? ` <span class="sp">${esc(e.k)}</span>` : ""}` +
     `<div class="ad">${esc(e.a || "كفر الزيات")}</div>` +
     (e.p ? `<div class="ph" dir="ltr">${esc(e.p)}</div>` : `<div class="noph">الرقم غير متاح</div>`) +
     (waLink(e) ? `<a class="wa" target="_blank" rel="noopener" href="${waLink(e)}">واتساب</a>` : "") +
@@ -173,7 +174,7 @@ BIZ.forEach(e => {
   const title = `${e.n} — ${cat.ar} في كفر الزيات`;
   const desc = `${e.n}${e.a ? "، " + e.a : ""}${e.p ? "، تليفون " + e.p : ""}. ${cat.ar} في كفر الزيات، الغربية.`;
   const rows = [];
-  rows.push(`<tr><th>النشاط</th><td>${esc(cat.ar)}</td></tr>`);
+  rows.push(`<tr><th>النشاط</th><td>${esc(cat.ar + (e.k ? " — " + e.k : ""))}</td></tr>`);
   if (e.a) rows.push(`<tr><th>العنوان</th><td>${esc(e.a)}</td></tr>`);
   rows.push(`<tr><th>التليفون</th><td>${e.p ? `<a href="tel:${esc(e.p)}" dir="ltr">${esc(e.p)}</a>` : "الرقم غير متاح"}</td></tr>`);
   rows.push(`<tr><th>المدينة</th><td>كفر الزيات، الغربية</td></tr>`);
@@ -200,7 +201,7 @@ BIZ.forEach(e => {
 
   const body = `${c.nav}
 <h1>${esc(e.n)}</h1>
-<p class="lead">${esc(cat.ar)} في كفر الزيات، محافظة الغربية.</p>
+<p class="lead">${esc(cat.ar + (e.k ? " — " + e.k : ""))} في كفر الزيات، محافظة الغربية.</p>
 <table class="facts">
 ${rows.join("\n")}
 </table>
