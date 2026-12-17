@@ -31,6 +31,9 @@ const esc = s => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g,
 const arNum = n => String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
 
 /* ---------- روابط ثابتة ---------- */
+const BLOG_MAP_PATH = path.join(ROOT, "biz-blogger-map.json");
+const blogMap = fs.existsSync(BLOG_MAP_PATH) ? JSON.parse(fs.readFileSync(BLOG_MAP_PATH, "utf8")) : {};
+const canonicalOf = (e, fallback) => blogMap[e.cat + "|" + e.n] || fallback;
 const slugsPath = path.join(ROOT, "biz-slugs.json");
 let slugs = fs.existsSync(slugsPath) ? JSON.parse(fs.readFileSync(slugsPath, "utf8")) : {};
 const used = new Set(Object.values(slugs));
@@ -173,6 +176,7 @@ ${cards}
 BIZ.forEach(e => {
   const cat = CAT[e.cat];
   const url = `${SITE}biz/${slugOf(e)}.html`;
+  const canon = canonicalOf(e, url);
   const c = crumbs([{ name: cat.ar, url: `${SITE}biz/${cat.slug}.html` }, { name: e.n, url }]);
   const title = `${e.n} — ${cat.ar} في كفر الزيات`;
   const desc = `${e.n}${e.a ? "، " + e.a : ""}${e.p ? "، تليفون " + e.p : ""}. ${cat.ar} في كفر الزيات، الغربية.`;
@@ -193,7 +197,7 @@ BIZ.forEach(e => {
     "@context": "https://schema.org",
     "@graph": [c.ld, {
       "@type": SCHEMA[e.cat] || "LocalBusiness",
-      name: e.n, url,
+      name: e.n, url: canon,
       ...(e.p ? { telephone: e.p } : {}),
       address: { "@type": "PostalAddress", ...(e.a ? { streetAddress: e.a } : {}), addressLocality: "كفر الزيات", addressRegion: "الغربية", addressCountry: "EG" },
       areaServed: { "@type": "City", name: "كفر الزيات" },
@@ -219,7 +223,7 @@ ${e.warn ? `<p class="note">البيانات من مصدر عام، لو فيه 
 <ul class="list">
 ${related}
 </ul>`;
-  write(`biz/${slugOf(e)}.html`, page({ title: `${title} | دليل خدمات كفر الزيات`, desc, canonical: url, body, jsonld }));
+  write(`biz/${slugOf(e)}.html`, page({ title: `${title} | دليل خدمات كفر الزيات`, desc, canonical: canon, body, jsonld }));
 });
 
 
