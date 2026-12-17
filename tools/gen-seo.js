@@ -87,7 +87,7 @@ ${body}
 </main>
 <footer>
   <p>دليل كفر الزيات الطبي — دليل مستقل لأطباء وصيدليات ومعامل ومراكز كفر الزيات، محافظة الغربية.</p>
-  <p><a href="/kfr-zayat-med/">الدليل الكامل والبحث</a> · <a href="/kfr-zayat-med/sp/">كل التخصصات</a></p>
+  <p><a href="/kfr-zayat-med/">الدليل الكامل والبحث</a> · <a href="/kfr-zayat-med/sp/">كل التخصصات</a> · <a href="/kfr-zayat-med/biz/">دليل الخدمات</a></p>
   <p class="credit">تصميم وتطوير VIZORA Creative Media — الإصدار ٢.١<br><span class="rights">كل الحقوق محفوظة © 2026</span><br><a class="tg" href="https://t.me/vizora_markting" target="_blank" rel="noopener">كل شغلنا ومشاريعنا على تليجرام</a></p>
 </footer>
 </body>
@@ -295,7 +295,9 @@ ${related}
 
 /* ---------- sitemap + robots ---------- */
 specLinks.unshift({ title: "أطباء كفر الزيات", url: SITE + "sp/doctors.html", n: PLACES.filter(e => e.t === "doctor").length });
-const urls = [SITE, SITE + "sp/", SITE + "ads.html", ...specLinks.map(s => s.url), ...PLACES.map(e => `${SITE}p/${slugOf(e)}.html`)];
+const bizUrlsPath = path.join(ROOT, "biz", "urls.json");
+const bizUrls = fs.existsSync(bizUrlsPath) ? JSON.parse(fs.readFileSync(bizUrlsPath, "utf8")) : [];
+const urls = [SITE, SITE + "sp/", SITE + "ads.html", ...specLinks.map(s => s.url), ...PLACES.map(e => `${SITE}p/${slugOf(e)}.html`), ...bizUrls];
 
 /* ---------- تحديث بلوك التصفح في الصفحة الرئيسية ---------- */
 (() => {
