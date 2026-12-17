@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>دليل كفر الزيات الطبي | Kafr El Zayat Medical Directory</title>
 <meta name="description" content="دليل أطباء وصيدليات ومعامل ومراكز أشعة كفر الزيات - محافظة الغربية، مع بحث بالتخصص والشارع وحجز موعد.">
-<link rel="stylesheet" href="style.css?v=18">
+<link rel="stylesheet" href="style.css?v=19">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0e8a5f">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -370,7 +370,7 @@ function renderCard(p) {
   var map = '<a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/' +
     encodeURIComponent(name + " " + p.a + " كفر الزيات") + '">' + SVG.pin + " " + t("map") + "</a>";
   var book = (p.p && p.t !== "pharmacy" && /^(?:\+20|0020|0)?1[0125]\d{8}$/.test(String(p.p).replace(/[^\d+]/g, "")))
-    ? '<button type="button" class="call kzbook" data-kz-book="1" data-id="' + (p.id || "") + '" data-name="' + String(name).replace(/"/g, "&quot;") + '" data-phone="' + p.p + '">' + SVG.cal + " " + t("book") + "</button>"
+    ? '<button type="button" class="call kzbook" data-kz-book="1" data-id="' + (p.id || "") + '" data-name="' + String(name).replace(/"/g, "&quot;") + '" data-spec="' + String(specName(p.s)).replace(/"/g, "&quot;") + '" data-phone="' + p.p + '">' + SVG.cal + " " + t("book") + "</button>"
     : "";
   var phoneLine = p.p ? '<a class="phone" href="tel:' + p.p + '" aria-label="' + p.p + '">' + SVG.phone + "<span>" + p.p + "</span></a>" : "";
   var badges = '<div class="badges">';
@@ -578,7 +578,11 @@ $("heroGo").onclick = function () {
 };
 $("heroQ").addEventListener("keydown", function (e) { if (e.key === "Enter") $("heroGo").click(); });
 $("t-cta2").onclick = function () {
+  tab = "all"; chip = "all"; area = "all"; query = ""; $("q").value = ""; $("heroQ").value = "";
+  render();
   document.getElementById("directory").scrollIntoView({ behavior: "smooth" });
+  var first = document.querySelector("[data-kz-book]");
+  if (first) setTimeout(function () { first.classList.add("kzpulse"); setTimeout(function () { first.classList.remove("kzpulse"); }, 2400); }, 700);
 };
 $("t-clinics-all").onclick = function (e) {
   e.preventDefault(); tab = "center"; chip = "all"; render();
