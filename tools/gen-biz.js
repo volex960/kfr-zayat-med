@@ -143,7 +143,7 @@ Object.keys(CAT).forEach(k => {
 ${rows}
 </ul>
 <p class="note">البيانات دي من مصدر عام، لو فيه تصحيح كلّمنا.</p>
-<p class="cta"><a href="./">كل خدمات كفر الزيات</a></p>`;
+<p class="cta"><a class="btn" href="add.html">أضف نشاطك للدليل</a> <a href="./">كل خدمات كفر الزيات</a></p>`;
   write(`biz/${cat.slug}.html`, page({ title: `${cat.title} | دليل خدمات كفر الزيات`, desc, canonical: url, body, jsonld }));
   if (!urls.includes(url)) urls.push(url);
   items.forEach(e => urls.push(`${SITE}biz/${slugOf(e)}.html`));
@@ -165,7 +165,7 @@ ${rows}
 ${cards}
 </ul>
 <p class="note">البيانات دي من مصادر عامة، لو فيه تصحيح كلّمنا.</p>
-<p class="cta"><a href="/kfr-zayat-med/">الدليل الطبي الكامل</a></p>`;
+<p class="cta"><a class="btn" href="add.html">أضف نشاطك للدليل</a> <a href="/kfr-zayat-med/">الدليل الطبي الكامل</a></p>`;
   write("biz/index.html", page({ title: "دليل خدمات كفر الزيات — جيم وقاعات أفراح", desc: "جيم وقاعات أفراح كفر الزيات: أسماء وعناوين وأرقام تليفون منشورة، في دليل خدمات كفر الزيات.", canonical: url, body, jsonld }));
 })();
 
@@ -220,6 +220,47 @@ ${related}
 </ul>`;
   write(`biz/${slugOf(e)}.html`, page({ title: `${title} | دليل خدمات كفر الزيات`, desc, canonical: url, body, jsonld }));
 });
+
+
+/* ---------- صفحة أضف نشاطك ---------- */
+(() => {
+  const url = SITE + "biz/add.html";
+  const c = crumbs([{ name: "أضف نشاطك", url }]);
+  const waMsg = "السلام عليكم، عايز أضيف نشاطي في دليل خدمات كفر الزيات.\nاسم النشاط: \nالنشاط: \nالعنوان: \nالتليفون: ";
+  const wa = "https://wa.me/201060616148?text=" + encodeURIComponent(waMsg);
+  const jsonld = { "@context": "https://schema.org", "@graph": [c.ld, { "@type": "WebPage", name: "أضف نشاطك في دليل خدمات كفر الزيات", url, isPartOf: { "@type": "WebSite", name: "دليل خدمات كفر الزيات", url: SITE + "biz/" } }] };
+  const body = `${c.nav}
+<h1>أضف نشاطك في دليل كفر الزيات</h1>
+<p class="intro">الدليل بيوصل للي بيدوّر على خدمة في كفر الزيات. لو عندك محل أو جيم أو قاعة أو ورشة أو أي نشاط، تقدر تكون في الدليل.</p>
+
+<h2>إدخال مجاني</h2>
+<ul class="list">
+  <li><b>الاسم والعنوان والتليفون</b><div class="ad">بيظهروا في قسم نشاطك جوه الدليل.</div></li>
+  <li><b>لينك صفحة النشاط</b><div class="ad">لو عندك صفحة فيسبوك، بنحطها في الإدخال.</div></li>
+  <li><b>ظهور في البحث على جوجل</b><div class="ad">كل إدخال له صفحة خاصة بتظهر في نتائج البحث.</div></li>
+</ul>
+
+<h2>إدخال مميّز</h2>
+<ul class="list">
+  <li><b>يظهر أول القسم</b><div class="ad">قبل الإدخالات العادية في قسم نشاطك.</div></li>
+  <li><b>صورة ووصف</b><div class="ad">صورة للنشاط ووصف قصير باللي بتقدمه.</div></li>
+  <li><b>زرار واتساب مباشر</b><div class="ad">العميل يفتح واتساب على رقمك برسالة جاهزة.</div></li>
+</ul>
+
+<h2>إزاي تضيف نشاطك</h2>
+<ul class="list">
+  <li><b>١. ابعت البيانات</b><div class="ad">اضغط زرار واتساب تحت وابعت اسم النشاط والنشاط والعنوان والتليفون.</div></li>
+  <li><b>٢. نراجعها</b><div class="ad">بنتأكد إن الرقم بيخص النشاط فعلًا وإن العنوان مظبوط.</div></li>
+  <li><b>٣. ننشرها</b><div class="ad">الإدخال بيظهر في القسم بتاعه، وبنبعتلك اللينك.</div></li>
+</ul>
+
+<p class="acts"><a class="btn" target="_blank" rel="noopener" href="${wa}">اطلب إضافة نشاطك على واتساب</a></p>
+
+<p class="note">الأسعار وتفاصيل الإدخال المميّز على واتساب. بننشر بس البيانات اللي بتيجي من صاحب النشاط أو من صفحة رسمية للنشاط — مفيش أرقام من إعلانات أو أرقام مش متأكدة.</p>
+<p class="cta"><a href="./">كل خدمات كفر الزيات</a></p>`;
+  write("biz/add.html", page({ title: "أضف نشاطك في دليل كفر الزيات — إدخال مجاني وإدخال مميّز", desc: "أضف نشاطك في دليل خدمات كفر الزيات: إدخال مجاني بالاسم والعنوان والتليفون، وإدخال مميّز بصورة ووصف وزرار واتساب.", canonical: url, body, jsonld }));
+  urls.push(url);
+})();
 
 fs.writeFileSync(path.join(ROOT, "biz", "urls.json"), JSON.stringify(urls, null, 1), "utf8");
 console.log(JSON.stringify({ entries: BIZ.length, pages: urls.length }, null, 1));
