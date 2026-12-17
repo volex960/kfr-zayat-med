@@ -85,7 +85,7 @@
     var d = document.createElement("div");
     d.id = "kzcredit";
     d.style.cssText = "text-align:center;font-size:12px;opacity:.75;padding:16px 10px 24px;color:#3b4a44;line-height:1.7";
-    d.innerHTML = "تصميم وتطوير VIZORA Creative Media — الإصدار ٢.١<br><span style=\"display:inline-block;margin-top:4px\">كل الحقوق محفوظة © 2026</span>";
+    d.innerHTML = "تصميم وتطوير VIZORA Creative Media — الإصدار ٢.١<br><span style=\"display:inline-block;margin-top:4px\">كل الحقوق محفوظة © 2026</span><br><a href=\"https://t.me/vizora_markting\" target=\"_blank\" rel=\"noopener\" style=\"display:inline-block;margin-top:6px;color:#0e8a5f;font-weight:700\">كل شغلنا ومشاريعنا على تليجرام</a>";
     document.body.appendChild(d);
   }
 

@@ -256,3 +256,5 @@ tr:last-child td{border-bottom:0}
 
 @keyframes kzpulse{0%,100%{box-shadow:0 0 0 0 rgba(14,138,95,.0)}50%{box-shadow:0 0 0 6px rgba(14,138,95,.35)}}
 .kzpulse{animation:kzpulse 1.2s ease 2}
+
+footer .credit .tg{display:inline-block;margin-top:6px;color:#bff3dc;font-weight:700;text-decoration:none;border-bottom:1px dotted rgba(255,255,255,.4)}
