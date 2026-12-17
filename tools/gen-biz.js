@@ -22,7 +22,9 @@ const { BIZ } = vm.runInNewContext(fs.readFileSync(path.join(ROOT, "bizdata.js")
 const CAT = {
   gym: { ar: "جيم ولياقة", slug: "gyms", title: "جيم ولياقة في كفر الزيات", prefix: "gym" },
   hall: { ar: "قاعات أفراح", slug: "halls", title: "قاعات أفراح في كفر الزيات", prefix: "hall" },
-  shop: { ar: "محلات", slug: "shops", title: "محلات كفر الزيات", prefix: "shop" }
+  shop: { ar: "محلات", slug: "shops", title: "محلات كفر الزيات", prefix: "shop" },
+  food: { ar: "مطاعم وكافيهات", slug: "food", title: "مطاعم وكافيهات كفر الزيات", prefix: "food" },
+  service: { ar: "خدمات", slug: "services", title: "خدمات كفر الزيات", prefix: "svc" }
 };
 
 const esc = s => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -109,7 +111,7 @@ function crumbs(items) {
   return { nav, ld };
 }
 
-const SCHEMA = { gym: "HealthClub", hall: "EventVenue", shop: "Store" };
+const SCHEMA = { gym: "HealthClub", hall: "EventVenue", shop: "Store", food: "Restaurant", service: "LocalBusiness" };
 const urls = [SITE + "biz/", SITE + "biz/gyms.html", SITE + "biz/halls.html"];
 
 /* ---------- صفحات الأقسام ---------- */
