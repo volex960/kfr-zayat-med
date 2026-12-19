@@ -143,8 +143,8 @@ groups.forEach(g => {
   const h1 = isDoctor ? `${g.title} في كفر الزيات` : `${g.title} في كفر الزيات`;
   const areas = [...new Set(g.items.map(e => (e.a || "").split(/[-،,]/)[0].trim()).filter(Boolean))].slice(0, 8);
   const withPhone = g.items.filter(e => e.p).length;
-  const desc = `${h1}: ${arNum(g.items.length)} مدخل، ${arNum(withPhone)} منهم برقم تليفون. عناوين وأرقام ${isDoctor ? "الأطباء" : "الأماكن"} في كفر الزيات، محافظة الغربية.`;
-  const intro = `<p class="intro">${esc(h1)} — ${arNum(g.items.length)} مدخل في دليل كفر الزيات الطبي${withPhone ? `، ${arNum(withPhone)} منهم بأرقام تليفون منشورة` : ""}.${areas.length ? ` أبرز الشوارع: ${esc(areas.join(" · "))}.` : ""}</p>`;
+  const desc = `${h1}: عدد المداخل ${arNum(g.items.length)}، منها ${arNum(withPhone)} برقم تليفون. عناوين وأرقام ${isDoctor ? "الأطباء" : "الأماكن"} في كفر الزيات، محافظة الغربية.`;
+  const intro = `<p class="intro">${esc(h1)} — عدد المداخل ${arNum(g.items.length)} في دليل كفر الزيات الطبي${withPhone ? `، منها ${arNum(withPhone)} بأرقام تليفون منشورة` : ""}.${areas.length ? ` أبرز الشوارع: ${esc(areas.join(" · "))}.` : ""}</p>`;
 
   const rows = g.items.slice().sort((a, b) => a.ar.localeCompare(b.ar, "ar")).map(e => {
     const href = `p/${slugOf(e)}.html`;
@@ -213,7 +213,7 @@ ${rows}
   const jsonld = { "@context": "https://schema.org", "@type": "CollectionPage", name: "كل التخصصات والأقسام", url, mainEntity: { "@type": "ItemList", numberOfItems: items.length, itemListElement: items.map((it, i) => ({ "@type": "ListItem", position: i + 1, name: it.name, url: it.url })) } };
   const body = `${c.nav}
 <h1>كل التخصصات والأقسام في دليل كفر الزيات الطبي</h1>
-<p class="intro">${arNum(PLACES.length)} مدخل في ${arNum(items.length)} تخصص وقسم. اختار اللي يهمك:</p>
+<p class="intro">عدد المداخل ${arNum(PLACES.length)} في ${arNum(items.length)} تخصص وقسم. اختار اللي يهمك:</p>
 <ul class="list grid2">
 ${items.map(it => `<li><a href="${it.url}"><b>${esc(it.name)}</b></a> <span class="sp">${arNum(it.n)}</span></li>`).join("\n")}
 </ul>`;
@@ -236,9 +236,10 @@ PLACES.forEach(e => {
 
   const rows = [];
   rows.push(`<tr><th>النوع</th><td>${esc(e.t === "doctor" ? "طبيب" : TYPE_AR[e.t])}</td></tr>`);
-  if (e.t === "doctor" && specAr(e)) rows.push(`<tr><th>التخصص</th><td>${esc(specAr(e))}</td></tr>`);
+  if ((e.t === "doctor" || e.t === "center") && specAr(e) && e.s !== "center") rows.push(`<tr><th>التخصص</th><td>${esc(specAr(e))}</td></tr>`);
   if (e.a) rows.push(`<tr><th>العنوان</th><td>${esc(e.a)}</td></tr>`);
   if (e.p) rows.push(`<tr><th>التليفون</th><td dir="ltr"><a href="tel:${esc(e.p)}">${esc(e.p)}</a></td></tr>`);
+  if (e.src && /^https?:\/\//.test(e.src)) rows.push(`<tr><th>المصدر</th><td><a href="${esc(e.src)}" target="_blank" rel="noopener noreferrer">صفحة المصدر</a></td></tr>`);
   if (e.h && e.h.ar) rows.push(`<tr><th>المواعيد</th><td>${esc(e.h.ar)}</td></tr>`);
   rows.push(`<tr><th>المدينة</th><td>كفر الزيات، الغربية</td></tr>`);
 
@@ -284,10 +285,11 @@ ${e.p ? `<a class="btn ghost" href="tel:${esc(e.p)}">اتصل</a>` : ""}
 <a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/${mapQ}">الخريطة</a>
 <a class="btn ghost" href="/kfr-zayat-med/?q=${encodeURIComponent(e.ar)}">شوفه في الدليل</a>
 </p>
-<h2>${esc(groups.get(groupKey).title)} تانية في كفر الزيات</h2>
+${related ? `<h2>${esc(groups.get(groupKey).title)} تانية في كفر الزيات</h2>
 <ul class="list">
 ${related}
-</ul>
+</ul>` : ""}
+${waLink(e) ? `<p>زر واتساب بيفتح رسالة طلب موعد. الموعد يتأكد بعد رد العيادة.</p>` : ""}
 <p class="note">البيانات دي من دليل كفر الزيات الطبي، ومصدرها صفحات عامة. اتصل قبل الزيارة لتأكيد العنوان والميعاد.</p>`;
 
   write(`p/${slug}.html`, page({ title, desc, canonical: url, body, jsonld }));
