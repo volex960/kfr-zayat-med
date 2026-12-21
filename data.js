@@ -274,6 +274,9 @@ const PLACES = [
 { t:"pharmacy", s:"pharmacy", ar:"صيدلية الفرقان (فرع النحارية)", a:"شارع محمد نجيب، قرية النحارية، بجوار مدرسة جمال الشافعي الإعدادية", p:"+20402473443", c:"النحارية", n:1, src:"https://www.dawaagate.com/pharmacy/el-forkan-pharmacy-138509/branches/kafr-el-zayat-138509" },
 { t:"lab", s:"lab", ar:"معمل نبض", a:"مدخل قرية قليب إبيار، مركز كفر الزيات", p:"+201099261934", c:"قليب إبيار", n:1, src:"https://www.findhealthclinics.org/EG/Tanta/411775688679946/Nabd-Lab" },
 { t:"center", s:"center", ar:"مركز الفريدة التخصصي", a:"ميدان محمد نجيب - برج البحيري، كفر الزيات", p:"+20402547799", n:1, src:"https://www.findhealthclinics.org/EG/Kafr-Az-Zayat/114668247061574" },
+{ t:"pharmacy", s:"pharmacy", ar:"صيدلية د. مصطفى هاشم مدكور", a:"بجوار الجمعية الزراعية، كفر مشلة، مركز كفر الزيات", p:"+201015237456", h:{ar:"مفتوحة 24 ساعة",en:"Open 24 hours",fr:"Ouvert 24h"}, c:"كفر مشلة", n:1, src:"https://www.dawaagate.com/pharmacy/pharmacy-g27322/branches/kafr-el-zayat-26864" },
+{ t:"pharmacy", s:"pharmacy", ar:"صيدلية النجار", a:"شارع الجيش، كفر الزيات", p:"+20402549495", h:{ar:"يوميًا 08:30 - 02:00",en:"Daily 08:30-02:00",fr:"Tous les jours 08:30-02:00"}, n:1, src:"https://www.dawaagate.com/pharmacy/pharmacy-g27360/branches/kafr-el-zayat-26903" },
+{ t:"pharmacy", s:"pharmacy", ar:"صيدلية د. أحمد بركات", a:"بجوار الإسعاف، كفر الزيات", p:"+201288208556", h:{ar:"يوميًا 08:00 - 02:00",en:"Daily 08:00-02:00",fr:"Tous les jours 08:00-02:00"}, n:1, src:"https://www.dawaagate.com/pharmacy/pharmacy-g33346/branches/kafr-el-zayat-33044" },
 ];
 
 // مسودات: مداخل غير متحقق منها، مش بتظهر في الدليل لحد ما حد يأكدها
