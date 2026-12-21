@@ -475,6 +475,7 @@ function render() {
     Array.prototype.forEach.call($("list").querySelectorAll("[data-spec]"), function (b) {
       b.addEventListener("click", function () {
         chip = b.getAttribute("data-spec");
+        query = ""; $("q").value = "";
         var sel = document.getElementById("spec");
         if (sel) sel.value = chip;
         render();
